@@ -35,7 +35,7 @@
     "test:coverage": "npm run test:unit:coverage && npm run test:smoke:coverage"
   },
   "dependencies": {
-    "firebase": "^11.10.0",
+    "firebase": "^13.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
