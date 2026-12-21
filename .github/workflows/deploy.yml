@@ -1,0 +1,114 @@
+name: Deploy production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    env:
+      FIREBASE_PROJECT_ID: eve-career-manager
+      FIREBASE_OWNER_UID: ${{ secrets.FIREBASE_OWNER_UID }}
+      VITE_OWNER_UID: ${{ secrets.FIREBASE_OWNER_UID }}
+      VITE_EVE_SYNC_URL: ${{ secrets.VITE_EVE_SYNC_URL }}
+    steps:
+      - name: Check out merged source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate production deployment configuration
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_OWNER_UID: ${{ secrets.FIREBASE_OWNER_UID }}
+          VITE_EVE_SYNC_URL: ${{ secrets.VITE_EVE_SYNC_URL }}
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          CLASP_SYNC_DEPLOYMENT_ID: ${{ secrets.CLASP_SYNC_DEPLOYMENT_ID }}
+        run: |
+          test -n "$FIREBASE_SERVICE_ACCOUNT_JSON"
+          test -n "$FIREBASE_OWNER_UID"
+          test -n "$VITE_EVE_SYNC_URL"
+          test -n "$CLASPRC_JSON"
+          test -n "$CLASP_SYNC_DEPLOYMENT_ID"
+
+      - name: Set up Java for Firebase emulators
+        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Run release checks
+        run: |
+          npm run typecheck
+          npm run test:coverage
+          npm run test:rules
+
+      - name: Render owner-only Firestore Rules
+        run: npm run firebase:render-rules
+
+      - name: Configure Firebase credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          test -n "$FIREBASE_SERVICE_ACCOUNT_JSON"
+          credential_path="$RUNNER_TEMP/firebase-service-account.json"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$credential_path"
+          chmod 600 "$credential_path"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$credential_path" >> "$GITHUB_ENV"
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Deploy Firebase Hosting and Firestore Rules
+        run: npx --no-install firebase deploy --project "$FIREBASE_PROJECT_ID" --only hosting,firestore --message "GitHub Actions ${GITHUB_SHA}"
+
+      - name: Configure clasp credentials
+        working-directory: apps/script
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          test -n "$CLASPRC_JSON"
+          printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+          chmod 600 "$HOME/.clasprc.json"
+
+      - name: Push Apps Script source
+        working-directory: apps/script
+        run: npx --no-install clasp push --force
+
+      - name: Create Apps Script version
+        id: script-version
+        working-directory: apps/script
+        run: |
+          version_json="$(npx --no-install clasp --json version "GitHub ${GITHUB_SHA}")"
+          version_number="$(printf '%s' "$version_json" | node -e "let input=''; process.stdin.on('data', chunk => input += chunk).on('end', () => { const value = JSON.parse(input); process.stdout.write(String(value.versionNumber)); })")"
+          test "$version_number" -ge 1
+          echo "version_number=$version_number" >> "$GITHUB_OUTPUT"
+
+      - name: Redeploy owner-only Apps Script sync
+        working-directory: apps/script
+        env:
+          CLASP_SYNC_DEPLOYMENT_ID: ${{ secrets.CLASP_SYNC_DEPLOYMENT_ID }}
+        run: |
+          test -n "$CLASP_SYNC_DEPLOYMENT_ID"
+          npx --no-install clasp redeploy "$CLASP_SYNC_DEPLOYMENT_ID" \
+            --versionNumber "${{ steps.script-version.outputs.version_number }}" \
+            --description "GitHub Actions ${GITHUB_SHA}"

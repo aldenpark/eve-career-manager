@@ -25,9 +25,21 @@ CodeQL and Dependency Review are free for public repositories. Private repositor
 
 The public repository has GitHub Dependency Graph and vulnerability alerts enabled. Dependency Review depends on that graph; it is not a substitute for the local `npm audit` gate.
 
-## Deployment credentials
+## Deployment workflow and credentials
 
-The quality workflow needs no credentials. A future Firebase Hosting deployment workflow must receive its deploy credential and build-time owner configuration through GitHub Actions secrets or environment-scoped variables; neither belongs in the public repository. The EVE client secret and refresh token remain only in private Apps Script Properties. The checked-in Firebase web configuration is public Firebase project metadata, not a privileged credential.
+`.github/workflows/deploy.yml` deploys only from `main` or an explicit manual dispatch. Pull-request approval and the required quality checks remain the merge gate; the deployment job does not run untrusted pull-request code with production secrets. It serializes production releases, uses the protected `production` environment, rebuilds and reruns the release checks, deploys only Firebase Hosting plus Firestore Rules, then pushes and redeploys the existing owner-only Apps Script sync deployment at its stable URL. It never creates a new Apps Script deployment or changes the callback deployment.
+
+Configure these GitHub Actions secrets in the `production` environment before enabling the first release:
+
+| Secret | Purpose |
+|---|---|
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | Google service-account JSON used through `GOOGLE_APPLICATION_CREDENTIALS` for the Firebase CLI |
+| `FIREBASE_OWNER_UID` | Private build-time owner UID and Rules-rendering value |
+| `VITE_EVE_SYNC_URL` | Existing owner-only Apps Script sync URL injected into the static build |
+| `CLASPRC_JSON` | Contents of the owner’s clasp OAuth credential file; grants CI access to the Apps Script project |
+| `CLASP_SYNC_DEPLOYMENT_ID` | Existing owner-only Apps Script deployment ID to redeploy; do not use the callback deployment ID |
+
+These values are never committed or printed. The EVE client secret and EVE refresh token remain only in private Apps Script Properties. The checked-in Firebase web configuration and project ID are public Firebase metadata, not privileged credentials. Firebase CLI uses Application Default Credentials through `GOOGLE_APPLICATION_CREDENTIALS`, and clasp CI uses its documented `CLASPRC_JSON` credential flow. Rotate both credentials if exposed.
 
 Firestore Rules use the `__FIREBASE_OWNER_UID__` marker in the tracked template. Render `firestore.rules.generated` with `FIREBASE_OWNER_UID` before a real deployment; tests use a synthetic owner automatically.
 
@@ -37,3 +49,5 @@ Sources:
 - [Dependency review](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review)
 - [Dependabot version updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates)
 - [Secure use of GitHub Actions](https://docs.github.com/en/actions/reference/security/secure-use)
+- [Firebase CLI authentication and deployment](https://firebase.google.com/docs/cli)
+- [clasp CI/CD with GitHub Actions](https://developers.google.com/apps-script/guides/clasp#cicd_for_apps_script_with_clasp_and_github_actions)
