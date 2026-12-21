@@ -25,6 +25,7 @@ Status: Phase 0 research complete on 2026-12-20. Owner-approved Spark, Apps Scri
 | D19 | Add an EVE-inspired Skills workspace with Skill Catalogue, Skill Plans, and a read-only Training Queue | proposed 2026-12-21; catalogue uses pinned SDE skill groups and private ESI levels/SP, queue uses the optional read-only ESI payload, personal plans remain owner-only, and AIR/faction plan coverage requires source verification |
 | D20 | Preserve the last known-good character snapshot when sync fails; persist only allowlisted attempt timestamp/status metadata on the private character index | proposed 2026-12-21; implemented locally with `success`/`failed` status and Firestore update-mask protection; deployment and live failure simulation remain open |
 | D21 | Store EVE refresh tokens per character in private Apps Script properties; select by numeric character ID and verify token subject before sync | proposed 2026-12-21; implemented locally with legacy-token migration and 401 refresh isolation; no token reaches the browser, but deployment and second-character consent/switching proof remain open |
+| D23 | Treat SDE Dogma `requiredSkill1..3` pairs as the source of the skill prerequisite graph | implemented 2026-12-21; the importer now preserves direct skill prerequisites for all published SDE skills, the UI expands direct and transitive edges with explicit unknown/cycle states, and character readiness compares only active ESI levels |
 
 ## Open research decisions (record ADRs and exact evidence)
 | Question | Options / test | Impact |

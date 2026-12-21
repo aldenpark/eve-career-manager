@@ -58,11 +58,9 @@ if (!skillCategory) throw new Error('SDE has no published Skill category')
 const groupsById = new Map(tables.groups.map((record) => [record.groupID, record]))
 const typesById = new Map(tables.types.map((record) => [record.typeID, record]))
 const skillGroupIds = new Set(tables.groups.filter((record) => record.categoryID === skillCategory.categoryID && record.published === true).map((record) => record.groupID))
-const skills = tables.types
+const skillTypes = tables.types
   .filter((type) => skillGroupIds.has(type.groupID) && type.published === true && Boolean(type.name?.en))
-  .map(normalizeSkill)
-  .sort((left, right) => left.name.localeCompare(right.name) || left.skillId - right.skillId)
-const skillsById = new Map(skills.map((skill) => [skill.skillId, skill]))
+const skillNamesById = new Map(skillTypes.map((skill) => [skill.typeID, skill.name.en]))
 const factionsById = new Map(tables.factions.map((record) => [record.factionID, record]))
 const metaGroupsById = new Map(tables.metaGroups.map((record) => [record.metaGroupID, record]))
 const dogmaAttributesById = new Map(tables.dogmaAttributes.map((record) => [record.attributeID, record]))
@@ -94,11 +92,16 @@ function prerequisitesFor(type) {
     const level = attributes.get(277 + index)
     if (skillId == null && level == null) return []
     if (skillId == null || level == null) throw new Error(`Ship ${type.typeID} has an incomplete prerequisite pair ${index + 1}`)
-    const skill = skillsById.get(Number(skillId))
-    if (!skill?.name) throw new Error(`Ship ${type.typeID} references unknown published skill ${skillId}`)
-    return [{ skillId: Number(skillId), skillName: skill.name, level: Number(level) }]
+    const skillName = skillNamesById.get(Number(skillId))
+    if (!skillName) throw new Error(`Type ${type.typeID} references unknown published skill ${skillId}`)
+    return [{ skillId: Number(skillId), skillName, level: Number(level) }]
   })
 }
+
+const skills = skillTypes
+  .map((type) => normalizeSkill(type, prerequisitesFor(type)))
+  .sort((left, right) => left.name.localeCompare(right.name) || left.skillId - right.skillId)
+const skillsById = new Map(skills.map((skill) => [skill.skillId, skill]))
 
 function bonusesFor(type) {
   const source = bonusesByShipId.get(type.typeID)

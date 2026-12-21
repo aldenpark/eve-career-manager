@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { calculateQueueSkillProgress } from '../packages/domain/character-queue.mjs'
 import { dateValueMillis } from '../packages/domain/date-value.mjs'
+import { buildSkillPrerequisiteGraph } from '../packages/domain/skill-graph.mjs'
 import shipCatalog from '../data/generated/ship-catalog.json'
 
 type DateValue = string | { toDate: () => Date }
@@ -10,7 +11,9 @@ type CharacterSkill = { skillId: number | string; activeLevel?: number; trainedL
 type QueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
 type SkillsSnapshot = { totalSp?: number; skillCount?: number; skillsStatus?: SnapshotStatus; skills?: CharacterSkill[]; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; queue?: QueueEntry[]; syncedAt?: DateValue }
 type CharacterSummary = { name: string; totalSp?: number; skillCount?: number }
-type SdeSkill = { skillId: number; groupId: number; name: string }
+type SkillPrerequisite = { skillId: number; skillName: string; level: number }
+type SdeSkill = { skillId: number; groupId: number; name: string; prerequisites?: SkillPrerequisite[] }
+type SkillGraphNode = { skillId: number; skillName: string; requiredLevel?: number; prerequisites: SkillGraphNode[]; status: 'known' | 'unknown' | 'cycle' }
 type SdeFaction = { factionId: number; name: string }
 type PlanTab = 'certified' | 'personal' | 'corporation'
 
@@ -52,6 +55,20 @@ function getSkillState(snapshot: SkillsSnapshot | null, skillId: number): Charac
   return snapshot?.skills?.find((skill) => Number(skill.skillId) === skillId)
 }
 
+function prerequisiteStatus(node: SkillGraphNode, snapshot: SkillsSnapshot | null): string {
+  if (node.status === 'unknown') return 'Unknown SDE skill'
+  if (node.status === 'cycle') return 'Cycle detected'
+  if (node.requiredLevel == null) return 'Selected skill'
+  if (snapshot?.skillsStatus !== 'available') return 'Character level unknown'
+  const activeLevel = getSkillState(snapshot, node.skillId)?.activeLevel
+  if (activeLevel == null) return 'Missing from snapshot'
+  return activeLevel >= node.requiredLevel ? `Met · ${activeLevel}/${node.requiredLevel}` : `Missing · ${activeLevel}/${node.requiredLevel}`
+}
+
+function SkillPrerequisiteTree({ node, snapshot }: { node: SkillGraphNode; snapshot: SkillsSnapshot | null }) {
+  return <li className={'skill-prerequisite-node ' + node.status}><div><strong>{node.skillName}</strong><span>{prerequisiteStatus(node, snapshot)}</span></div>{node.prerequisites.length > 0 && <ul>{node.prerequisites.map((child, index) => <SkillPrerequisiteTree key={`${child.skillId}-${child.requiredLevel ?? 'root'}-${index}`} node={child} snapshot={snapshot} />)}</ul>}</li>
+}
+
 function queueProgress(entry: QueueEntry, snapshot: SkillsSnapshot | null): string {
   const currentSp = getSkillState(snapshot, Number(entry.skillId))?.skillPoints
   const progress = calculateQueueSkillProgress(currentSp, entry.levelStartSp, entry.levelEndSp)
@@ -81,14 +98,17 @@ function TrainingQueueRail({ snapshot }: { snapshot: SkillsSnapshot | null }) {
 function SkillCatalogue({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   const groups = useMemo(() => [...new Map(sdeSkills.map((skill) => [skill.groupId, sdeSkills.filter((candidate) => candidate.groupId === skill.groupId)])).entries()].sort((left, right) => left[0] - right[0]), [])
   const [selectedGroup, setSelectedGroup] = useState(() => groups[0]?.[0] ?? 0)
+  const [selectedSkillId, setSelectedSkillId] = useState<number | null>(null)
   const [search, setSearch] = useState('')
   const groupSkills = groups.find(([groupId]) => groupId === selectedGroup)?.[1] ?? []
   const normalizedSearch = search.trim().toLowerCase()
   const filteredSkills = groupSkills.filter((skill) => !normalizedSearch || skill.name.toLowerCase().includes(normalizedSearch))
+  const selectedSkill = sdeSkills.find((skill) => skill.skillId === selectedSkillId)
+  const selectedGraph = selectedSkill ? buildSkillPrerequisiteGraph(selectedSkill.skillId, sdeSkills) as SkillGraphNode : null
   const trainedCount = snapshot?.skillsStatus === 'available' ? snapshot.skills?.filter((skill) => (skill.trainedLevel ?? 0) > 0).length ?? 0 : null
   return <div className="skills-catalogue-layout">
     <aside className="skills-group-list" aria-label="Skill groups"><div className="skills-group-heading"><span>Skill groups</span><small>{groups.length} SDE groups</small></div>{groups.map(([groupId, entries]) => <button type="button" className={selectedGroup === groupId ? 'selected' : ''} key={groupId} onClick={() => setSelectedGroup(groupId)}><span>SDE Group {groupId}</span><b>{entries.length}</b></button>)}</aside>
-    <section className="skills-catalogue-main"><div className="skills-catalogue-toolbar"><label>Search catalogue<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search skills…" /></label><div className="skills-catalogue-stats"><span><b>{filteredSkills.length}</b> shown</span><span><b>{trainedCount == null ? '—' : trainedCount}</b> trained</span></div></div><p className="source-note">Skill names and group IDs come from the pinned SDE registry. The current generated registry preserves the stable group ID; human-readable group names remain an importer follow-up.</p><div className="skills-list" role="list">{filteredSkills.map((skill) => { const state = getSkillState(snapshot, skill.skillId); const active = snapshot?.skillsStatus === 'available' ? state?.activeLevel ?? 0 : undefined; const trained = snapshot?.skillsStatus === 'available' ? state?.trainedLevel ?? 0 : undefined; return <article className="catalogue-skill" key={skill.skillId} role="listitem"><div className="catalogue-skill-name"><strong>{skill.name}</strong><small>Skill ID {skill.skillId} · SDE Group {skill.groupId}</small></div><div className="catalogue-skill-level"><span>Active <b>{levelLabel(active)}/5</b></span><LevelBoxes level={active} /></div><div className="catalogue-skill-level"><span>Trained <b>{levelLabel(trained)}/5</b></span><LevelBoxes level={trained} /></div><div className="catalogue-skill-sp"><span>SP</span><b>{formatSkillPoints(state?.skillPoints)}</b></div></article> })}{filteredSkills.length === 0 && <p className="skills-empty">No skills match this search.</p>}</div></section>
+    <section className="skills-catalogue-main"><div className="skills-catalogue-toolbar"><label>Search catalogue<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search skills…" /></label><div className="skills-catalogue-stats"><span><b>{filteredSkills.length}</b> shown</span><span><b>{trainedCount == null ? '—' : trainedCount}</b> trained</span></div></div><p className="source-note">Skill names, group IDs and prerequisite edges come from the pinned SDE registry. Character readiness uses active ESI levels; missing character data stays unknown.</p><div className="skills-list" role="list">{filteredSkills.map((skill) => { const state = getSkillState(snapshot, skill.skillId); const active = snapshot?.skillsStatus === 'available' ? state?.activeLevel ?? 0 : undefined; const trained = snapshot?.skillsStatus === 'available' ? state?.trainedLevel ?? 0 : undefined; return <article className={'catalogue-skill ' + (selectedSkillId === skill.skillId ? 'selected' : '')} key={skill.skillId} role="listitem"><div className="catalogue-skill-name"><strong>{skill.name}</strong><small>Skill ID {skill.skillId} · SDE Group {skill.groupId}</small></div><div className="catalogue-skill-level"><span>Active <b>{levelLabel(active)}/5</b></span><LevelBoxes level={active} /></div><div className="catalogue-skill-level"><span>Trained <b>{levelLabel(trained)}/5</b></span><LevelBoxes level={trained} /></div><div className="catalogue-skill-sp"><span>SP</span><b>{formatSkillPoints(state?.skillPoints)}</b></div><button type="button" className="skill-detail-button" onClick={() => setSelectedSkillId(skill.skillId)}>{selectedSkillId === skill.skillId ? 'Selected' : 'Prerequisites'}</button></article> })}{filteredSkills.length === 0 && <p className="skills-empty">No skills match this search.</p>}</div>{selectedGraph && <section className="skill-prerequisite-panel" aria-label="Skill prerequisites"><div className="section-heading"><div><p className="eyebrow">OFFICIAL SDE REQUIREMENTS</p><h3>{selectedSkill?.name} prerequisite graph</h3></div><button type="button" className="text-button" onClick={() => setSelectedSkillId(null)}>Close</button></div><p className="source-note">Direct and transitive skill prerequisites from SDE Dogma attributes. This is not a character training plan.</p><ul className="skill-prerequisite-tree"><SkillPrerequisiteTree node={selectedGraph} snapshot={snapshot} /></ul></section>}</section>
   </div>
 }
 
