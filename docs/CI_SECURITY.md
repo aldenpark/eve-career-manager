@@ -7,7 +7,7 @@ The repository now has one GitHub Actions workflow at `.github/workflows/quality
 - Every push to `main`, pull request, weekly schedule, or manual dispatch runs TypeScript typechecking, unit and smoke coverage checks, Firestore Rules emulator tests, the production build/smoke test, and `npm audit --audit-level=high`.
 - Unit coverage uses `c8` over the exercised domain/SDE modules and the ship-eligibility predicate, with minimum thresholds of 95% statements/lines, 95% functions, and 80% branches. The smoke check requires the bundle-contract test itself to execute at least 95% of its statements/lines/functions and 80% of its branches.
 - The smoke test is intentionally a built-bundle contract check; it does not claim browser-rendered React coverage. A future Playwright gate can measure browser coverage when browser E2E is approved and added.
-- CodeQL scans JavaScript/TypeScript and GitHub Actions workflow code for vulnerabilities and code-quality findings.
+- CodeQL locally analyzes JavaScript/TypeScript and GitHub Actions workflow code for vulnerabilities and code-quality findings. This private personal repository runs with result upload disabled because GitHub does not enable code-scanning storage without the applicable Code Security entitlement.
 - Pull requests run GitHub Dependency Review and fail when a changed dependency has a high or critical vulnerability.
 - Dependabot checks npm and GitHub Actions dependencies weekly. Minor and patch updates are grouped; major updates remain separate reviewable pull requests.
 
