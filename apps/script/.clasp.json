@@ -1,0 +1,17 @@
+{
+  "scriptId": "15HSTs25hcQL6v8IPqJMqO_5vJEz_VgY6VjJqPB9b4nueb4oSmIAPcyvx",
+  "projectId": "eve-career-manager",
+  "rootDir": "",
+  "scriptExtensions": [
+    ".js",
+    ".gs"
+  ],
+  "htmlExtensions": [
+    ".html"
+  ],
+  "jsonExtensions": [
+    ".json"
+  ],
+  "filePushOrder": [],
+  "skipSubdirectories": false
+}
