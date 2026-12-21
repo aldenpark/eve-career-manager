@@ -19,6 +19,7 @@ function doGet(event) {
       const result = syncEveSkillsSnapshot();
       const cacheSummary = Object.entries(result.cache).map(([name, state]) => `${name}: ${state}`).join(', ');
       const optionalSummary = [
+        `queue scope: ${result.queueScopeStatus}, attributes scope: ${result.attributesScopeStatus}`,
         `queue: ${optionalEsiStatusLabel_(result.queueStatus, result.queueHttpStatus, 'esi-skills.read_skillqueue.v1')}`,
         `attributes: ${optionalEsiStatusLabel_(result.attributesStatus, result.attributesHttpStatus, 'esi-skills.read_skills.v1')}`,
       ].join(', ');
@@ -128,7 +129,7 @@ function syncEveSkillsSnapshot() {
   try {
     const properties = PropertiesService.getScriptProperties();
     const accessToken = refreshEveAccessToken_(properties);
-    const claims = decodeJwtPayload_(accessToken);
+    let claims = decodeJwtPayload_(accessToken);
     const characterId = eveCharacterId_(accessToken);
     let currentAccessToken = accessToken;
     const refreshState = { attempted: false };
@@ -139,6 +140,9 @@ function syncEveSkillsSnapshot() {
     const queueResult = fetchOptionalEsiJson_(`/characters/${characterId}/skillqueue/`, currentAccessToken, properties, characterId, refreshState);
     currentAccessToken = queueResult.accessToken || currentAccessToken;
     const attributesResult = fetchOptionalEsiJson_(`/characters/${characterId}/attributes/`, currentAccessToken, properties, characterId, refreshState);
+    claims = decodeJwtPayload_(currentAccessToken);
+    const queueScopeStatus = scopeStatus_(claims, 'esi-skills.read_skillqueue.v1');
+    const attributesScopeStatus = scopeStatus_(claims, 'esi-skills.read_skills.v1');
     if (queueResult.status === 'available' && !queueIsValid_(queueResult.body)) throw new Error('ESI skill queue response shape is invalid');
     if (attributesResult.status === 'available' && !attributesAreValid_(attributesResult.body)) throw new Error('ESI attributes response shape is invalid');
     const { projectId, ownerUid } = firestoreConfig_();
@@ -154,7 +158,9 @@ function syncEveSkillsSnapshot() {
       skillsStatus: { stringValue: 'available' },
       syncedAt: { timestampValue: new Date().toISOString() },
       queueStatus: { stringValue: queueResult.status },
+      queueScopeStatus: { stringValue: queueScopeStatus },
       attributesStatus: { stringValue: attributesResult.status },
+      attributesScopeStatus: { stringValue: attributesScopeStatus },
       skills: { arrayValue: { values: body.skills.map(skillFirestoreValue_) } }
     };
     if (queueResult.status === 'available') {
@@ -174,7 +180,9 @@ function syncEveSkillsSnapshot() {
       skillCount: { integerValue: String(body.skills.length) },
       skillsStatus: { stringValue: 'available' },
       queueStatus: { stringValue: queueResult.status },
+      queueScopeStatus: { stringValue: queueScopeStatus },
       attributesStatus: { stringValue: attributesResult.status },
+      attributesScopeStatus: { stringValue: attributesScopeStatus },
       ...(queueResult.status === 'available' ? { queueCount: { integerValue: String(queueResult.body.length) } } : {}),
       syncedAt: { timestampValue: new Date().toISOString() }
     } }), muteHttpExceptions: true });
@@ -187,8 +195,10 @@ function syncEveSkillsSnapshot() {
       queueCount: queueResult.status === 'available' ? queueResult.body.length : null,
       queueStatus: queueResult.status,
       queueHttpStatus: queueResult.httpStatus,
+      queueScopeStatus,
       attributesStatus: attributesResult.status,
       attributesHttpStatus: attributesResult.httpStatus,
+      attributesScopeStatus,
       cache: {
         skills: skillsResult.cacheState,
         queue: queueResult.cacheState,
@@ -455,6 +465,11 @@ function decodeJwtPayload_(token) {
 
 function eveGrantedScopes_(claims) {
   return Array.isArray(claims?.scp) ? claims.scp.filter((scope) => typeof scope === 'string') : [];
+}
+
+function scopeStatus_(claims, scope) {
+  if (!Array.isArray(claims?.scp)) return 'unknown';
+  return eveGrantedScopes_(claims).includes(scope) ? 'granted' : 'not-granted';
 }
 
 

@@ -6,7 +6,7 @@ Status: Phase 0 research complete on 2026-12-20. Owner-approved Spark, Apps Scri
 |---|---|---|
 | D01 | React/TypeScript/Vite desktop-first responsive on classic Firebase Hosting Spark | agreed |
 | D02 | Firestore + Firebase Google Auth, single owner multiple EVE characters | agreed direction |
-| D03 | Apps Script for secure ESI sync + Docs/Sheets; no dedicated backend | agreed direction; EVE skills sync and snapshot persistence proven; queue/attributes adapter, explicit snapshot-status/null schema, and read-only Characters panel implemented; owner sync refreshed attributes on 2026-12-21, while queue remains unavailable; the local queue-diagnostics patch distinguishes ESI denied-scope from post-refresh token failure without exposing private data; Apps Script version 17 is deployed; Docs/Sheets remain |
+| D03 | Apps Script for secure ESI sync + Docs/Sheets; no dedicated backend | agreed direction; EVE skills sync and snapshot persistence proven; queue/attributes adapter, explicit snapshot-status/null schema, and read-only Characters panel implemented; owner sync refreshed attributes on 2026-12-21, while queue remains unavailable; the normal sync now persists safe queue/attribute scope-status enums alongside ESI request status, without exposing private data; Apps Script version 17 is deployed; Docs/Sheets remain |
 | D04 | Versioned static JSON, curated Sheets, Docs generated reference | agreed direction |
 | D05 | Official careers and ship hierarchy, direct SDE bonus encyclopedia as MVP; supplemental activity/taxonomy cross-filters remain deferred, with a separate source-linked community role evidence layer allowed | agreed |
 | D06 | $0 hosting/no billing/no self-hosting, PWA later | agreed |

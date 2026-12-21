@@ -5,9 +5,10 @@ import shipCatalog from '../data/generated/ship-catalog.json'
 
 type DateValue = string | { toDate: () => Date }
 type SnapshotStatus = 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
+type ScopeStatus = 'granted' | 'not-granted' | 'unknown'
 type CharacterSkill = { skillId: number | string; activeLevel?: number; trainedLevel?: number; skillPoints?: number }
 type QueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
-type SkillsSnapshot = { totalSp?: number; skillCount?: number; skillsStatus?: SnapshotStatus; skills?: CharacterSkill[]; queueStatus?: SnapshotStatus; queue?: QueueEntry[]; syncedAt?: DateValue }
+type SkillsSnapshot = { totalSp?: number; skillCount?: number; skillsStatus?: SnapshotStatus; skills?: CharacterSkill[]; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; queue?: QueueEntry[]; syncedAt?: DateValue }
 type CharacterSummary = { name: string; totalSp?: number; skillCount?: number }
 type SdeSkill = { skillId: number; groupId: number; name: string }
 type SdeFaction = { factionId: number; name: string }
@@ -62,12 +63,17 @@ function LevelBoxes({ level }: { level?: number }) {
   return <span className="skill-level-boxes" aria-label={level == null ? 'Level unknown' : `Level ${level} of 5`}>{[1, 2, 3, 4, 5].map((entry) => <i className={level != null && entry <= level ? 'filled' : ''} key={entry} />)}</span>
 }
 
+function scopeStatusLabel(status?: ScopeStatus): string {
+  return status === 'granted' ? 'Granted' : status === 'not-granted' ? 'Not granted' : 'Unknown'
+}
+
 function TrainingQueueRail({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   const status = snapshot?.queueStatus ?? 'unknown'
+  const scopeStatus = snapshot?.queueScopeStatus ?? 'unknown'
   const queue = [...(snapshot?.queue ?? [])].sort((left, right) => left.queuePosition - right.queuePosition)
   return <aside className="skills-queue-rail" aria-label="Training Queue">
     <div className="skills-rail-heading"><div><p className="eyebrow">READ-ONLY ESI DATA</p><h2>Training Queue</h2></div><span className={'snapshot-status ' + status}>{status === 'available' ? queue.length : '—'}</span></div>
-    {status === 'available' ? queue.length > 0 ? <div className="skills-queue-list">{queue.map((entry) => <article className="skills-queue-item" key={entry.queuePosition}><div className="queue-item-top"><LevelBoxes level={entry.finishedLevel} /><span>#{entry.queuePosition + 1}</span></div><strong>{skillName(entry.skillId)}</strong><div className="queue-item-meta"><span>Target {entry.finishedLevel}/5</span><span>{formatRemaining(entry.finishDate)}</span></div><small>{queueProgress(entry, snapshot)}</small><time dateTime={typeof entry.finishDate === 'string' ? entry.finishDate : undefined}>{formatDate(entry.finishDate)}</time></article>)}</div> : <p className="skills-empty">The latest ESI snapshot reports an empty queue.</p> : <div className="skills-queue-unavailable"><strong>{status === 'denied-scope' ? 'Queue scope denied' : status === 'unavailable' ? 'Queue unavailable' : status === 'error' ? 'Queue sync failed' : 'Queue status unknown'}</strong><p>No training order or ETA is inferred. The queue remains read-only and optional.</p><small>{status === 'denied-scope' ? 'Reauthorize EVE with esi-skills.read_skillqueue.v1, then sync again.' : 'Check the granted EVE scope before treating this as an empty queue.'}</small></div>}
+    {status === 'available' ? queue.length > 0 ? <div className="skills-queue-list">{queue.map((entry) => <article className="skills-queue-item" key={entry.queuePosition}><div className="queue-item-top"><LevelBoxes level={entry.finishedLevel} /><span>#{entry.queuePosition + 1}</span></div><strong>{skillName(entry.skillId)}</strong><div className="queue-item-meta"><span>Target {entry.finishedLevel}/5</span><span>{formatRemaining(entry.finishDate)}</span></div><small>{queueProgress(entry, snapshot)}</small><time dateTime={typeof entry.finishDate === 'string' ? entry.finishDate : undefined}>{formatDate(entry.finishDate)}</time></article>)}</div> : <p className="skills-empty">The latest ESI snapshot reports an empty queue.</p> : <div className="skills-queue-unavailable"><strong>{scopeStatus === 'not-granted' ? 'Queue scope not granted' : status === 'denied-scope' ? 'Queue request denied' : status === 'unavailable' ? 'Queue unavailable' : status === 'error' ? 'Queue sync failed' : 'Queue status unknown'}</strong><p>No training order or ETA is inferred. The queue remains read-only and optional.</p><small>Scope status: {scopeStatusLabel(scopeStatus)}. {scopeStatus === 'not-granted' ? 'Reauthorize EVE, then sync again.' : scopeStatus === 'granted' ? 'The scope is granted; this snapshot did not return queue data.' : 'The app cannot determine the granted scope from this snapshot.'}</small></div>}
     <div className="skills-rail-footer"><span>Queue total</span><strong>{status === 'available' ? queue.length : 'Unknown'}</strong></div>
   </aside>
 }

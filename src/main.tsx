@@ -54,8 +54,9 @@ type Ship = {
   fitting: ShipFitting
 }
 type SnapshotStatus = 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
+type ScopeStatus = 'granted' | 'not-granted' | 'unknown'
 type DateValue = string | { toDate: () => Date }
-type Character = { id: string; name: string; syncedAt?: DateValue; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; attributesStatus?: SnapshotStatus }
+type Character = { id: string; name: string; syncedAt?: DateValue; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; attributesStatus?: SnapshotStatus; attributesScopeStatus?: ScopeStatus }
 type CharacterQueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
 type CharacterAttributes = { charisma?: number; intelligence?: number; memory?: number; perception?: number; willpower?: number; bonusRemaps?: number; accruedRemapCooldownDate?: string; lastRemapDate?: string }
 type CharacterSnapshot = {
@@ -66,8 +67,10 @@ type CharacterSnapshot = {
   skillsStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
   skills?: CharacterSkillLevel[]
   queueStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
+  queueScopeStatus?: ScopeStatus
   queue?: CharacterQueueEntry[]
   attributesStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
+  attributesScopeStatus?: ScopeStatus
   attributes?: CharacterAttributes
 }
 
@@ -162,6 +165,10 @@ function statusLabel(status?: SnapshotStatus): string {
   return status === 'available' ? 'Available' : status === 'unavailable' ? 'Unavailable' : status === 'denied-scope' ? 'Denied scope' : status === 'error' ? 'Sync error' : 'Unknown'
 }
 
+function scopeStatusLabel(status?: ScopeStatus): string {
+  return status === 'granted' ? 'Granted' : status === 'not-granted' ? 'Not granted' : 'Unknown'
+}
+
 function skillName(skillId: number | string): string {
   return skillsById.get(Number(skillId))?.name ?? 'Unknown skill'
 }
@@ -200,7 +207,9 @@ function CharacterPanel({ characters, characterId, snapshot, loading, syncing, o
 
   const skillsStatus = snapshot?.skillsStatus ?? 'unknown'
   const queueStatus = snapshot?.queueStatus ?? character.queueStatus ?? 'unknown'
+  const queueScopeStatus = snapshot?.queueScopeStatus ?? character.queueScopeStatus ?? 'unknown'
   const attributesStatus = snapshot?.attributesStatus ?? character.attributesStatus ?? 'unknown'
+  const attributesScopeStatus = snapshot?.attributesScopeStatus ?? character.attributesScopeStatus ?? 'unknown'
   const attributes: Array<{ key: keyof CharacterAttributes; label: string }> = [
     { key: 'perception', label: 'Perception' },
     { key: 'willpower', label: 'Willpower' },
@@ -219,10 +228,10 @@ function CharacterPanel({ characters, characterId, snapshot, loading, syncing, o
     <p className="source-note">Sync opens the existing owner-only Apps Script page. It uses the server-side EVE refresh token, then returns here to read the new Firestore snapshot.</p>
     <div className="character-summary"><div><span>Character</span><strong>{character.name}</strong></div><div><span>Total SP</span><strong>{character.totalSp == null ? 'Unknown' : character.totalSp.toLocaleString()}</strong></div><div><span>Skills</span><strong>{character.skillCount ?? 'Unknown'}</strong></div><div><span>Snapshot</span><strong>{formatDate(snapshot?.syncedAt ?? character.syncedAt)}</strong></div></div>
     {loading && <p className="source-note">Loading the latest owner-only snapshot…</p>}
-    <div className="status-grid"><div><span>Skills</span><strong className={'snapshot-status ' + skillsStatus}>{statusLabel(skillsStatus)}</strong></div><div><span>Attributes</span><strong className={'snapshot-status ' + attributesStatus}>{statusLabel(attributesStatus)}</strong></div><div><span>Skill queue</span><strong className={'snapshot-status ' + queueStatus}>{statusLabel(queueStatus)}</strong></div></div>
+    <div className="status-grid"><div><span>Skills</span><strong className={'snapshot-status ' + skillsStatus}>{statusLabel(skillsStatus)}</strong></div><div><span>Attributes</span><strong className={'snapshot-status ' + attributesStatus}>{statusLabel(attributesStatus)}</strong><small>Scope: {scopeStatusLabel(attributesScopeStatus)}</small></div><div><span>Skill queue</span><strong className={'snapshot-status ' + queueStatus}>{statusLabel(queueStatus)}</strong><small>Scope: {scopeStatusLabel(queueScopeStatus)}</small></div></div>
     <section className="character-section"><div className="section-heading"><h3>Character skills</h3><span className="source-pill">SDE names · {skillsStatus === 'available' ? characterSkills.length : 'unknown'} shown</span></div>{skillsStatus === 'available' ? <><label className="skill-search">Find a skill<input type="search" value={skillSearch} onChange={(event) => setSkillSearch(event.target.value)} placeholder="Search trained skills…" /></label>{characterSkills.length > 0 ? <div className="table-wrap"><table className="skills-table"><thead><tr><th>Skill</th><th>Active level</th><th>Trained level</th><th>Skill points</th></tr></thead><tbody>{characterSkills.map((skill) => <tr key={String(skill.skillId)}><td><strong>{skillName(skill.skillId)}</strong><small>Skill ID {skill.skillId}</small></td><td>{formatSkillLevel(skill.activeLevel)}</td><td>{formatSkillLevel(skill.trainedLevel)}</td><td>{formatSkillPoints(skill.skillPoints)}</td></tr>)}</tbody></table></div> : <p className="detail-muted">No character skills match this search.</p>}</> : <p className="unknown-box">Character skills are {statusLabel(skillsStatus).toLowerCase()}. No level or skill-point value is inferred for missing ESI data.</p>}</section>
     <section className="character-section"><div className="section-heading"><h3>Character attributes</h3><span className="source-pill">ESI snapshot</span></div>{attributesStatus === 'available' && snapshot?.attributes ? <div className="attribute-grid character-attributes">{attributes.map((attribute) => <div className="attribute-row" key={attribute.key}><span>{attribute.label}</span><strong>{snapshot.attributes?.[attribute.key] ?? 'Unknown'}</strong></div>)}</div> : <p className="unknown-box">Attributes are {statusLabel(attributesStatus).toLowerCase()}. No value is substituted for missing ESI data.</p>}</section>
-    <section className="character-section"><div className="section-heading"><h3>Skill training queue</h3><span className="source-pill">ESI queue · {queueStatus === 'available' ? queue.length : 'unknown'} entries</span></div>{queueStatus === 'available' ? queue.length > 0 ? <div className="table-wrap"><table className="queue-table"><thead><tr><th>Position</th><th>Skill</th><th>Target level</th><th>SP progress</th><th>Finishes</th><th>Estimate</th></tr></thead><tbody>{queue.map((entry) => <tr key={entry.queuePosition}><td>{entry.queuePosition + 1}</td><td><strong>{skillName(entry.skillId)}</strong><small>Skill ID {entry.skillId}</small></td><td>{entry.finishedLevel}/5</td><td>{formatQueueProgress(entry, snapshot)}</td><td>{formatDate(entry.finishDate)}</td><td>{formatRemaining(entry.finishDate)}</td></tr>)}</tbody></table></div> : <p className="detail-muted">The latest ESI snapshot reports an empty skill queue.</p> : <p className="unknown-box">The skill queue is {statusLabel(queueStatus).toLowerCase()}. No training estimate is inferred from stale or missing data.</p>}</section>
+    <section className="character-section"><div className="section-heading"><h3>Skill training queue</h3><span className="source-pill">ESI queue · {queueStatus === 'available' ? queue.length : 'unknown'} entries</span></div>{queueStatus === 'available' ? queue.length > 0 ? <div className="table-wrap"><table className="queue-table"><thead><tr><th>Position</th><th>Skill</th><th>Target level</th><th>SP progress</th><th>Finishes</th><th>Estimate</th></tr></thead><tbody>{queue.map((entry) => <tr key={entry.queuePosition}><td>{entry.queuePosition + 1}</td><td><strong>{skillName(entry.skillId)}</strong><small>Skill ID {entry.skillId}</small></td><td>{entry.finishedLevel}/5</td><td>{formatQueueProgress(entry, snapshot)}</td><td>{formatDate(entry.finishDate)}</td><td>{formatRemaining(entry.finishDate)}</td></tr>)}</tbody></table></div> : <p className="detail-muted">The latest ESI snapshot reports an empty skill queue.</p> : <p className="unknown-box">The skill queue is {statusLabel(queueStatus).toLowerCase()}. Scope is {scopeStatusLabel(queueScopeStatus).toLowerCase()}. No training estimate is inferred from stale or missing data.</p>}</section>
     <p className="source-note">Queue finish times are ESI-provided expectations. They are displayed separately from trained skill levels and are not used to claim that a skill has completed.</p>
   </section>
 }
@@ -375,7 +384,7 @@ function ActivityBrowser() {
 
 async function readOwnerCharacters() {
   const result = await getDocs(collection(getFirestore(firebaseApp), 'owners', OWNER_UID, 'characters'))
-  return result.docs.map((entry) => ({ id: entry.id, name: entry.data().characterName || entry.id, syncedAt: entry.data().syncedAt, skillCount: entry.data().skillCount, totalSp: entry.data().totalSp, queueCount: entry.data().queueCount, queueStatus: entry.data().queueStatus, attributesStatus: entry.data().attributesStatus }))
+  return result.docs.map((entry) => ({ id: entry.id, name: entry.data().characterName || entry.id, syncedAt: entry.data().syncedAt, skillCount: entry.data().skillCount, totalSp: entry.data().totalSp, queueCount: entry.data().queueCount, queueStatus: entry.data().queueStatus, queueScopeStatus: entry.data().queueScopeStatus, attributesStatus: entry.data().attributesStatus, attributesScopeStatus: entry.data().attributesScopeStatus }))
 }
 
 function App() {
