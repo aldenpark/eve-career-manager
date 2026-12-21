@@ -30,6 +30,9 @@ assert.deepEqual(Array.from(context.eveGrantedScopes_({ scp: ['esi-skills.read_s
   'esi-skills.read_skillqueue.v1',
 ])
 assert.deepEqual(Array.from(context.eveGrantedScopes_({})), [])
+assert.equal(context.scopeStatus_({ scp: ['esi-skills.read_skillqueue.v1'] }, 'esi-skills.read_skillqueue.v1'), 'granted')
+assert.equal(context.scopeStatus_({ scp: ['esi-skills.read_skills.v1'] }, 'esi-skills.read_skillqueue.v1'), 'not-granted')
+assert.equal(context.scopeStatus_({}, 'esi-skills.read_skillqueue.v1'), 'unknown')
 assert.equal(context.optionalEsiStatus_(200), 'available')
 assert.equal(context.optionalEsiStatus_(403), 'denied-scope')
 assert.equal(context.optionalEsiStatus_(401), 'unavailable')
