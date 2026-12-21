@@ -70,6 +70,15 @@ Header: name, faction, group, size, tech/edition, source/build, current characte
 ## Encyclopedia screen
 Search normalized SDE `typeBonus` text, filter by SDE bonus kind, and show the associated skill context and hulls. Functional categories, aliases, explanations and activity suitability are deferred until each mapping has separate evidence; no hardcoded taxonomy examples are claimed current.
 
+## Skills workspace
+The Skill Planner route will become an EVE-inspired skills workspace rather than a simple list. It keeps three related views visible or quickly switchable:
+
+- **Skill Catalogue:** searchable SDE skill groups and skills, with trained level, active level, ESI `skillPoints`, level-V target, and explicit unknown state when the character snapshot is missing or partial.
+- **Skill Plans:** verified AIR/faction plans only when a source inventory and redistribution decision support them; owner-created personal plans are separate and owner-only. A plan shows target skills, prerequisites, completion state, queued versus unqueued work, and ETA assumptions.
+- **Training Queue:** read-only ESI queue entries with position, target level, start/finish timestamps, SP progress, and queue total. Queue-unavailable, stale, denied-scope, and empty-queue states must remain distinct; the app never writes to the EVE queue.
+
+The visual direction may borrow the information architecture of the supplied EVE screenshots—catalogue/plans tabs, skill-group navigation, faction or career plan selectors, and a persistent queue rail—but the implementation remains an original UI. Faction or career association is metadata for sourced plans, not an inference about the character's current faction or membership. Corporate plans and complete official-plan coverage remain unresolved until source and rights research is complete.
+
 ## Career and character views
 Career cards display official top-level and actual validated activity headings; distinguish AIR from Academy, PvE/PvP orientation not restriction. Activity detail shows ship-independent activities, prerequisites and environment/site constraints; fits and eligible alternatives. The current Characters panel lists active character, SP, snapshot freshness, a read-only SDE-named skill inventory with active/trained levels and per-skill SP, ESI attributes, and a queue with ESI SP progress, finish timestamps and derived countdowns. Unknown/unavailable/error states stay explicit; queue time is not treated as proof of skill completion. Skill planning, training-time formula recalculation, and clone policy remain separate work.
 
