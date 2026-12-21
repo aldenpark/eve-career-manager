@@ -1,5 +1,7 @@
 const APPS_SCRIPT_HOST = 'script.google.com'
 
+// Build the browser handoff only. Apps Script owns OAuth, token storage, ESI
+// calls, and Firestore writes; this URL must never carry a credential.
 export function buildEveSyncUrl(configuredUrl, characterId) {
   if (!configuredUrl) throw new Error('EVE sync URL is not configured.')
 
