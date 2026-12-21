@@ -27,7 +27,7 @@ Status: the owner manually ran `writeSyntheticSnapshot()` and `deleteSyntheticSn
 
 The owner-only deployment accepts `?action=sync` and runs `syncEveSkillsSnapshot()`. The public anonymous deployment remains callback-only for EVE SSO.
 
-The approved owner-only deployment was updated to Apps Script version 16 on 2026-12-20. Its stable URL was preserved; no new deployment, trigger, scope, or account resource was created. Version 16 contains the per-skill SP serializer and queue-progress support.
+The approved owner-only deployment was updated to Apps Script version 17 on 2026-12-21 by the merged-main production workflow. Its stable URL was preserved; no new deployment, trigger, scope, or account resource was created. Version 17 contains the per-skill SP serializer and queue-progress support.
 
 The cache state machine and failure handling passed local synthetic tests covering 200, fresh reuse, 304 reuse, cache-loss recovery, one 401 token refresh, refresh-budget enforcement, and 429 `Retry-After` extraction. A direct Apps Script execution-API smoke run was attempted with the existing clasp identity but Google denied function execution before the function ran (`Unable to run script function. Please make sure you have permission to run the script function.`). The owner-only web URL also redirected curl and the available browser session to Google sign-in because no owner session is available here. An owner-authenticated web sync on 2026-12-21 refreshed skills and attributes; the optional queue result was `unavailable`, so no queue payload is claimed.
 
