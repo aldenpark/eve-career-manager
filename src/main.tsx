@@ -55,13 +55,16 @@ type Ship = {
 }
 type SnapshotStatus = 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
 type ScopeStatus = 'granted' | 'not-granted' | 'unknown'
+type SyncStatus = 'success' | 'failed'
 type DateValue = string | { toDate: () => Date }
-type Character = { id: string; name: string; syncedAt?: DateValue; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; attributesStatus?: SnapshotStatus; attributesScopeStatus?: ScopeStatus }
+type Character = { id: string; name: string; syncedAt?: DateValue; lastSyncAttemptAt?: DateValue; lastSyncStatus?: SyncStatus; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; attributesStatus?: SnapshotStatus; attributesScopeStatus?: ScopeStatus }
 type CharacterQueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
 type CharacterAttributes = { charisma?: number; intelligence?: number; memory?: number; perception?: number; willpower?: number; bonusRemaps?: number; accruedRemapCooldownDate?: string; lastRemapDate?: string }
 type CharacterSnapshot = {
   revision?: number
   syncedAt?: DateValue
+  lastSyncAttemptAt?: DateValue
+  lastSyncStatus?: SyncStatus
   skillCount?: number
   totalSp?: number
   skillsStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
@@ -137,8 +140,17 @@ function getSyncState(syncedAt?: DateValue, now = Date.now()): SyncState {
 
 function syncLabel(character?: Character): string {
   if (!character) return 'No character connected'
+  if (character.lastSyncStatus === 'failed') return `${character.name} · Sync failed`
   const state = getSyncState(character.syncedAt)
   return `${character.name} · ${state === 'current' ? 'Synced' : state === 'stale' ? 'Stale snapshot' : 'Sync unknown'}`
+}
+
+function syncStateLabel(state: SyncState): string {
+  return state === 'current' ? 'Current snapshot' : state === 'stale' ? 'Stale snapshot' : 'Snapshot freshness unknown'
+}
+
+function syncStateDescription(state: SyncState): string {
+  return state === 'current' ? 'Showing the latest successful owner snapshot.' : state === 'stale' ? 'Showing the last successful snapshot. The sync is older than 24 hours.' : 'Snapshot freshness is unknown. No new character data is inferred.'
 }
 
 function formatDate(value?: DateValue): string {
@@ -218,6 +230,9 @@ function CharacterPanel({ characters, characterId, snapshot, loading, syncing, o
     { key: 'charisma', label: 'Charisma' },
   ]
   const queue = [...(snapshot?.queue ?? [])].sort((left, right) => left.queuePosition - right.queuePosition)
+  const syncState = getSyncState(snapshot?.syncedAt ?? character.syncedAt)
+  const syncStatus = character.lastSyncStatus ?? snapshot?.lastSyncStatus
+  const lastSyncAttemptAt = character.lastSyncAttemptAt ?? snapshot?.lastSyncAttemptAt
   const normalizedSkillSearch = skillSearch.trim().toLowerCase()
   const characterSkills = [...(snapshot?.skills ?? [])]
     .filter((skill) => !normalizedSkillSearch || skillName(skill.skillId).toLowerCase().includes(normalizedSkillSearch) || String(skill.skillId).includes(normalizedSkillSearch))
@@ -227,6 +242,7 @@ function CharacterPanel({ characters, characterId, snapshot, loading, syncing, o
     <div className="character-toolbar"><label>Active character<select value={characterId} onChange={(event) => onSelect(event.target.value)}>{characters.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label><button className="character-action" type="button" onClick={onSync} disabled={syncing}>{syncing ? 'Opening EVE sync…' : 'Sync EVE data'}</button></div>
     <p className="source-note">Sync opens the existing owner-only Apps Script page. It uses the server-side EVE refresh token, then returns here to read the new Firestore snapshot.</p>
     <div className="character-summary"><div><span>Character</span><strong>{character.name}</strong></div><div><span>Total SP</span><strong>{character.totalSp == null ? 'Unknown' : character.totalSp.toLocaleString()}</strong></div><div><span>Skills</span><strong>{character.skillCount ?? 'Unknown'}</strong></div><div><span>Snapshot</span><strong>{formatDate(snapshot?.syncedAt ?? character.syncedAt)}</strong></div></div>
+    <div className={'sync-freshness ' + (syncStatus === 'failed' ? 'failed' : syncState)} role="status"><strong>{syncStatus === 'failed' ? 'Sync failed' : syncStateLabel(syncState)}</strong><span>{syncStatus === 'failed' ? `Showing the last successful snapshot. Last attempt: ${formatDate(lastSyncAttemptAt)}.` : syncStateDescription(syncState)}</span></div>
     {loading && <p className="source-note">Loading the latest owner-only snapshot…</p>}
     <div className="status-grid"><div><span>Skills</span><strong className={'snapshot-status ' + skillsStatus}>{statusLabel(skillsStatus)}</strong></div><div><span>Attributes</span><strong className={'snapshot-status ' + attributesStatus}>{statusLabel(attributesStatus)}</strong><small>Scope: {scopeStatusLabel(attributesScopeStatus)}</small></div><div><span>Skill queue</span><strong className={'snapshot-status ' + queueStatus}>{statusLabel(queueStatus)}</strong><small>Scope: {scopeStatusLabel(queueScopeStatus)}</small></div></div>
     <section className="character-section"><div className="section-heading"><h3>Character skills</h3><span className="source-pill">SDE names · {skillsStatus === 'available' ? characterSkills.length : 'unknown'} shown</span></div>{skillsStatus === 'available' ? <><label className="skill-search">Find a skill<input type="search" value={skillSearch} onChange={(event) => setSkillSearch(event.target.value)} placeholder="Search trained skills…" /></label>{characterSkills.length > 0 ? <div className="table-wrap"><table className="skills-table"><thead><tr><th>Skill</th><th>Active level</th><th>Trained level</th><th>Skill points</th></tr></thead><tbody>{characterSkills.map((skill) => <tr key={String(skill.skillId)}><td><strong>{skillName(skill.skillId)}</strong><small>Skill ID {skill.skillId}</small></td><td>{formatSkillLevel(skill.activeLevel)}</td><td>{formatSkillLevel(skill.trainedLevel)}</td><td>{formatSkillPoints(skill.skillPoints)}</td></tr>)}</tbody></table></div> : <p className="detail-muted">No character skills match this search.</p>}</> : <p className="unknown-box">Character skills are {statusLabel(skillsStatus).toLowerCase()}. No level or skill-point value is inferred for missing ESI data.</p>}</section>
@@ -384,7 +400,7 @@ function ActivityBrowser() {
 
 async function readOwnerCharacters() {
   const result = await getDocs(collection(getFirestore(firebaseApp), 'owners', OWNER_UID, 'characters'))
-  return result.docs.map((entry) => ({ id: entry.id, name: entry.data().characterName || entry.id, syncedAt: entry.data().syncedAt, skillCount: entry.data().skillCount, totalSp: entry.data().totalSp, queueCount: entry.data().queueCount, queueStatus: entry.data().queueStatus, queueScopeStatus: entry.data().queueScopeStatus, attributesStatus: entry.data().attributesStatus, attributesScopeStatus: entry.data().attributesScopeStatus }))
+  return result.docs.map((entry) => ({ id: entry.id, name: entry.data().characterName || entry.id, syncedAt: entry.data().syncedAt, lastSyncAttemptAt: entry.data().lastSyncAttemptAt, lastSyncStatus: entry.data().lastSyncStatus, skillCount: entry.data().skillCount, totalSp: entry.data().totalSp, queueCount: entry.data().queueCount, queueStatus: entry.data().queueStatus, queueScopeStatus: entry.data().queueScopeStatus, attributesStatus: entry.data().attributesStatus, attributesScopeStatus: entry.data().attributesScopeStatus }))
 }
 
 function App() {
@@ -402,9 +418,9 @@ function App() {
 
   function changeView(nextView: View) { setView(nextView); const url = new URL(window.location.href); if (nextView === 'ships') url.searchParams.delete('view'); else url.searchParams.set('view', nextView); window.history.pushState({}, '', url.pathname + url.search + url.hash) }
   function openShip(shipId: number) { setRequestedShipId(shipId); changeView('ships') }
-  async function loadCharacters() { const entries = await readOwnerCharacters(); setCharacters(entries); setCharacterId((current) => current || entries[0]?.id || '') }
+  async function loadCharacters() { const entries = await readOwnerCharacters(); setCharacters(entries); setCharacterId((current) => current || entries[0]?.id || ''); return entries }
   async function connectCharacter() { setConnecting(true); setConnectionError(''); try { await signInOwner(); await loadCharacters() } catch (error) { setConnectionError(error instanceof Error ? error.message : 'Character lookup failed.') } finally { setConnecting(false) } }
-  async function syncCharacter() { setSyncing(true); setConnectionError(''); try { await signInOwner(); window.location.assign(buildEveSyncUrl(EVE_SYNC_URL)) } catch (error) { setConnectionError(error instanceof Error ? error.message : 'EVE sync could not be started.'); setSyncing(false) } }
+  async function syncCharacter() { setSyncing(true); setConnectionError(''); try { await signInOwner(); const selectedCharacterId = characterId || (await loadCharacters())[0]?.id; if (!selectedCharacterId) throw new Error('Connect an EVE character before syncing.'); window.location.assign(buildEveSyncUrl(EVE_SYNC_URL, selectedCharacterId)) } catch (error) { setConnectionError(error instanceof Error ? error.message : 'EVE sync could not be started.'); setSyncing(false) } }
   useEffect(() => { let cancelled = false; void (async () => { try { if (!await getSignedInOwner() || cancelled) return; await loadCharacters() } catch (error) { if (!cancelled) setConnectionError(error instanceof Error ? error.message : 'Character lookup failed.') } })(); return () => { cancelled = true } }, [])
   useEffect(() => { if (!characterId) { setSnapshot(null); setSnapshotLoading(false); return } let cancelled = false; setSnapshot(null); setSnapshotLoading(true); void (async () => { try { await signInOwner(); const result = await getDocs(query(collection(getFirestore(firebaseApp), 'owners', OWNER_UID, 'characters', characterId, 'snapshots'), orderBy('revision', 'desc'), limit(1))); if (result.empty) throw new Error('Character snapshot is missing.'); if (!cancelled) setSnapshot(result.docs[0].data() as CharacterSnapshot) } catch (error) { if (!cancelled) setConnectionError(error instanceof Error ? error.message : 'Character snapshot lookup failed.') } finally { if (!cancelled) setSnapshotLoading(false) } })(); return () => { cancelled = true } }, [characterId])
 

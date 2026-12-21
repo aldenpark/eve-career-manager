@@ -1,6 +1,6 @@
 const APPS_SCRIPT_HOST = 'script.google.com'
 
-export function buildEveSyncUrl(configuredUrl) {
+export function buildEveSyncUrl(configuredUrl, characterId) {
   if (!configuredUrl) throw new Error('EVE sync URL is not configured.')
 
   let url
@@ -15,5 +15,9 @@ export function buildEveSyncUrl(configuredUrl) {
   }
 
   url.searchParams.set('action', 'sync')
+  if (characterId != null) {
+    if (!/^\d+$/.test(String(characterId))) throw new Error('EVE character ID must be numeric.')
+    url.searchParams.set('characterId', String(characterId))
+  }
   return url.toString()
 }
