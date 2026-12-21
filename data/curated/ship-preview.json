@@ -1,0 +1,171 @@
+{
+  "status": "verified-sde-preview",
+  "sdeRelease": "20261217T111834Z",
+  "sdeBuild": 3857798,
+  "sourceBase": "https://sde.evetech.net/tranquility/20261217T111834Z",
+  "coverage": "Seven pinned hull records for the ship-first UI preview; not the complete published ship catalogue.",
+  "classificationNote": "Career and activity labels are curated classifications, not claims that the SDE itself defines official Academy associations.",
+  "ships": [
+    {
+      "typeId": 605,
+      "name": "Heron",
+      "faction": "Caldari State",
+      "group": "Frigate",
+      "techLevel": 1,
+      "prerequisites": [{"skillId": 3330, "skillName": "Caldari Frigate", "level": 1}],
+      "careers": ["Explorer"],
+      "activities": ["Relic sites", "Data sites", "Cosmic signature scanning", "Wormhole scanning"],
+      "description": "The Heron has good computer and electronic systems, giving it the option of participating in electronic warfare. But it has relatively poor defenses and limited weaponry, so it's more commonly used for scouting and exploration.",
+      "roleBonuses": [
+        {"kind": "fixed", "value": 5, "unitId": 139, "text": "bonus to Relic and Data Analyzer virus strength"}
+      ],
+      "skillBonuses": [
+        {"skillId": 3330, "skillName": "Caldari Frigate", "bonuses": [
+          {"kind": "perLevel", "value": 7.5, "unitId": 105, "text": "bonus to Core and Combat Scanner Probe strength"},
+          {"kind": "perLevel", "value": 5, "unitId": 105, "text": "reduction in Salvager duration"}
+        ]}
+      ]
+    },
+    {
+      "typeId": 11192,
+      "name": "Buzzard",
+      "faction": "Caldari State",
+      "group": "Covert Ops",
+      "techLevel": 2,
+      "prerequisites": [{"skillId": 3330, "skillName": "Caldari Frigate", "level": 5}, {"skillId": 12093, "skillName": "Covert Ops", "level": 1}],
+      "careers": ["Explorer"],
+      "activities": ["Exploration", "Reconnaissance", "Covert operations"],
+      "description": "Designed for commando and espionage operation, its main strength is the ability to travel unseen through enemy territory and to avoid unfavorable encounters.",
+      "roleBonuses": [
+        {"kind": "fixed", "value": 10, "unitId": 139, "text": "bonus to Relic and Data Analyzer virus strength"},
+        {"kind": "capability", "text": "Can fit Covert Ops Cloaking Device and Covert Cynosural Field Generator"},
+        {"kind": "capability", "text": "Cloak reactivation delay reduced to 5 seconds"},
+        {"kind": "fixed", "value": 60, "unitId": 105, "text": "bonus to warp speed and warp acceleration"}
+      ],
+      "skillBonuses": [
+        {"skillId": 3330, "skillName": "Caldari Frigate", "bonuses": [
+          {"kind": "perLevel", "value": 5, "unitId": 105, "text": "reduction to Core and Combat Scanner Probe deviation"},
+          {"kind": "perLevel", "value": 15, "unitId": 105, "text": "reduction in warp drive capacitor need"}
+        ]},
+        {"skillId": 12093, "skillName": "Covert Ops", "bonuses": [
+          {"kind": "perLevel", "value": 20, "unitId": 105, "text": "reduction in Cloaking Devices CPU requirement"},
+          {"kind": "perLevel", "value": 10, "unitId": 105, "text": "bonus to Core and Combat Scanner Probe strength"},
+          {"kind": "perLevel", "value": 10, "unitId": 105, "text": "reduction in time required for Survey Probe scans"}
+        ]}
+      ]
+    },
+    {
+      "typeId": 33468,
+      "name": "Astero",
+      "faction": "Servant Sisters of EVE",
+      "group": "Frigate",
+      "techLevel": 1,
+      "prerequisites": [{"skillId": 3331, "skillName": "Amarr Frigate", "level": 3}, {"skillId": 3328, "skillName": "Gallente Frigate", "level": 3}],
+      "careers": ["Explorer"],
+      "activities": ["Relic sites", "Data sites", "Covert exploration", "Drone combat"],
+      "description": "This was one of the first vessels the Sisters of EVE made available to capsuleers.",
+      "roleBonuses": [
+        {"kind": "fixed", "value": 100, "unitId": 105, "text": "reduction in Cloaking Devices CPU requirement"},
+        {"kind": "fixed", "value": 37.5, "unitId": 105, "text": "bonus to Core and Combat Scanner Probe strength"},
+        {"kind": "fixed", "value": 10, "unitId": 139, "text": "bonus to Relic and Data Analyzer virus strength"},
+        {"kind": "capability", "text": "Can fit Covert Ops Cloaking Device"},
+        {"kind": "capability", "text": "Cloak reactivation delay reduced to 15 seconds"}
+      ],
+      "skillBonuses": [
+        {"skillId": 3328, "skillName": "Gallente Frigate", "bonuses": [
+          {"kind": "perLevel", "value": 20, "unitId": 105, "text": "bonus to Drone hitpoints"}
+        ]},
+        {"skillId": 3331, "skillName": "Amarr Frigate", "bonuses": [
+          {"kind": "perLevel", "value": 4, "unitId": 105, "text": "bonus to all armor resistances"}
+        ]}
+      ]
+    },
+    {
+      "typeId": 32880,
+      "name": "Venture",
+      "faction": "ORE",
+      "group": "Frigate",
+      "techLevel": 1,
+      "prerequisites": [{"skillId": 32918, "skillName": "Mining Frigate", "level": 1}],
+      "careers": ["Industrialist"],
+      "activities": ["Asteroid mining", "Gas harvesting", "Industrial support"],
+      "description": "Recognizing the dire need for a ship capable of fast operation in unsafe territories, ORE created the Venture.",
+      "roleBonuses": [
+        {"kind": "fixed", "value": 2, "unitId": 139, "text": "bonus to ship warp core strength"},
+        {"kind": "fixed", "value": 50, "unitId": 105, "text": "reduction in Industrial Cynosural Field Generator liquid ozone consumption"},
+        {"kind": "fixed", "value": 100, "unitId": 105, "text": "bonus to Mining and Gas Cloud Scoop yield"}
+      ],
+      "skillBonuses": [
+        {"skillId": 32918, "skillName": "Mining Frigate", "bonuses": [
+          {"kind": "perLevel", "value": 5, "unitId": 105, "text": "bonus to Mining yield"},
+          {"kind": "perLevel", "value": 5, "unitId": 105, "text": "reduction in Gas Cloud Scoop duration"}
+        ]}
+      ]
+    },
+    {
+      "typeId": 2998,
+      "name": "Noctis",
+      "faction": "ORE",
+      "group": "Hauler",
+      "techLevel": 1,
+      "prerequisites": [{"skillId": 3184, "skillName": "ORE Hauler", "level": 1}, {"skillId": 3402, "skillName": "Science", "level": 1}, {"skillId": 25863, "skillName": "Salvaging", "level": 1}],
+      "careers": ["Industrialist"],
+      "activities": ["Salvaging", "Wreck recovery"],
+      "description": "The Noctis marks Outer Ring Excavations' entry into the lucrative bulk salvaging market with capabilities far beyond standard haulers.",
+      "roleBonuses": [
+        {"kind": "fixed", "value": 90, "unitId": 105, "text": "reduction to effective distance traveled for jump fatigue"}
+      ],
+      "skillBonuses": [
+        {"skillId": 3184, "skillName": "ORE Hauler", "bonuses": [
+          {"kind": "perLevel", "value": 5, "unitId": 105, "text": "reduction in Tractor Beam duration"},
+          {"kind": "perLevel", "value": 60, "unitId": 105, "text": "bonus to Tractor Beam range and velocity"},
+          {"kind": "perLevel", "value": 5, "unitId": 105, "text": "reduction in Salvager duration"}
+        ]}
+      ]
+    },
+    {
+      "typeId": 621,
+      "name": "Caracal",
+      "faction": "Caldari State",
+      "group": "Cruiser",
+      "techLevel": 1,
+      "prerequisites": [{"skillId": 3334, "skillName": "Caldari Cruiser", "level": 1}],
+      "careers": ["Enforcer"],
+      "activities": ["Missions", "Missile combat", "PvE combat"],
+      "description": "The Caracal is a powerful vessel that specializes in missile deployment.",
+      "roleBonuses": [],
+      "skillBonuses": [
+        {"skillId": 3334, "skillName": "Caldari Cruiser", "bonuses": [
+          {"kind": "perLevel", "value": 5, "unitId": 105, "text": "bonus to Rapid Light Missile, Heavy Missile and Heavy Assault Missile Launcher rate of fire"},
+          {"kind": "perLevel", "value": 10, "unitId": 105, "text": "bonus to Heavy Missile and Heavy Assault Missile max velocity"}
+        ]}
+      ]
+    },
+    {
+      "typeId": 11978,
+      "name": "Scimitar",
+      "faction": "Minmatar Republic",
+      "group": "Logistics",
+      "techLevel": 2,
+      "prerequisites": [{"skillId": 3333, "skillName": "Minmatar Cruiser", "level": 5}, {"skillId": 12096, "skillName": "Logistics Cruisers", "level": 1}],
+      "careers": ["Soldier of Fortune"],
+      "activities": ["Logistics", "Fleet support", "Remote shield repair"],
+      "description": "Built with special tracking support arrays, the Scimitar was designed in large part to assist heavy combat vessels in tracking fast-moving targets.",
+      "roleBonuses": [
+        {"kind": "fixed", "value": 50, "unitId": 105, "text": "reduction in Remote Shield Booster CPU requirement"}
+      ],
+      "skillBonuses": [
+        {"skillId": 3333, "skillName": "Minmatar Cruiser", "bonuses": [
+          {"kind": "perLevel", "value": 5, "unitId": 105, "text": "bonus to Remote Tracking Computer falloff"},
+          {"kind": "perLevel", "value": 20, "unitId": 105, "text": "bonus to Logistic Drone transfer amount"},
+          {"kind": "perLevel", "value": 60, "unitId": 105, "text": "bonus to Remote Shield Booster optimal range and falloff"}
+        ]},
+        {"skillId": 12096, "skillName": "Logistics Cruisers", "bonuses": [
+          {"kind": "perLevel", "value": 10, "unitId": 105, "text": "bonus to Remote Tracking Computer effectiveness"},
+          {"kind": "perLevel", "value": 15, "unitId": 105, "text": "reduction in Remote Shield Booster activation cost"},
+          {"kind": "perLevel", "value": 15, "unitId": 105, "text": "reduction in Shield Extender signature radius penalty"}
+        ]}
+      ]
+    }
+  ]
+}

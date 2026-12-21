@@ -1,0 +1,1909 @@
+{
+  "status": "community-evidence-snapshot",
+  "retrievedAt": "2026-12-20",
+  "source": {
+    "id": "eve-university-ship-type-quick-reference",
+    "title": "EVE University Wiki — Ship type quick reference",
+    "url": "https://wiki.eveuniversity.org/Ship_type_quick_reference",
+    "license": "CC BY-SA 4.0",
+    "caveat": "The source page warns that the list is partly incomplete, may contain outdated notes, and contains known errors."
+  },
+  "coverage": "Community role evidence is derived from explicit class and notes text in the pinned source page. It is not an official EVE career or SDE field.",
+  "unmatchedShipNames": [
+    "Augoror Navy Issue",
+    "Catalyst Navy Issue",
+    "Civilian Amarr Shuttle",
+    "Civilian Caldari Shuttle",
+    "Civilian Gallente Shuttle",
+    "Civilian Minmatar Shuttle",
+    "Drake Navy Issue",
+    "Hurricane Fleet Issue",
+    "Imicus Navy Issue",
+    "Interbus Shuttle",
+    "Magnate Sarum",
+    "Maulus Navy Issue",
+    "Megathron Navy Issue",
+    "Miasmos Amastris Ed.",
+    "Miasmos Quafe Ultra Ed.",
+    "Miasmos Quafe Ultramarine Ed.",
+    "Omen Navy Issue",
+    "Probe Fleet Issue",
+    "Raven Navy Issue",
+    "Scythe Fleet Issue",
+    "Tempest Fleet Issue",
+    "Typhoon Fleet Issue",
+    "Vexor Navy Issue"
+  ],
+  "ships": [
+    {
+      "typeId": 22448,
+      "name": "Absolution",
+      "roles": [
+        "Fleet command"
+      ],
+      "evidence": [
+        {
+          "role": "Fleet command",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Command Ship · Notes: Laser cap bonus, Armor+Info Command"
+        }
+      ]
+    },
+    {
+      "typeId": 11188,
+      "name": "Anathema",
+      "roles": [
+        "Exploration",
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: CovOps; Scanning; CovertCyno"
+        },
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: CovOps; Scanning; CovertCyno"
+        }
+      ]
+    },
+    {
+      "typeId": 28848,
+      "name": "Anshar",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Jump Freighter · Notes: JumpDrive"
+        }
+      ]
+    },
+    {
+      "typeId": 11969,
+      "name": "Arazu",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Force Recon Ship · Notes: CovOps; RSD Amt; Warp Dsrpt Rng; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 628,
+      "name": "Arbitrator",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Cruiser · Notes: Tracking Disrupt Amt"
+        }
+      ]
+    },
+    {
+      "typeId": 28850,
+      "name": "Ark",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Jump Freighter · Notes: JumpDrive"
+        }
+      ]
+    },
+    {
+      "typeId": 22466,
+      "name": "Astarte",
+      "roles": [
+        "Logistics",
+        "Fleet command"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Command Ship · Notes: Local Armor Rep; Armor+Skirm Command"
+        },
+        {
+          "role": "Fleet command",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Command Ship · Notes: Local Armor Rep; Armor+Skirm Command"
+        }
+      ]
+    },
+    {
+      "typeId": 11567,
+      "name": "Avatar",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Titan · Notes: DoomsdayDevice; EWAR Resist; Warp Strength; JumpDrive; JumpBridge"
+        }
+      ]
+    },
+    {
+      "typeId": 648,
+      "name": "Badger",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler · Notes: Higher Warp Speed"
+        }
+      ]
+    },
+    {
+      "typeId": 582,
+      "name": "Bantam",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Shield Xfer rng, amt, & cost"
+        }
+      ]
+    },
+    {
+      "typeId": 11985,
+      "name": "Basilisk",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Logistics Cruiser · Notes: Shield Xfer rng, amt, cost, & fitting; Cap Xfer rng, cost, & fitting; Logi Drone amt"
+        }
+      ]
+    },
+    {
+      "typeId": 630,
+      "name": "Bellicose",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Cruiser · Notes: Target Painter Amt"
+        }
+      ]
+    },
+    {
+      "typeId": 1944,
+      "name": "Bestower",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler · Notes: Large Cargo"
+        }
+      ]
+    },
+    {
+      "typeId": 632,
+      "name": "Blackbird",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Cruiser · Notes: ECM Rng & Strength"
+        }
+      ]
+    },
+    {
+      "typeId": 12013,
+      "name": "Broadsword",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Heavy Interdiction Cruiser · Notes: Warp Disruption Field Generator"
+        }
+      ]
+    },
+    {
+      "typeId": 16229,
+      "name": "Brutix",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Battlecruiser · Notes: Armor Rep, Hybrid Range"
+        }
+      ]
+    },
+    {
+      "typeId": 599,
+      "name": "Burst",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Shield Xfer rng, amt, & cost"
+        }
+      ]
+    },
+    {
+      "typeId": 12731,
+      "name": "Bustard",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Deep Space Transport · Notes: Warp Strength; Shield Rep"
+        }
+      ]
+    },
+    {
+      "typeId": 11192,
+      "name": "Buzzard",
+      "roles": [
+        "Exploration",
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: CovOps; Scanning; Covert Cyno"
+        },
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: CovOps; Scanning; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 42246,
+      "name": "Caedes",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate"
+        }
+      ]
+    },
+    {
+      "typeId": 33675,
+      "name": "Chameleon",
+      "roles": [
+        "Covert operations",
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Cruiser · Notes: Special Edition; Guristas; ECM Str & cost; CopOps; Covert Cyno; Kinetic / Thermal damage"
+        },
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Cruiser · Notes: Special Edition; Guristas; ECM Str & cost; CopOps; Covert Cyno; Kinetic / Thermal damage"
+        }
+      ]
+    },
+    {
+      "typeId": 20185,
+      "name": "Charon",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Freighter"
+        }
+      ]
+    },
+    {
+      "typeId": 11182,
+      "name": "Cheetah",
+      "roles": [
+        "Exploration",
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: CovOps; Scanning; Covert Cyno"
+        },
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: CovOps; Scanning; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 23915,
+      "name": "Chimera",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Carrier · Notes: ECM Fighter Rng; JumpDrive; LongTargetRange"
+        }
+      ]
+    },
+    {
+      "typeId": 33397,
+      "name": "Chremoas",
+      "roles": [
+        "Exploration",
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: Special Edition; Angel Cartel; CovOps; No Decloak Delay; Covert Cyno; Scanning"
+        },
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: Special Edition; Angel Cartel; CovOps; No Decloak Delay; Covert Cyno; Scanning"
+        }
+      ]
+    },
+    {
+      "typeId": 22468,
+      "name": "Claymore",
+      "roles": [
+        "Fleet command"
+      ],
+      "evidence": [
+        {
+          "role": "Fleet command",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Command Ship · Notes: Local Shield Rep; Shield+Skirm Command"
+        }
+      ]
+    },
+    {
+      "typeId": 17476,
+      "name": "Covetor",
+      "roles": [
+        "Mining"
+      ],
+      "evidence": [
+        {
+          "role": "Mining",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Mining Barge · Notes: Mining, high yield"
+        }
+      ]
+    },
+    {
+      "typeId": 12729,
+      "name": "Crane",
+      "roles": [
+        "Exploration",
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Blockade Runner · Notes: CovOps; Covert Cyno; Immune to Cargo Scan"
+        },
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Blockade Runner · Notes: CovOps; Covert Cyno; Immune to Cargo Scan"
+        }
+      ]
+    },
+    {
+      "typeId": 11176,
+      "name": "Crow",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Interceptor · Notes: MWD Sig Radius; Missile Rng; Scram/Point Rng; Web/Scram/Point cost; Interdiction Nullified"
+        }
+      ]
+    },
+    {
+      "typeId": 2161,
+      "name": "Crucifier",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Tracking Disrupt Range & Amt"
+        }
+      ]
+    },
+    {
+      "typeId": 20125,
+      "name": "Curse",
+      "roles": [
+        "Exploration",
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Combat Recon Ship · Notes: NOS/Neut Rng/Amt; Tracking Disrupt Amt; D-Scan Immune"
+        },
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Combat Recon Ship · Notes: NOS/Neut Rng/Amt; Tracking Disrupt Amt; D-Scan Immune"
+        }
+      ]
+    },
+    {
+      "typeId": 22474,
+      "name": "Damnation",
+      "roles": [
+        "Mining"
+      ],
+      "evidence": [
+        {
+          "role": "Mining",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Command Ship · Notes: Armored Warfare"
+        }
+      ]
+    },
+    {
+      "typeId": 12017,
+      "name": "Devoter",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Heavy Interdiction Cruiser · Notes: Warp Disruption Field Generator"
+        }
+      ]
+    },
+    {
+      "typeId": 22442,
+      "name": "Eos",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Command Ship · Notes: Armor Rep; Drone Bay; Information Warfare"
+        }
+      ]
+    },
+    {
+      "typeId": 655,
+      "name": "Epithal",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler · Notes: PI bay"
+        }
+      ]
+    },
+    {
+      "typeId": 671,
+      "name": "Erebus",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Titan · Notes: Doomsday Device; Immune to EWAR"
+        }
+      ]
+    },
+    {
+      "typeId": 22460,
+      "name": "Eris",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Interdictor · Notes: Interdiction Sphere Launcher"
+        }
+      ]
+    },
+    {
+      "typeId": 32790,
+      "name": "Etana",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Logistics Cruiser"
+        }
+      ]
+    },
+    {
+      "typeId": 634,
+      "name": "Exequror",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Cruiser · Notes: Armor Xfer rng; Logi drone amt"
+        }
+      ]
+    },
+    {
+      "typeId": 11957,
+      "name": "Falcon",
+      "roles": [
+        "Covert operations",
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Force Recon Ship · Notes: CovOps; ECM Strength; Covert Cyno"
+        },
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Force Recon Ship · Notes: CovOps; ECM Strength; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 20189,
+      "name": "Fenrir",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Freighter"
+        }
+      ]
+    },
+    {
+      "typeId": 35781,
+      "name": "Fiend",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Heavy Interdiction Cruiser"
+        }
+      ]
+    },
+    {
+      "typeId": 22464,
+      "name": "Flycatcher",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Interdictor · Notes: Interdiction Sphere Launcher"
+        }
+      ]
+    },
+    {
+      "typeId": 28710,
+      "name": "Golem",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Marauder · Notes: Shield Rep; Target Paint Amt"
+        }
+      ]
+    },
+    {
+      "typeId": 584,
+      "name": "Griffin",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: ECM Strength & cap bonus"
+        }
+      ]
+    },
+    {
+      "typeId": 11987,
+      "name": "Guardian",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Logistics Cruiser · Notes: Rmt Armor Rep; Rmt Energy Xfer"
+        }
+      ]
+    },
+    {
+      "typeId": 22852,
+      "name": "Hel",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Supercarrier · Notes: Rmt Shield Rep/Rmt Armor Rep Rng; F. Bombers"
+        }
+      ]
+    },
+    {
+      "typeId": 11172,
+      "name": "Helios",
+      "roles": [
+        "Exploration",
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: CovOps; Scanning"
+        },
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate · Notes: CovOps; Scanning"
+        }
+      ]
+    },
+    {
+      "typeId": 22452,
+      "name": "Heretic",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Interdictor · Notes: Interdiction Sphere Launcher"
+        }
+      ]
+    },
+    {
+      "typeId": 605,
+      "name": "Heron",
+      "roles": [
+        "Exploration"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Scan Str"
+        }
+      ]
+    },
+    {
+      "typeId": 651,
+      "name": "Hoarder",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler"
+        }
+      ]
+    },
+    {
+      "typeId": 12034,
+      "name": "Hound",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Stealth Bomber · Notes: CovOps; Torpedos; Bomb Launcher"
+        }
+      ]
+    },
+    {
+      "typeId": 11961,
+      "name": "Huginn",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Combat Recon Ship · Notes: Web Rng; Target Painter Amt"
+        }
+      ]
+    },
+    {
+      "typeId": 48636,
+      "name": "Hydra",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Covert Ops Frigate"
+        }
+      ]
+    },
+    {
+      "typeId": 11387,
+      "name": "Hyena",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Electronic Attack Frigate · Notes: Web Rng; Target Painter Amt;"
+        }
+      ]
+    },
+    {
+      "typeId": 24690,
+      "name": "Hyperion",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Battleship · Notes: Armor Rep"
+        }
+      ]
+    },
+    {
+      "typeId": 601,
+      "name": "Ibis",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Corvette · Notes: ECM jam bonus."
+        }
+      ]
+    },
+    {
+      "typeId": 607,
+      "name": "Imicus",
+      "roles": [
+        "Exploration",
+        "Salvaging"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Scan Str; codebreaker, analyzer, salvager cycle time"
+        },
+        {
+          "role": "Salvaging",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Scan Str; codebreaker, analyzer, salvager cycle time"
+        }
+      ]
+    },
+    {
+      "typeId": 596,
+      "name": "Impairor",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Corvette · Notes: Tracking disrupt bonus."
+        }
+      ]
+    },
+    {
+      "typeId": 12753,
+      "name": "Impel",
+      "roles": [
+        "Hauling",
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Deep Space Transport · Notes: Warp Strength; Armor Rep"
+        },
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Deep Space Transport · Notes: Warp Strength; Armor Rep"
+        }
+      ]
+    },
+    {
+      "typeId": 594,
+      "name": "Incursus",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Armor rep"
+        }
+      ]
+    },
+    {
+      "typeId": 590,
+      "name": "Inquisitor",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Armor rep rng & amt"
+        }
+      ]
+    },
+    {
+      "typeId": 657,
+      "name": "Iteron Mark V",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler"
+        }
+      ]
+    },
+    {
+      "typeId": 11194,
+      "name": "Kitsune",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Electronic Attack Frigate · Notes: ECM Strength; ECM Range"
+        }
+      ]
+    },
+    {
+      "typeId": 28661,
+      "name": "Kronos",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Marauder · Notes: Armor Rep; Web Amt"
+        }
+      ]
+    },
+    {
+      "typeId": 654,
+      "name": "Kryos",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler · Notes: Mineral + Ice bays"
+        }
+      ]
+    },
+    {
+      "typeId": 60764,
+      "name": "Laelaps",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Heavy Interdiction Cruiser"
+        }
+      ]
+    },
+    {
+      "typeId": 3764,
+      "name": "Leviathan",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Titan · Notes: Doomsday Device; Immune to EWAR"
+        }
+      ]
+    },
+    {
+      "typeId": 29248,
+      "name": "Magnate",
+      "roles": [
+        "Exploration"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Scan Str"
+        }
+      ]
+    },
+    {
+      "typeId": 652,
+      "name": "Mammoth",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler"
+        }
+      ]
+    },
+    {
+      "typeId": 12032,
+      "name": "Manticore",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Stealth Bomber · Notes: CovOps; Torpedos; Bomb Launcher"
+        }
+      ]
+    },
+    {
+      "typeId": 12747,
+      "name": "Mastodon",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Deep Space Transport · Notes: Warp Strength; Shield Rep"
+        }
+      ]
+    },
+    {
+      "typeId": 656,
+      "name": "Miasmos",
+      "roles": [
+        "Mining",
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Mining",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler · Notes: Ore bay"
+        },
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler · Notes: Ore bay"
+        }
+      ]
+    },
+    {
+      "typeId": 24700,
+      "name": "Myrmidon",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Battlecruiser · Notes: Armor Rep"
+        }
+      ]
+    },
+    {
+      "typeId": 11377,
+      "name": "Nemesis",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Stealth Bomber · Notes: CovOps; Torpedos; Bomb Launcher"
+        }
+      ]
+    },
+    {
+      "typeId": 650,
+      "name": "Nereus",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler"
+        }
+      ]
+    },
+    {
+      "typeId": 24483,
+      "name": "Nidhoggur",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Carrier · Notes: Rmt Shield Rep/Rmt Armor Rep Rng; Fighters"
+        }
+      ]
+    },
+    {
+      "typeId": 2998,
+      "name": "Noctis",
+      "roles": [
+        "Salvaging"
+      ],
+      "evidence": [
+        {
+          "role": "Salvaging",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Industrial · Notes: Salvaging ship"
+        }
+      ]
+    },
+    {
+      "typeId": 28846,
+      "name": "Nomad",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Jump Freighter · Notes: Cyno Capable"
+        }
+      ]
+    },
+    {
+      "typeId": 23913,
+      "name": "Nyx",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Supercarrier · Notes: Rmt Shield Rep/Rmt Armor Rep Rng; F. Bombers"
+        }
+      ]
+    },
+    {
+      "typeId": 20187,
+      "name": "Obelisk",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Freighter"
+        }
+      ]
+    },
+    {
+      "typeId": 12745,
+      "name": "Occator",
+      "roles": [
+        "Hauling",
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Deep Space Transport · Notes: Warp Strength; Armor Rep"
+        },
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Deep Space Transport · Notes: Warp Strength; Armor Rep"
+        }
+      ]
+    },
+    {
+      "typeId": 11989,
+      "name": "Oneiros",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Logistics Cruiser · Notes: Rmt Armor Rep; Tracking Links"
+        }
+      ]
+    },
+    {
+      "typeId": 11995,
+      "name": "Onyx",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Heavy Interdiction Cruiser · Notes: Warp Disruption Field Generator"
+        }
+      ]
+    },
+    {
+      "typeId": 28606,
+      "name": "Orca",
+      "roles": [
+        "Industrial command",
+        "Fleet command"
+      ],
+      "evidence": [
+        {
+          "role": "Industrial command",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Industrial · Notes: Industrial Command Ship"
+        },
+        {
+          "role": "Fleet command",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Industrial · Notes: Industrial Command Ship"
+        }
+      ]
+    },
+    {
+      "typeId": 620,
+      "name": "Osprey",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Cruiser · Notes: Shield Xfer rng; Energy Xfer rng & amt"
+        }
+      ]
+    },
+    {
+      "typeId": 28659,
+      "name": "Paladin",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Marauder · Notes: Armor Rep; Web Amt"
+        }
+      ]
+    },
+    {
+      "typeId": 22440,
+      "name": "Panther",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Black Ops Battleship · Notes: Cloak Speed; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 12021,
+      "name": "Phobos",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Heavy Interdiction Cruiser · Notes: Warp Disruption Field Generator"
+        }
+      ]
+    },
+    {
+      "typeId": 11965,
+      "name": "Pilgrim",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Force Recon Ship · Notes: CovOps; NOS/Neut Amt; TD Amt; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 42244,
+      "name": "Porpoise",
+      "roles": [
+        "Industrial command",
+        "Fleet command"
+      ],
+      "evidence": [
+        {
+          "role": "Industrial command",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Industrial · Notes: Industrial Command Ship"
+        },
+        {
+          "role": "Fleet command",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Industrial · Notes: Industrial Command Ship"
+        }
+      ]
+    },
+    {
+      "typeId": 586,
+      "name": "Probe",
+      "roles": [
+        "Exploration"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Scan Str"
+        }
+      ]
+    },
+    {
+      "typeId": 17480,
+      "name": "Procurer",
+      "roles": [
+        "Mining"
+      ],
+      "evidence": [
+        {
+          "role": "Mining",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Mining Barge · Notes: Mining"
+        }
+      ]
+    },
+    {
+      "typeId": 12733,
+      "name": "Prorator",
+      "roles": [
+        "Exploration",
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Blockade Runner · Notes: CovOps; Covert Cyno; Immune to Cargo Scan"
+        },
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Blockade Runner · Notes: CovOps; Covert Cyno; Immune to Cargo Scan"
+        }
+      ]
+    },
+    {
+      "typeId": 20183,
+      "name": "Providence",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Freighter"
+        }
+      ]
+    },
+    {
+      "typeId": 12735,
+      "name": "Prowler",
+      "roles": [
+        "Exploration",
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Blockade Runner · Notes: CovOps; Covert Cyno; Immune to Cargo Scan"
+        },
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Blockade Runner · Notes: CovOps; Covert Cyno; Immune to Cargo Scan"
+        }
+      ]
+    },
+    {
+      "typeId": 12038,
+      "name": "Purifier",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Stealth Bomber · Notes: CovOps; Torpedos; Bomb Launcher"
+        }
+      ]
+    },
+    {
+      "typeId": 42245,
+      "name": "Rabisu",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Logistics Cruiser"
+        }
+      ]
+    },
+    {
+      "typeId": 23773,
+      "name": "Ragnarok",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Titan · Notes: Doomsday Device; Immune to EWAR"
+        }
+      ]
+    },
+    {
+      "typeId": 11963,
+      "name": "Rapier",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Force Recon Ship · Notes: CovOps; Web Rng; TP Amt ; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 588,
+      "name": "Reaper",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Corvette · Notes: Target paint bonus."
+        }
+      ]
+    },
+    {
+      "typeId": 22428,
+      "name": "Redeemer",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Black Ops Battleship · Notes: Cloak Speed; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 17478,
+      "name": "Retriever",
+      "roles": [
+        "Mining"
+      ],
+      "evidence": [
+        {
+          "role": "Mining",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Mining Barge · Notes: Mining"
+        }
+      ]
+    },
+    {
+      "typeId": 3514,
+      "name": "Revenant",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Supercarrier · Notes: Sansha; Rmt Shield Rep/Rmt Energy Xfer Rng"
+        }
+      ]
+    },
+    {
+      "typeId": 28844,
+      "name": "Rhea",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Jump Freighter · Notes: Cyno Capable"
+        }
+      ]
+    },
+    {
+      "typeId": 49712,
+      "name": "Rodiva",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Cruiser · Notes: Logistics"
+        }
+      ]
+    },
+    {
+      "typeId": 11959,
+      "name": "Rook",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Combat Recon Ship · Notes: ECM Strength"
+        }
+      ]
+    },
+    {
+      "typeId": 22456,
+      "name": "Sabre",
+      "roles": [
+        "Interdiction"
+      ],
+      "evidence": [
+        {
+          "role": "Interdiction",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Interdictor · Notes: Interdiction Sphere Launcher"
+        }
+      ]
+    },
+    {
+      "typeId": 11978,
+      "name": "Scimitar",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Logistics Cruiser · Notes: Rmt Shield Rep; Tracking Links"
+        }
+      ]
+    },
+    {
+      "typeId": 640,
+      "name": "Scorpion",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Battleship · Notes: ECM Strength; ECM Range"
+        }
+      ]
+    },
+    {
+      "typeId": 631,
+      "name": "Scythe",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Cruiser · Notes: Shield Xfer rng; Logi drone amt"
+        }
+      ]
+    },
+    {
+      "typeId": 11190,
+      "name": "Sentinel",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Electronic Attack Frigate · Notes: NOS/Neut Rng/Amt; Weapon Disruptor Effectiveness"
+        }
+      ]
+    },
+    {
+      "typeId": 19744,
+      "name": "Sigil",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler"
+        }
+      ]
+    },
+    {
+      "typeId": 22430,
+      "name": "Sin",
+      "roles": [
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Black Ops Battleship · Notes: Cloak Speed; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 649,
+      "name": "Tayra",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler · Notes: Large Cargo |"
+        }
+      ]
+    },
+    {
+      "typeId": 23911,
+      "name": "Thanatos",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Carrier · Notes: Rmt Shield Rep/Rmt Armor Rep Rng; Fighters"
+        }
+      ]
+    },
+    {
+      "typeId": 606,
+      "name": "Velator",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Corvette · Notes: Sensor damp bonus."
+        }
+      ]
+    },
+    {
+      "typeId": 32880,
+      "name": "Venture",
+      "roles": [
+        "Mining"
+      ],
+      "evidence": [
+        {
+          "role": "Mining",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Mining & gas yield; +2 warp stab"
+        }
+      ]
+    },
+    {
+      "typeId": 12743,
+      "name": "Viator",
+      "roles": [
+        "Exploration",
+        "Covert operations"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Blockade Runner · Notes: CovOps; Covert Cyno; Immune to Cargo Scan"
+        },
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Blockade Runner · Notes: CovOps; Covert Cyno; Immune to Cargo Scan"
+        }
+      ]
+    },
+    {
+      "typeId": 3766,
+      "name": "Vigil",
+      "roles": [
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Target Paint Amt; Velocity Bonus"
+        }
+      ]
+    },
+    {
+      "typeId": 22436,
+      "name": "Widow",
+      "roles": [
+        "Covert operations",
+        "Electronic warfare"
+      ],
+      "evidence": [
+        {
+          "role": "Covert operations",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Black Ops Battleship · Notes: Cloak Speed; ECM Strength; Covert Cyno"
+        },
+        {
+          "role": "Electronic warfare",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Black Ops Battleship · Notes: Cloak Speed; ECM Strength; Covert Cyno"
+        }
+      ]
+    },
+    {
+      "typeId": 653,
+      "name": "Wreathe",
+      "roles": [
+        "Hauling"
+      ],
+      "evidence": [
+        {
+          "role": "Hauling",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Hauler"
+        }
+      ]
+    },
+    {
+      "typeId": 23917,
+      "name": "Wyvern",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Supercarrier · Notes: Rmt Shield Rep/Rmt Energy Xfer Rng; F. Bombers"
+        }
+      ]
+    },
+    {
+      "typeId": 49713,
+      "name": "Zarmazd",
+      "roles": [
+        "Logistics"
+      ],
+      "evidence": [
+        {
+          "role": "Logistics",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Logistics Cruiser"
+        }
+      ]
+    },
+    {
+      "typeId": 2078,
+      "name": "Zephyr",
+      "roles": [
+        "Exploration"
+      ],
+      "evidence": [
+        {
+          "role": "Exploration",
+          "sourceId": "eve-university-ship-type-quick-reference",
+          "text": "Class: Frigate · Notes: Limited Edition; Probe Launcher"
+        }
+      ]
+    }
+  ]
+}

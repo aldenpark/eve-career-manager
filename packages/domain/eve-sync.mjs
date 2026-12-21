@@ -1,0 +1,19 @@
+const APPS_SCRIPT_HOST = 'script.google.com'
+
+export function buildEveSyncUrl(configuredUrl) {
+  if (!configuredUrl) throw new Error('EVE sync URL is not configured.')
+
+  let url
+  try {
+    url = new URL(configuredUrl)
+  } catch {
+    throw new Error('EVE sync URL is invalid.')
+  }
+
+  if (url.protocol !== 'https:' || url.hostname !== APPS_SCRIPT_HOST || !url.pathname.startsWith('/macros/s/')) {
+    throw new Error('EVE sync URL must be an HTTPS Apps Script deployment URL.')
+  }
+
+  url.searchParams.set('action', 'sync')
+  return url.toString()
+}

@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// Single-owner rules for the approved Firebase project.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function owner() {
+      return signedIn() && request.auth.uid == '__FIREBASE_OWNER_UID__';
+    }
+
+    function ownPath(uid) {
+      return owner() && uid == request.auth.uid;
+    }
+
+    match /owners/{uid} {
+      allow read: if ownPath(uid);
+      allow create, update: if ownPath(uid)
+        && request.resource.data.keys().hasOnly(['preferences', 'activeCharacterId', 'schemaVersion']);
+      allow delete: if false;
+
+      match /characters/{characterId} {
+        allow read: if ownPath(uid);
+        allow write: if false;
+
+        match /snapshots/{revision} {
+          allow read: if ownPath(uid);
+          allow write: if false;
+        }
+      }
+
+      match /{collection}/{documentId} {
+        allow read: if ownPath(uid);
+        allow create, update: if ownPath(uid)
+          && collection in ['fits', 'plans', 'favorites'];
+        allow delete: if ownPath(uid) && collection in ['fits', 'plans', 'favorites'];
+      }
+
+      match /{path=**} {
+        allow read, write: if false;
+      }
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
