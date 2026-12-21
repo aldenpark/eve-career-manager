@@ -1,0 +1,38 @@
+{
+  "hosting": {
+    "site": "eve-career-manager",
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": true,
+    "headers": [{
+      "source": "/",
+      "headers": [{
+        "key": "Cache-Control",
+        "value": "no-cache, no-store"
+      }]
+    }, {
+      "source": "/index.html",
+      "headers": [{
+        "key": "Cache-Control",
+        "value": "no-cache, no-store"
+      }]
+    }],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "nam5",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "singleProjectMode": true,
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    }
+  }
+}

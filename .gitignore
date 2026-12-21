@@ -1,0 +1,46 @@
+# dependencies, build outputs, test artifacts
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.firebase/
+firebase-debug*.log
+firestore-debug*.log
+ui-debug.log
+playwright-report/
+test-results/
+.playwright-mcp/
+*.tsbuildinfo
+# credentials and personal data
+.env
+.env.*
+!.env.example
+.clasp.json
+.clasprc.json
+.clasprc*
+*service-account*.json
+*serviceAccount*.json
+*credentials*.json
+*client_secret*.json
+*.pem
+*.key
+secrets/
+private/
+data/private/
+exports/private/
+*.tokens.json
+# large upstream artifacts (retain manifests and curated inputs)
+data/raw/
+data/generated/*
+!data/generated/ship-catalog.json
+data/generated/releases/
+*.zip
+*.log
+# editors and OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+.idea/
+.DS_Store
+Thumbs.db

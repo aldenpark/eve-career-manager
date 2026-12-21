@@ -1,0 +1,73 @@
+{
+  "source": "https://sde.evetech.net/tranquility/latest/",
+  "release": "20261217T111834Z",
+  "buildNumber": 3857798,
+  "releaseDate": "2026-12-17T11:18:34Z",
+  "tables": {
+    "categories": {
+      "version": "d18645f30d42450d55a25d8e8cd1c9f57e16fd491c97b00f2233d5daec10fa43",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/categories.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/categories.schema.json"
+    },
+    "groups": {
+      "version": "87664925175eecc126b7aec43cb741d2bcf490c792254323328dc806b6b138f2",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/groups.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/groups.schema.json"
+    },
+    "types": {
+      "version": "07aa790460c86066de5a80240de27691cd786a26664f3a3971c238a7f6855010",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/types.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/types.schema.json"
+    },
+    "typeBonus": {
+      "version": "cfc27a18210b6bc871877289a6603aba7f35a6fda156aff6bc9fdef6d92bcc55",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/typeBonus.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/typeBonus.schema.json"
+    },
+    "typeDogma": {
+      "version": "c9daa9f3168d6d85242e11637801a2f7ec53a4b5a03a15ebf41495e528a79aa4",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/typeDogma.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/typeDogma.schema.json"
+    },
+    "dogmaAttributes": {
+      "version": "3f9ccf8867a27e5f0e5e0f2ece48f9d2d15fc9d114157a6c4cf038eb15b08186",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/dogmaAttributes.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/dogmaAttributes.schema.json"
+    },
+    "dogmaEffects": {
+      "version": "7b1726b497cf1887e8f87fb257b6d65cc2c40998f95e1caf2d4c525e745a640f",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/dogmaEffects.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/dogmaEffects.schema.json"
+    },
+    "dogmaUnits": {
+      "version": "3a20cac885bd2ead6f3cf9dfbe1d25a380a239ec6e3fca9b03fe881ae1b8ccad",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/dogmaUnits.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/dogmaUnits.schema.json"
+    },
+    "factions": {
+      "version": "413e0e43d5ee691efbfb6b93ef83df99a6515b0dd657d6cf0b86598eb753b534",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/factions.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/factions.schema.json"
+    },
+    "metaGroups": {
+      "version": "14a63d134948a9b9079280a9f9428989a8d02f1c237b51a1ced012b1ab8ca27b",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/metaGroups.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/metaGroups.schema.json"
+    },
+    "shipTreeElements": {
+      "version": "5b9fc24bd1d344b3d95f1cf669f3802d0e0ad9adbf3bc5bb29ea64476e834909",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/shipTreeElements.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/shipTreeElements.schema.json"
+    },
+    "shipTreeFactions": {
+      "version": "87c0637581ff6a8ebe542006333073f01ff6d23f03383017900ffe77eeb62048",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/shipTreeFactions.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/shipTreeFactions.schema.json"
+    },
+    "shipTreeGroups": {
+      "version": "83b4ba5a7903bdd3c99c41e28e8068998ee9a2efea4ef5f2a6ff8eb7bf8ae7cc",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/shipTreeGroups.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/shipTreeGroups.schema.json"
+    }
+  }
+}

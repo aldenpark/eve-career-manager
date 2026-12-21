@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "sourceDate": "2026-12-20",
+  "entries": [
+    { "id": "explorer-data-relic-sites", "career": "explorer", "label": "Data and relic sites", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/explorer" },
+    { "id": "explorer-sleeper-caches", "career": "explorer", "label": "Sleeper caches", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/explorer" },
+    { "id": "explorer-wormhole-space", "career": "explorer", "label": "Wormhole space", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/explorer" },
+    { "id": "industrialist-resource-processing", "career": "industrialist", "label": "Resource processing", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/industrialist" },
+    { "id": "industrialist-production", "career": "industrialist", "label": "Production", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/industrialist" },
+    { "id": "industrialist-trade", "career": "industrialist", "label": "Trade", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/industrialist" },
+    { "id": "enforcer-missions", "career": "enforcer", "label": "Agent missions", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/enforcer" },
+    { "id": "enforcer-bounties", "career": "enforcer", "label": "Bounties", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/enforcer" },
+    { "id": "enforcer-abyssal-deadspace", "career": "enforcer", "label": "Abyssal Deadspace", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/enforcer" },
+    { "id": "soldier-faction-warfare", "career": "soldier-of-fortune", "label": "Faction warfare", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/soldier-of-fortune" },
+    { "id": "soldier-fleet-support", "career": "soldier-of-fortune", "label": "Fleet support", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/soldier-of-fortune" },
+    { "id": "soldier-black-ops", "career": "soldier-of-fortune", "label": "Black Ops and covert ops", "sourceKind": "official-academy", "sourceUrl": "https://www.eveonline.com/eve-academy/careers/soldier-of-fortune" }
+  ]
+}

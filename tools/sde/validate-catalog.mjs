@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+
+const manifest = JSON.parse(await readFile('data/sde/manifest.json', 'utf8'))
+const catalog = JSON.parse(await readFile('data/generated/ship-catalog.json', 'utf8'))
+
+assert.equal(catalog.status, 'verified-sde-catalog')
+assert.equal(catalog.sdeRelease, manifest.release)
+assert.equal(catalog.sdeBuild, manifest.buildNumber)
+assert.ok(catalog.ships.length > 0)
+assert.ok(Array.isArray(catalog.skills) && catalog.skills.length > 0)
+assert.equal(new Set(catalog.skills.map((skill) => skill.skillId)).size, catalog.skills.length)
+assert.equal(new Set(catalog.ships.map((ship) => ship.typeId)).size, catalog.ships.length)
+assert.ok(catalog.shipTreeFactions.length > 0)
+assert.ok(catalog.shipTreeGroups.length > 0)
+assert.equal(catalog.communityRoleSource.id, 'eve-university-ship-type-quick-reference')
+assert.match(catalog.communityRoleSource.url, /^https:\/\//)
+
+const skillIds = new Set(catalog.skills.map((skill) => skill.skillId))
+for (const skill of catalog.skills) {
+  assert.ok(Number.isInteger(skill.skillId), 'Skill has no integer ID')
+  assert.ok(Number.isInteger(skill.groupId), `Skill ${skill.skillId} has no group ID`)
+  assert.ok(skill.name, `Skill ${skill.skillId} has no name`)
+}
+
+for (const ship of catalog.ships) {
+  assert.ok(ship.name, `Ship ${ship.typeId} has no name`)
+  assert.ok(ship.group, `Ship ${ship.typeId} has no group`)
+  assert.ok(Array.isArray(ship.prerequisites), `${ship.name} prerequisites are not an array`)
+  assert.ok(Array.isArray(ship.communityRoles), `${ship.name} community roles are not an array`)
+  assert.ok(Array.isArray(ship.communityRoleEvidence), `${ship.name} community role evidence is not an array`)
+  assert.ok(Array.isArray(ship.miscBonuses), `${ship.name} miscellaneous bonuses are not an array`)
+  assert.ok(ship.attributes && typeof ship.attributes === 'object' && !Array.isArray(ship.attributes), `${ship.name} attributes are not an object`)
+  assert.ok(Array.isArray(ship.effects), `${ship.name} effects are not an array`)
+  assert.ok(ship.fitting && typeof ship.fitting === 'object', `${ship.name} fitting is not an object`)
+  assert.ok(ship.communityRoleEvidence.every((entry) => ship.communityRoles.includes(entry.role)), `${ship.name} has an orphaned community role evidence record`)
+  for (const requirement of ship.prerequisites) {
+    assert.ok(Number.isInteger(requirement.skillId), `${ship.name} prerequisite has no skill ID`)
+    assert.ok(skillIds.has(requirement.skillId), `${ship.name} prerequisite is outside the skill registry`)
+    assert.ok(requirement.skillName, `${ship.name} prerequisite has no skill name`)
+    assert.ok(Number.isInteger(requirement.level) && requirement.level >= 1 && requirement.level <= 5, `${ship.name} has invalid prerequisite level`)
+  }
+  for (const skillBonus of ship.skillBonuses) assert.ok(skillIds.has(skillBonus.skillId), `${ship.name} bonus is outside the skill registry`)
+  for (const trait of [...ship.roleBonuses, ...ship.miscBonuses, ...ship.skillBonuses.flatMap((entry) => entry.bonuses)]) {
+    assert.ok(['fixed', 'perLevel', 'capability'].includes(trait.kind), `${ship.name} has invalid bonus kind`)
+    assert.ok(trait.text, `${ship.name} has an SDE bonus with no source text`)
+  }
+}
+
+console.log(`Validated ${catalog.ships.length} generated SDE ships, ${catalog.shipTreeFactions.length} Ship Tree factions and ${catalog.shipTreeGroups.length} Ship Tree groups`)
