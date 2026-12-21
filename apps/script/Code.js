@@ -16,6 +16,8 @@ const ESI_CACHE_MAX_TTL_SECONDS = 21600;
 function doGet(event) {
   if (event?.parameter?.action === 'sync') {
     try {
+      // The browser supplies only a numeric selection. The sync path re-derives the
+      // character from the EVE token before selecting any owner-scoped Firestore path.
       const result = syncEveSkillsSnapshot(event?.parameter?.characterId);
       const cacheSummary = Object.entries(result.cache).map(([name, state]) => `${name}: ${state}`).join(', ');
       const optionalSummary = [
@@ -49,6 +51,8 @@ function startEveAuthorization() {
   const redirectUri = properties.getProperty('EVE_REDIRECT_URI');
   if (!clientId || !redirectUri) throw new Error('Missing EVE OAuth configuration');
   const state = Utilities.getUuid();
+  // OAuth state is short-lived and single-use; the callback removes it before
+  // exchanging the code so a replay cannot reuse the same authorization attempt.
   CacheService.getScriptCache().put(`eve-oauth-state-${state}`, 'pending', 600);
   const query = [
     ['response_type', 'code'],
@@ -65,6 +69,8 @@ function startEveAuthorization() {
 function getEveAuthorizationStatus() {
   const properties = PropertiesService.getScriptProperties();
   const characterCount = authorizedCharacterTokenIds_(properties).length;
+  // This status is aggregate-only. Character IDs, refresh tokens, and access
+  // tokens must never be returned to the browser or written to execution logs.
   const status = { configured: Boolean(properties.getProperty('EVE_CLIENT_ID') && properties.getProperty('EVE_CLIENT_SECRET') && properties.getProperty('EVE_REDIRECT_URI')), authorized: Boolean(properties.getProperty('EVE_REFRESH_TOKEN')) || characterCount > 0, characterCount, callback: properties.getProperty('EVE_LAST_CALLBACK_STATUS') || 'none' };
   console.log(JSON.stringify(status));
   return status;
@@ -112,6 +118,8 @@ function handleEveCallback_(event) {
   const token = JSON.parse(response.getContentText());
   if (!token.access_token || !token.refresh_token) throw new Error('EVE OAuth response did not include access and refresh tokens');
   const characterId = eveCharacterId_(token.access_token);
+  // Store the refresh token by the character subject returned by EVE so one
+  // owner can authorize multiple characters without token cross-use.
   properties.setProperty(eveRefreshTokenKey_(characterId), token.refresh_token);
   properties.setProperty('EVE_ACTIVE_CHARACTER_ID', characterId);
   properties.setProperty('EVE_LAST_CALLBACK_STATUS', 'success');
@@ -137,6 +145,8 @@ function syncEveSkillsSnapshot(requestedCharacterId) {
   const syncAttemptAt = new Date().toISOString();
   let characterId = null;
   try {
+    // The lock keeps refresh-token rotation and the two related Firestore writes
+    // from interleaving when two sync tabs are opened at the same time.
     const properties = PropertiesService.getScriptProperties();
     const { projectId, ownerUid } = firestoreConfig_();
     const normalizedRequestedCharacterId = normalizeCharacterId_(requestedCharacterId);
@@ -158,6 +168,9 @@ function syncEveSkillsSnapshot(requestedCharacterId) {
     claims = decodeJwtPayload_(currentAccessToken);
     const queueScopeStatus = scopeStatus_(claims, 'esi-skills.read_skillqueue.v1');
     const attributesScopeStatus = scopeStatus_(claims, 'esi-skills.read_skills.v1');
+    // Skills are required for a useful snapshot. Queue and attributes are
+    // optional, so missing scopes are recorded as unavailable instead of erasing
+    // the valid skills data or pretending unknown values are zero.
     if (queueResult.status === 'available' && !queueIsValid_(queueResult.body)) throw new Error('ESI skill queue response shape is invalid');
     if (attributesResult.status === 'available' && !attributesAreValid_(attributesResult.body)) throw new Error('ESI attributes response shape is invalid');
     const revision = String(Date.now());
@@ -261,6 +274,8 @@ function writeCharacterSyncFailure_(characterId, attemptedAt) {
 }
 
 function eveCharacterId_(accessToken) {
+  // This helper extracts the EVE subject used for routing. It does not verify
+  // JWT signatures; cryptographic token verification remains a separate O01 hardening task.
   const claims = decodeJwtPayload_(accessToken);
   const subject = claims.sub;
   const characterId = subject?.startsWith('CHARACTER:EVE:') ? subject.slice('CHARACTER:EVE:'.length) : null;
@@ -302,6 +317,8 @@ function optionalEsiStatusLabel_(status, httpStatus, scope) {
 }
 
 function fetchEsiJsonWithRefresh_(path, accessToken, properties, characterId, refreshState) {
+  // A sync can call skills, queue, and attributes. Share one refresh attempt
+  // across those requests to avoid token-refresh races and repeated OAuth calls.
   let result = fetchEsiJsonWithCache_(path, accessToken);
   if (result.status !== 401 || refreshState.attempted) {
     return { ...result, accessToken };
@@ -490,6 +507,8 @@ function refreshEveAccessToken_(properties, requestedCharacterId) {
   const tokenKey = refreshTokenPropertyKey_(properties, requestedCharacterId);
   const refreshToken = properties.getProperty(tokenKey);
   if (!clientId || !clientSecret || !refreshToken) throw new Error('Missing EVE token configuration');
+  // EVE may rotate the refresh token. Persist only the replacement refresh token
+  // under the same character key; access tokens remain in memory for this call.
   const response = UrlFetchApp.fetch('https://login.eveonline.com/v2/oauth/token', {
     method: 'post',
     contentType: 'application/x-www-form-urlencoded',
@@ -528,6 +547,8 @@ function refreshTokenPropertyKey_(properties, requestedCharacterId) {
   const normalizedRequestedCharacterId = normalizeCharacterId_(requestedCharacterId);
   if (normalizedRequestedCharacterId) {
     const requestedKey = eveRefreshTokenKey_(normalizedRequestedCharacterId);
+    // A legacy single-token property is a compatibility fallback only when it
+    // cannot be confused with a different explicitly requested character.
     if (properties.getProperty(requestedKey) || !properties.getProperty('EVE_REFRESH_TOKEN')) return requestedKey;
     const activeCharacterId = normalizeCharacterId_(properties.getProperty('EVE_ACTIVE_CHARACTER_ID'));
     if (!activeCharacterId || activeCharacterId === normalizedRequestedCharacterId) return 'EVE_REFRESH_TOKEN';
@@ -541,11 +562,15 @@ function refreshTokenPropertyKey_(properties, requestedCharacterId) {
 function migrateLegacyRefreshToken_(properties, characterId) {
   const tokenKey = eveRefreshTokenKey_(characterId);
   const legacyToken = properties.getProperty('EVE_REFRESH_TOKEN');
+  // Preserve existing installations by copying the old single-character token
+  // into its character-scoped key. The legacy value is left intact for rollback.
   if (legacyToken && !properties.getProperty(tokenKey)) properties.setProperty(tokenKey, legacyToken);
   if (!properties.getProperty('EVE_ACTIVE_CHARACTER_ID')) properties.setProperty('EVE_ACTIVE_CHARACTER_ID', characterId);
 }
 
 function decodeJwtPayload_(token) {
+  // EVE returns JWT access tokens, so the payload supplies the subject, name,
+  // and advertised scopes used by the adapter. This is not signature validation.
   const parts = token.split('.');
   if (parts.length !== 3) throw new Error('EVE access token is not a JWT');
   return JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[1])).getDataAsString());

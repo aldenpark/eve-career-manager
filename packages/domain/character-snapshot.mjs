@@ -7,6 +7,8 @@ function statusOf(value, field) {
 }
 
 export function validateCharacterSnapshot(value) {
+  // Status fields preserve the difference between unavailable data and a real
+  // empty result; callers must not interpret an unavailable queue as zero items.
   if (!value || typeof value !== 'object') throw new Error('Snapshot must be an object')
   if (!Number.isInteger(value.characterId) || value.characterId <= 0) throw new Error('Invalid character ID')
   if (typeof value.characterName !== 'string' || value.characterName.length === 0) throw new Error('Invalid character name')
