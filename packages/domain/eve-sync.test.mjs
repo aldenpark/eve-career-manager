@@ -15,6 +15,12 @@ test('preserves existing deployment query parameters', () => {
   assert.equal(result.searchParams.get('action'), 'sync')
 })
 
+test('passes a numeric selected character ID', () => {
+  const result = new URL(buildEveSyncUrl('https://script.google.com/macros/s/deployment-id/exec', '2115345306'))
+  assert.equal(result.searchParams.get('characterId'), '2115345306')
+  assert.throws(() => buildEveSyncUrl('https://script.google.com/macros/s/deployment-id/exec', 'not-an-id'), /must be numeric/)
+})
+
 test('rejects missing or unsafe sync URLs', () => {
   assert.throws(() => buildEveSyncUrl(), /not configured/)
   assert.throws(() => buildEveSyncUrl('not-a-url'), /invalid/)

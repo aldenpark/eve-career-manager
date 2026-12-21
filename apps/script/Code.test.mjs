@@ -38,5 +38,31 @@ assert.equal(context.optionalEsiStatus_(403), 'denied-scope')
 assert.equal(context.optionalEsiStatus_(401), 'unavailable')
 assert.equal(context.optionalEsiStatus_(429), 'error')
 assert.equal(context.optionalEsiStatusLabel_('denied-scope', 403, 'esi-skills.read_skillqueue.v1'), 'denied-scope (ESI 403; reauthorize esi-skills.read_skillqueue.v1)')
+assert.deepEqual(JSON.parse(JSON.stringify(context.syncMetadataFields_('success', '2026-12-21T20:00:00.000Z'))), {
+  lastSyncAttemptAt: { timestampValue: '2026-12-21T20:00:00.000Z' },
+  lastSyncStatus: { stringValue: 'success' },
+})
+assert.deepEqual(JSON.parse(JSON.stringify(context.syncMetadataFields_('failed', '2026-12-21T20:00:00.000Z'))), {
+  lastSyncAttemptAt: { timestampValue: '2026-12-21T20:00:00.000Z' },
+  lastSyncStatus: { stringValue: 'failed' },
+})
+assert.throws(() => context.syncMetadataFields_('partial', '2026-12-21T20:00:00.000Z'), /Invalid sync status/)
+assert.equal(context.normalizeCharacterId_('2115345306'), '2115345306')
+assert.equal(context.eveRefreshTokenKey_('2115345306'), 'EVE_REFRESH_TOKEN_2115345306')
+assert.equal(context.normalizeCharacterId_(''), null)
+assert.throws(() => context.normalizeCharacterId_('not-an-id'), /Invalid EVE character ID/)
+assert.throws(() => context.eveRefreshTokenKey_(), /Missing EVE character ID/)
+
+function properties(values) {
+  return {
+    getProperty(key) { return values[key] || null },
+    getProperties() { return { ...values } },
+  }
+}
+
+assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN_2115345306: 'token-a', EVE_REFRESH_TOKEN_2115345307: 'token-b' }), '2115345307'), 'EVE_REFRESH_TOKEN_2115345307')
+assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN: 'legacy' }), '2115345306'), 'EVE_REFRESH_TOKEN')
+assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN: 'legacy', EVE_ACTIVE_CHARACTER_ID: '2115345307' }), '2115345306'), 'EVE_REFRESH_TOKEN_2115345306')
+assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN_2115345307: 'token-b', EVE_ACTIVE_CHARACTER_ID: '2115345307' }), null), 'EVE_REFRESH_TOKEN_2115345307')
 
 console.log('Apps Script serialization and queue diagnostics fixtures passed')

@@ -1,1 +1,1 @@
-export function buildEveSyncUrl(configuredUrl: string | undefined): string
+export function buildEveSyncUrl(configuredUrl: string | undefined, characterId?: string): string
