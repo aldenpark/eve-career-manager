@@ -25,6 +25,7 @@ Alden is an experienced developer and EVE player. He wants to understand unfamil
 | R16 | UI/accessibility | Original dark utility-oriented desktop design, responsive, keyboard navigation, readable contrast, accessible controls and tables; no generic dashboard substitution. |
 | R17 | Discovery explanations | Every match can show which traits/capabilities make it useful, missing desirable capabilities, eligibility and source; matching is deterministic, not an opaque ranking. |
 | R18 | Reliability and portability | Cache public immutable data; last known-good character snapshot on ESI outage; export personal non-secret preferences and fits; opt-in deletion/disconnection. |
+| R19 | Skills workspace | Provide an original EVE-inspired Skill Catalogue, Skill Plans and read-only Training Queue. Use pinned SDE skill groups, private ESI skill/queue data, and source-labelled AIR/faction or personal plans; preserve unavailable/unknown states and never mutate the EVE queue. |
 
 ## Priority
 R01–R05, R17 are the initial vertical slice, followed by R06–R10, R11–R14 and release hardening R15–R18. Security/cost requirements apply from first task. No PWA, market feeds, paid backend, full fitting simulator, public multi-user service or direct game actions in MVP. A fully functioning release must satisfy all requirements above, even if phases deliver smaller increments.
