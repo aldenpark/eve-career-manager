@@ -48,6 +48,7 @@ jobs:
 
   codeql:
     name: CodeQL local analysis
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -64,10 +65,6 @@ jobs:
 
       - name: Analyze with CodeQL
         uses: github/codeql-action/analyze@e274593ecfcbcdc39c8f034978d84614cebcb71d # v4.39.5
-        with:
-          # Private personal repositories cannot upload code-scanning results
-          # without the applicable GitHub Code Security entitlement.
-          upload: false
 
   dependency-review:
     name: Dependency review
