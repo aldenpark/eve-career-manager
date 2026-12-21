@@ -29,7 +29,7 @@ The public repository has GitHub Dependency Graph and vulnerability alerts enabl
 
 `.github/workflows/deploy.yml` deploys only from `main` or an explicit manual dispatch. Pull-request approval and the required quality checks remain the merge gate; the deployment job does not run untrusted pull-request code with production secrets. It serializes production releases, uses the protected `production` environment, rebuilds and reruns the release checks, deploys only Firebase Hosting plus Firestore Rules, then pushes and redeploys the existing owner-only Apps Script sync deployment at its stable URL. It never creates a new Apps Script deployment or changes the callback deployment.
 
-Configure these GitHub Actions secrets in the `production` environment before enabling the first release:
+These GitHub Actions secrets are configured in the protected `production` environment:
 
 | Secret | Purpose |
 |---|---|
