@@ -18,7 +18,11 @@ function doGet(event) {
     try {
       const result = syncEveSkillsSnapshot();
       const cacheSummary = Object.entries(result.cache).map(([name, state]) => `${name}: ${state}`).join(', ');
-      return HtmlService.createHtmlOutput(`<p>EVE sync completed: ${result.skillCount} skills, ${result.totalSp} SP.</p><p>ESI cache: ${cacheSummary}.</p><p><a href="https://eve-career-manager.web.app" target="_top">Return to EVE Career Manager</a></p>`);
+      const optionalSummary = [
+        `queue: ${optionalEsiStatusLabel_(result.queueStatus, result.queueHttpStatus, 'esi-skills.read_skillqueue.v1')}`,
+        `attributes: ${optionalEsiStatusLabel_(result.attributesStatus, result.attributesHttpStatus, 'esi-skills.read_skills.v1')}`,
+      ].join(', ');
+      return HtmlService.createHtmlOutput(`<p>EVE sync completed: ${result.skillCount} skills, ${result.totalSp} SP.</p><p>ESI status: ${optionalSummary}.</p><p>ESI cache: ${cacheSummary}.</p><p><a href="https://eve-career-manager.web.app" target="_top">Return to EVE Career Manager</a></p>`);
     } catch (error) {
       console.error(`EVE sync failed: ${error.message}`);
       return ContentService.createTextOutput('EVE sync failed. Check the Apps Script execution log.').setMimeType(ContentService.MimeType.TEXT);
@@ -68,9 +72,15 @@ function getEveGrantedScopes() {
   const properties = PropertiesService.getScriptProperties();
   const accessToken = refreshEveAccessToken_(properties);
   const claims = decodeJwtPayload_(accessToken);
-  const scopes = (properties.getProperty('EVE_LAST_GRANTED_SCOPES') || '').split(' ').filter(Boolean);
-  const characterId = typeof claims.sub === 'string' ? claims.sub.replace(/^CHARACTER:EVE:/, '') : null;
-  const result = { characterId, scopes, hasQueue: scopes.includes('esi-skills.read_skillqueue.v1'), hasAttributes: scopes.includes('esi-skills.read_skills.v1') };
+  const scopes = eveGrantedScopes_(claims);
+  const scopeKnown = Array.isArray(claims.scp);
+  const result = {
+    scopeSource: scopeKnown ? 'access-token scp claim' : 'unavailable',
+    scopeKnown,
+    grantedScopeCount: scopes.length,
+    hasQueue: scopeKnown ? scopes.includes('esi-skills.read_skillqueue.v1') : null,
+    hasAttributes: scopeKnown ? scopes.includes('esi-skills.read_skills.v1') : null,
+  };
   console.log(JSON.stringify(result));
   return result;
 }
@@ -176,7 +186,9 @@ function syncEveSkillsSnapshot() {
       skillCount: body.skills.length,
       queueCount: queueResult.status === 'available' ? queueResult.body.length : null,
       queueStatus: queueResult.status,
+      queueHttpStatus: queueResult.httpStatus,
       attributesStatus: attributesResult.status,
+      attributesHttpStatus: attributesResult.httpStatus,
       cache: {
         skills: skillsResult.cacheState,
         queue: queueResult.cacheState,
@@ -207,12 +219,29 @@ function fetchEsiJson_(path, accessToken, properties, characterId, refreshState)
 
 function fetchOptionalEsiJson_(path, accessToken, properties, characterId, refreshState) {
   const result = fetchEsiJsonWithRefresh_(path, accessToken, properties, characterId, refreshState);
-  if (result.status >= 200 && result.status < 300) {
-    return { status: 'available', body: result.body, cacheState: result.cacheState, accessToken: result.accessToken };
+  const status = optionalEsiStatus_(result.status);
+  if (status === 'available') {
+    return { status, body: result.body, cacheState: result.cacheState, httpStatus: result.status, accessToken: result.accessToken };
   }
-  if (result.status === 401 || result.status === 403) return { status: 'unavailable', body: null, cacheState: 'unavailable', accessToken: result.accessToken };
+  if (status === 'denied-scope' || status === 'unavailable') {
+    return { status, body: null, cacheState: 'unavailable', httpStatus: result.status, accessToken: result.accessToken };
+  }
   console.error(`Optional ESI request failed: ${esiFailureMessage_(result.status, result.headers)}`);
-  return { status: 'error', body: null, cacheState: 'error', accessToken: result.accessToken };
+  return { status, body: null, cacheState: 'error', httpStatus: result.status, accessToken: result.accessToken };
+}
+
+function optionalEsiStatus_(status) {
+  if (status >= 200 && status < 300) return 'available';
+  if (status === 403) return 'denied-scope';
+  if (status === 401) return 'unavailable';
+  return 'error';
+}
+
+function optionalEsiStatusLabel_(status, httpStatus, scope) {
+  if (status === 'denied-scope') return `denied-scope (ESI 403; reauthorize ${scope})`;
+  if (status === 'unavailable' && httpStatus === 401) return 'unavailable (ESI 401 after token refresh)';
+  if (status === 'error' && Number.isInteger(httpStatus)) return `error (ESI ${httpStatus})`;
+  return status;
 }
 
 function fetchEsiJsonWithRefresh_(path, accessToken, properties, characterId, refreshState) {
@@ -422,6 +451,10 @@ function decodeJwtPayload_(token) {
   const parts = token.split('.');
   if (parts.length !== 3) throw new Error('EVE access token is not a JWT');
   return JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[1])).getDataAsString());
+}
+
+function eveGrantedScopes_(claims) {
+  return Array.isArray(claims?.scp) ? claims.scp.filter((scope) => typeof scope === 'string') : [];
 }
 
 

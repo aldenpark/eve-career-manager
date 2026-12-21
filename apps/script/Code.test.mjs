@@ -25,5 +25,15 @@ assert.deepEqual(JSON.parse(JSON.stringify(context.skillFirestoreValue_({ skill_
     skillPoints: { nullValue: 'NULL_VALUE' },
   } },
 })
+assert.deepEqual(Array.from(context.eveGrantedScopes_({ scp: ['esi-skills.read_skills.v1', 'esi-skills.read_skillqueue.v1', 42] })), [
+  'esi-skills.read_skills.v1',
+  'esi-skills.read_skillqueue.v1',
+])
+assert.deepEqual(Array.from(context.eveGrantedScopes_({})), [])
+assert.equal(context.optionalEsiStatus_(200), 'available')
+assert.equal(context.optionalEsiStatus_(403), 'denied-scope')
+assert.equal(context.optionalEsiStatus_(401), 'unavailable')
+assert.equal(context.optionalEsiStatus_(429), 'error')
+assert.equal(context.optionalEsiStatusLabel_('denied-scope', 403, 'esi-skills.read_skillqueue.v1'), 'denied-scope (ESI 403; reauthorize esi-skills.read_skillqueue.v1)')
 
-console.log('Apps Script skill serialization fixtures passed')
+console.log('Apps Script serialization and queue diagnostics fixtures passed')
