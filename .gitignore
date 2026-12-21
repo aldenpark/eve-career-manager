@@ -20,6 +20,7 @@ test-results/
 .clasp.json
 .clasprc.json
 .clasprc*
+!apps/script/.clasp.json
 *service-account*.json
 *serviceAccount*.json
 *credentials*.json
