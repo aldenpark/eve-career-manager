@@ -23,6 +23,8 @@ These findings are not proof that the hosted browser bundle is exploitable: seve
 
 CodeQL and Dependency Review are free for public repositories. Private repositories require the applicable GitHub Code Security/Advanced Security entitlement. If the repository is private without that entitlement, the quality job and local `npm audit` remain usable, while those GitHub-managed security jobs cannot upload or evaluate results.
 
+The public repository has GitHub Dependency Graph and vulnerability alerts enabled. Dependency Review depends on that graph; it is not a substitute for the local `npm audit` gate.
+
 ## Deployment credentials
 
 The quality workflow needs no credentials. A future Firebase Hosting deployment workflow must receive its deploy credential and build-time owner configuration through GitHub Actions secrets or environment-scoped variables; neither belongs in the public repository. The EVE client secret and refresh token remain only in private Apps Script Properties. The checked-in Firebase web configuration is public Firebase project metadata, not a privileged credential.
