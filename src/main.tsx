@@ -53,7 +53,7 @@ type Ship = {
   effects: ShipEffect[]
   fitting: ShipFitting
 }
-type SnapshotStatus = 'available' | 'unavailable' | 'error' | 'unknown'
+type SnapshotStatus = 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
 type DateValue = string | { toDate: () => Date }
 type Character = { id: string; name: string; syncedAt?: DateValue; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; attributesStatus?: SnapshotStatus }
 type CharacterQueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
@@ -63,11 +63,11 @@ type CharacterSnapshot = {
   syncedAt?: DateValue
   skillCount?: number
   totalSp?: number
-  skillsStatus?: 'available' | 'unavailable' | 'error' | 'unknown'
+  skillsStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
   skills?: CharacterSkillLevel[]
-  queueStatus?: 'available' | 'unavailable' | 'error' | 'unknown'
+  queueStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
   queue?: CharacterQueueEntry[]
-  attributesStatus?: 'available' | 'unavailable' | 'error' | 'unknown'
+  attributesStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'
   attributes?: CharacterAttributes
 }
 
@@ -159,7 +159,7 @@ function formatRemaining(value?: DateValue, now = Date.now()): string {
 }
 
 function statusLabel(status?: SnapshotStatus): string {
-  return status === 'available' ? 'Available' : status === 'unavailable' ? 'Unavailable' : status === 'error' ? 'Sync error' : 'Unknown'
+  return status === 'available' ? 'Available' : status === 'unavailable' ? 'Unavailable' : status === 'denied-scope' ? 'Denied scope' : status === 'error' ? 'Sync error' : 'Unknown'
 }
 
 function skillName(skillId: number | string): string {

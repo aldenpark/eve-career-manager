@@ -30,7 +30,7 @@ button { cursor: pointer; }
 .character-summary strong, .status-grid strong { color: #edf3f9; font-size: .85rem; overflow-wrap: anywhere; }
 .status-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .snapshot-status.available { color: #4bd394; }
-.snapshot-status.unavailable, .snapshot-status.error { color: #e8c18e; }
+.snapshot-status.unavailable, .snapshot-status.denied-scope, .snapshot-status.error { color: #e8c18e; }
 .snapshot-status.unknown { color: #b8c3d0; }
 .character-section { border-top: 1px solid #2b3a4a; margin-top: 1.4rem; padding-top: 1.2rem; }
 .character-section h3 { color: #edf2f8; font-size: 1.05rem; margin: 0 0 .7rem; }
