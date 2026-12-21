@@ -84,11 +84,15 @@ export type ShipFilterOptions = {
 
 export type SdeBonusRecord = ShipBonus & { ships: string[]; skills: string[] }
 
+// Keep role, miscellaneous, and skill-dependent records separate in the catalog;
+// flattening here is only for the search and encyclopedia views.
 export function allShipTraits(ship: ShipRecord): ShipBonus[] {
   return [...ship.roleBonuses, ...ship.miscBonuses, ...ship.skillBonuses.flatMap((entry) => entry.bonuses)]
 }
 
 export function buildSdeBonusRecords(catalogShips: ShipRecord[]): SdeBonusRecord[] {
+  // The deduplication key uses published SDE fields, so identical displayed text
+  // is not merged when its kind, value, or unit differs.
   const records = new Map<string, SdeBonusRecord>()
   const add = (ship: ShipRecord, bonus: ShipBonus, skillName?: string) => {
     const key = JSON.stringify([bonus.kind, bonus.value ?? null, bonus.unitId ?? null, bonus.text])
@@ -122,7 +126,7 @@ export type ShipCharacteristicSpec = {
 }
 
 // Attribute IDs and fitting fields are the pinned SDE's published ship data. The
-// groups are UI organization only; they are not EVE classifications.
+// groups are UI organization only; they are not EVE classifications or inferred roles.
 export const shipCharacteristicSpecs: ShipCharacteristicSpec[] = [
   { id: 'shield-capacity', group: 'Base defense attributes', label: 'Shield Capacity', attributeId: '263' },
   { id: 'armor-hitpoints', group: 'Base defense attributes', label: 'Armor Hitpoints', attributeId: '265' },
@@ -165,6 +169,8 @@ export function getShipCharacteristicOptions(ships: ShipRecord[]): ShipCharacter
 }
 
 export function getShipFilterOptions(ships: ShipRecord[]): ShipFilterOptions {
+  // Every option here is derived from the loaded SDE catalog or explicitly marked
+  // community evidence; no hand-written ship list is used to populate filters.
   return {
     groups: namedOptions(ships, (ship) => String(ship.groupId), (ship) => ship.group),
     treeGroups: namedOptions(ships.filter((ship) => ship.shipTreeGroupId != null), (ship) => String(ship.shipTreeGroupId), (ship) => ship.shipTreeGroup),
@@ -175,6 +181,8 @@ export function getShipFilterOptions(ships: ShipRecord[]): ShipFilterOptions {
 }
 
 export function shipMatchesFilters(ship: ShipRecord, filters: ShipFilters, eligibilityStatus: string = 'unknown'): boolean {
+  // AND/OR applies to the selected characteristics only. Other filters remain
+  // conjunctive so a result always satisfies every selected dimension.
   const search = filters.search?.trim().toLowerCase() ?? ''
   const searchable = [ship.name, ship.faction, ship.group, ship.shipTreeGroup ?? '', ship.metaGroup ?? '', ship.description, ship.communityRoles.join(' '), ship.communityRoleEvidence.map((entry) => entry.text).join(' '), allShipTraits(ship).map((trait) => trait.text).join(' ')].join(' ').toLowerCase()
   if (search && !searchable.includes(search)) return false

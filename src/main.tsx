@@ -399,6 +399,8 @@ function ActivityBrowser() {
 }
 
 async function readOwnerCharacters() {
+  // Firebase Auth protects this owner-scoped read. EVE credentials never enter
+  // the browser; the private Apps Script deployment writes these documents.
   const result = await getDocs(collection(getFirestore(firebaseApp), 'owners', OWNER_UID, 'characters'))
   return result.docs.map((entry) => ({ id: entry.id, name: entry.data().characterName || entry.id, syncedAt: entry.data().syncedAt, lastSyncAttemptAt: entry.data().lastSyncAttemptAt, lastSyncStatus: entry.data().lastSyncStatus, skillCount: entry.data().skillCount, totalSp: entry.data().totalSp, queueCount: entry.data().queueCount, queueStatus: entry.data().queueStatus, queueScopeStatus: entry.data().queueScopeStatus, attributesStatus: entry.data().attributesStatus, attributesScopeStatus: entry.data().attributesScopeStatus }))
 }
@@ -420,9 +422,37 @@ function App() {
   function openShip(shipId: number) { setRequestedShipId(shipId); changeView('ships') }
   async function loadCharacters() { const entries = await readOwnerCharacters(); setCharacters(entries); setCharacterId((current) => current || entries[0]?.id || ''); return entries }
   async function connectCharacter() { setConnecting(true); setConnectionError(''); try { await signInOwner(); await loadCharacters() } catch (error) { setConnectionError(error instanceof Error ? error.message : 'Character lookup failed.') } finally { setConnecting(false) } }
-  async function syncCharacter() { setSyncing(true); setConnectionError(''); try { await signInOwner(); const selectedCharacterId = characterId || (await loadCharacters())[0]?.id; if (!selectedCharacterId) throw new Error('Connect an EVE character before syncing.'); window.location.assign(buildEveSyncUrl(EVE_SYNC_URL, selectedCharacterId)) } catch (error) { setConnectionError(error instanceof Error ? error.message : 'EVE sync could not be started.'); setSyncing(false) } }
+  async function syncCharacter() {
+    setSyncing(true); setConnectionError('');
+    try {
+      // Firebase sign-in authorizes the Firestore read. EVE OAuth happens after
+      // navigation to Apps Script, keeping EVE secrets and tokens server-side.
+      await signInOwner();
+      const selectedCharacterId = characterId || (await loadCharacters())[0]?.id;
+      if (!selectedCharacterId) throw new Error('Connect an EVE character before syncing.');
+      // The URL contains only the selected character ID; Apps Script validates it
+      // against the EVE token before writing the owner-scoped snapshot.
+      window.location.assign(buildEveSyncUrl(EVE_SYNC_URL, selectedCharacterId));
+    } catch (error) { setConnectionError(error instanceof Error ? error.message : 'EVE sync could not be started.'); setSyncing(false) }
+  }
   useEffect(() => { let cancelled = false; void (async () => { try { if (!await getSignedInOwner() || cancelled) return; await loadCharacters() } catch (error) { if (!cancelled) setConnectionError(error instanceof Error ? error.message : 'Character lookup failed.') } })(); return () => { cancelled = true } }, [])
-  useEffect(() => { if (!characterId) { setSnapshot(null); setSnapshotLoading(false); return } let cancelled = false; setSnapshot(null); setSnapshotLoading(true); void (async () => { try { await signInOwner(); const result = await getDocs(query(collection(getFirestore(firebaseApp), 'owners', OWNER_UID, 'characters', characterId, 'snapshots'), orderBy('revision', 'desc'), limit(1))); if (result.empty) throw new Error('Character snapshot is missing.'); if (!cancelled) setSnapshot(result.docs[0].data() as CharacterSnapshot) } catch (error) { if (!cancelled) setConnectionError(error instanceof Error ? error.message : 'Character snapshot lookup failed.') } finally { if (!cancelled) setSnapshotLoading(false) } })(); return () => { cancelled = true } }, [characterId])
+  useEffect(() => {
+    if (!characterId) { setSnapshot(null); setSnapshotLoading(false); return }
+    let cancelled = false;
+    setSnapshot(null); setSnapshotLoading(true);
+    void (async () => {
+      try {
+        // Changing the selected character clears the old snapshot immediately;
+        // the cancellation guard prevents a slower previous read from restoring it.
+        await signInOwner();
+        const result = await getDocs(query(collection(getFirestore(firebaseApp), 'owners', OWNER_UID, 'characters', characterId, 'snapshots'), orderBy('revision', 'desc'), limit(1)));
+        if (result.empty) throw new Error('Character snapshot is missing.');
+        if (!cancelled) setSnapshot(result.docs[0].data() as CharacterSnapshot)
+      } catch (error) { if (!cancelled) setConnectionError(error instanceof Error ? error.message : 'Character snapshot lookup failed.') }
+      finally { if (!cancelled) setSnapshotLoading(false) }
+    })();
+    return () => { cancelled = true }
+  }, [characterId])
 
   const navigation: Array<{ id: View; label: string; icon: string }> = [{ id: 'ships', label: 'Ship Browser', icon: '▤' }, { id: 'tree', label: 'Ship Tree', icon: '⌘' }, { id: 'bonuses', label: 'Ship Bonuses', icon: '◈' }, { id: 'activities', label: 'Careers & Activities', icon: '◇' }, { id: 'skills', label: 'Skill Planner', icon: '♢' }]
   const pageTitle = view === 'ships' ? 'Ship browser' : view === 'tree' ? 'Ship Tree' : view === 'bonuses' ? 'Ship bonus encyclopedia' : view === 'characters' ? 'Characters' : view === 'skills' ? 'Skill Planner' : 'Career activities'
