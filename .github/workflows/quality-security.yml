@@ -43,7 +43,11 @@ jobs:
       - name: Test Firestore Rules
         run: npm run test:rules
 
-      - name: Audit dependencies
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Report development dependency advisories
+        continue-on-error: true
         run: npm audit --audit-level=high
 
   codeql:

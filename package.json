@@ -36,18 +36,18 @@
     "test:coverage": "npm run test:unit:coverage && npm run test:smoke:coverage"
   },
   "dependencies": {
-    "firebase": "^11.10.0",
+    "firebase": "^13.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^4.0.1",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@google/clasp": "^3.4.1",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.1",
     "c8": "12.0.0",
-    "firebase-tools": "^15.0.0",
+    "firebase-tools": "^16.0.1",
     "typescript": "^5.9.3",
     "vite": "^7.2.2"
   }

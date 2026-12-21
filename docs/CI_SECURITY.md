@@ -4,7 +4,7 @@ The repository now has one GitHub Actions workflow at `.github/workflows/quality
 
 ## What runs
 
-- Every push to `main`, pull request, weekly schedule, or manual dispatch runs TypeScript typechecking, unit and smoke coverage checks, Firestore Rules emulator tests, the production build/smoke test, and `npm audit --audit-level=high`.
+- Every push to `main`, pull request, weekly schedule, or manual dispatch runs TypeScript typechecking, unit and smoke coverage checks, Firestore Rules emulator tests, the production build/smoke test, a blocking `npm audit --omit=dev --audit-level=high` check, and a visible advisory audit for development dependencies.
 - Unit coverage uses `c8` over the exercised domain/SDE modules and the ship-eligibility predicate, with minimum thresholds of 95% statements/lines, 95% functions, and 80% branches. The smoke check requires the bundle-contract test itself to execute at least 95% of its statements/lines/functions and 80% of its branches.
 - The smoke test is intentionally a built-bundle contract check; it does not claim browser-rendered React coverage. A future Playwright gate can measure browser coverage when browser E2E is approved and added.
 - CodeQL analyzes JavaScript/TypeScript and GitHub Actions workflow code for vulnerabilities and code-quality findings when the repository is public or has the applicable GitHub Code Security entitlement. It is gated by repository visibility so a private Free repository skips unsupported hosted analysis.
@@ -15,9 +15,9 @@ The workflow uses least-privilege permissions and pins GitHub Actions to full re
 
 ## Current baseline
 
-On 2026-12-21, the local lockfile produced 26 `npm audit` findings: 8 high and 18 moderate. Omitting development dependencies still produced 4 high findings through the Firebase web dependency tree. Adding the c8 coverage tool changed only the development-dependency portion of this baseline. npm reports that resolving all findings would require breaking upgrades, including a Firebase upgrade, so this workflow does not run `npm audit fix --force`. The first GitHub quality run is expected to fail at the audit step until those findings are reviewed and remediated or explicitly accepted.
+On 2026-12-21, the Firebase web SDK and Firebase CLI were upgraded to resolve the production high-severity findings. The current lockfile reports zero high-severity findings when development dependencies are omitted. The full audit still reports a high-severity `@google/clasp`/`zod` advisory in development tooling; npm's suggested downgrade is not accepted because it introduces a separate high-severity clasp path-traversal advisory. That development finding remains visible in CI and Dependabot alerts, but does not block the production release gate.
 
-These findings are not proof that the hosted browser bundle is exploitable: several findings are in development and emulator tooling, and npm's dependency graph includes packages that are not necessarily shipped to the browser. They are still release-blocking until their reachability and upgrade path are documented.
+These findings are not proof that the hosted browser bundle is exploitable: the remaining findings are in development and emulator tooling, and npm's dependency graph includes packages that are not shipped to the browser. Production high-severity findings remain release-blocking; the remaining development finding requires a separate upstream remediation review.
 
 ## GitHub feature requirements
 
