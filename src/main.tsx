@@ -63,7 +63,7 @@ type SnapshotStatus = 'available' | 'unavailable' | 'denied-scope' | 'error' | '
 type ScopeStatus = 'granted' | 'not-granted' | 'unknown'
 type SyncStatus = 'success' | 'failed'
 type SyncResult = 'success' | 'failed'
-type PendingSync = { characterId: string; requestId: string; popup: Window }
+type PendingSync = { characterId: string; requestId: string; popup: Window; closedAt?: number }
 type DateValue = string | { toDate: () => Date }
 type Character = { id: string; name: string; syncedAt?: DateValue; lastSyncAttemptAt?: DateValue; lastSyncStatus?: SyncStatus; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; attributesStatus?: SnapshotStatus; attributesScopeStatus?: ScopeStatus }
 type CharacterQueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
@@ -90,6 +90,7 @@ const OWNER_UID = import.meta.env.VITE_OWNER_UID as string
 const EVE_SYNC_URL = import.meta.env.VITE_EVE_SYNC_URL as string | undefined
 const EVE_SYNC_MESSAGE_ORIGINS = new Set(['https://script.google.com', 'https://script.googleusercontent.com'])
 const MAX_SYNC_AGE_MS = 24 * 60 * 60 * 1000
+const SYNC_RESULT_GRACE_MS = 1500
 const careerLabels = ['Explorer', 'Industrialist', 'Enforcer', 'Soldier of Fortune']
 const communityRoleSource = shipCatalog.communityRoleSource
 
@@ -186,6 +187,19 @@ function statusLabel(status?: SnapshotStatus): string {
   return status === 'available' ? 'Available' : status === 'unavailable' ? 'Unavailable' : status === 'denied-scope' ? 'Denied scope' : status === 'error' ? 'Sync error' : 'Unknown'
 }
 
+function queueStatusLabel(status?: SnapshotStatus, count?: number): string {
+  if (status !== 'available' || count == null) return statusLabel(status)
+  return `Available · ${count} ${count === 1 ? 'entry' : 'entries'}`
+}
+
+function syncCapabilityDescription(kind: 'queue' | 'attributes', status?: SnapshotStatus): string {
+  if (status === 'available') return kind === 'queue' ? 'Read-only ESI training entries in this snapshot' : 'Read-only ESI attributes in this snapshot'
+  if (status === 'denied-scope') return 'The required ESI scope is not granted'
+  if (status === 'unavailable') return 'ESI returned no data for this capability'
+  if (status === 'error') return 'The ESI request failed during sync'
+  return 'No ESI result has been recorded yet'
+}
+
 function scopeStatusLabel(status?: ScopeStatus): string {
   return status === 'granted' ? 'Granted' : status === 'not-granted' ? 'Not granted' : 'Unknown'
 }
@@ -248,6 +262,12 @@ function installSyncPopupRelay(syncWindow: Window, syncUrl: string, requestId: s
   popupDocument.body.replaceChildren(frame)
 }
 
+function isForwardedSyncMessageOrigin(origin: string): boolean {
+  // The popup relay forwards the Apps Script result from the Firebase-origin
+  // top-level window, so the opener sees the app origin, not Apps Script.
+  return EVE_SYNC_MESSAGE_ORIGINS.has(origin) || origin === window.location.origin
+}
+
 function characterActivityMillis(character: Character): number {
   const attempt = dateValueMillis(character.lastSyncAttemptAt)
   if (Number.isFinite(attempt)) return attempt
@@ -259,13 +279,16 @@ function CharacterSyncModal({ characters, characterId, snapshot, loading, syncin
   const character = characters.find((entry) => entry.id === characterId)
   const syncState = getSyncState(snapshot?.syncedAt ?? character?.syncedAt)
   const syncStatus = character?.lastSyncStatus ?? snapshot?.lastSyncStatus
+  const queueStatus = snapshot?.queueStatus ?? character?.queueStatus
+  const attributesStatus = snapshot?.attributesStatus ?? character?.attributesStatus
+  const queueCount = snapshot?.queue?.length ?? character?.queueCount
   return <div className="modal-backdrop">
     <section className="character-modal" role="dialog" aria-modal="true" aria-labelledby="character-modal-title">
       <div className="modal-heading"><div><p className="eyebrow">OWNER-ONLY EVE DATA</p><h2 id="character-modal-title">Character sync</h2></div><button className="modal-close" type="button" aria-label="Close character sync" onClick={onClose}>×</button></div>
       {syncResult && <div className={'sync-result ' + syncResult} role="status"><strong>{syncResult === 'success' ? 'EVE sync completed' : 'EVE sync failed'}</strong><span>{syncResult === 'success' ? 'The latest owner snapshot is loading below.' : 'The last successful snapshot was preserved. Check the Apps Script execution log for details.'}</span></div>}
       {syncPending && <div className="sync-result pending" role="status"><strong>EVE sync is running</strong><span>Google and EVE access are being handled in a temporary secure window. It will close when finished; this modal will refresh the snapshot.</span></div>}
       {characters.length > 0 ? <label>Active character<select value={characterId} onChange={(event) => onSelect(event.target.value)}>{characters.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label> : <><p className="unknown-box">Sign in with the owner Google account to load your EVE characters.</p><button className="character-action" type="button" onClick={onConnect} disabled={syncing}>{connectingLabel(syncing)}</button></>}
-      {character && <div className="modal-character-summary"><div><span>Character</span><strong>{character.name}</strong></div><div><span>Snapshot</span><strong>{syncStatus === 'failed' ? 'Sync failed' : syncStateLabel(syncState)}</strong></div><div><span>Last sync</span><strong>{formatDate(snapshot?.syncedAt ?? character.syncedAt)}</strong></div><div><span>Skills</span><strong>{character.skillCount ?? 'Unknown'} · {character.totalSp == null ? 'SP unknown' : `${character.totalSp.toLocaleString()} SP`}</strong></div><div><span>Queue</span><strong>{statusLabel(snapshot?.queueStatus ?? character.queueStatus)}</strong></div><div><span>Attributes</span><strong>{statusLabel(snapshot?.attributesStatus ?? character.attributesStatus)}</strong></div></div>}
+      {character && <><div className="modal-character-summary"><div><span>Character</span><strong>{character.name}</strong></div><div><span>Snapshot</span><strong>{syncStatus === 'failed' ? 'Sync failed' : syncStateLabel(syncState)}</strong></div><div><span>Last sync</span><strong>{formatDate(snapshot?.syncedAt ?? character.syncedAt)}</strong></div><div><span>Skills</span><strong>{character.skillCount ?? 'Unknown'} · {character.totalSp == null ? 'SP unknown' : `${character.totalSp.toLocaleString()} SP`}</strong></div><div><span>Training queue (ESI)</span><strong>{queueStatusLabel(queueStatus, queueCount)}</strong><small>{syncCapabilityDescription('queue', queueStatus)}</small></div><div><span>Attributes (ESI)</span><strong>{statusLabel(attributesStatus)}</strong><small>{syncCapabilityDescription('attributes', attributesStatus)}</small></div></div><p className="source-note modal-source-note">Queue and attributes are read-only ESI data. Open the Characters page for the queue entries, finish estimates, and current attribute values.</p></>}
       {loading && <p className="source-note">Loading the latest owner-only snapshot…</p>}
       <div className="modal-actions"><button className="character-action" type="button" onClick={onSync} disabled={!character || syncing || syncPending}>{syncing ? 'Preparing secure sync…' : syncPending ? 'Sync running…' : 'Sync EVE data'}</button><button className="character-action secondary" type="button" onClick={onManage}>Manage EVE authorization</button></div>
       <p className="source-note">Sync uses a temporary private Apps Script window for Google and EVE access, then closes it and returns the result here. EVE credentials remain server-side.</p>
@@ -563,6 +586,7 @@ function App() {
 
   function changeView(nextView: View) { setView(nextView); const url = new URL(window.location.href); if (nextView === 'ships') url.searchParams.delete('view'); else url.searchParams.set('view', nextView); window.history.pushState({}, '', url.pathname + url.search + url.hash) }
   function openShip(shipId: number) { setRequestedShipId(shipId); changeView('ships') }
+  function selectCharacter(nextCharacterId: string) { setSnapshot(null); setCharacterId(nextCharacterId) }
   async function loadCharacters() { const entries = await readOwnerCharacters(); setCharacters(entries); const preferred = initialSyncResult ? [...entries].sort((left, right) => characterActivityMillis(right) - characterActivityMillis(left))[0] : undefined; setCharacterId((current) => current || preferred?.id || entries[0]?.id || ''); return entries }
   async function connectCharacter() { setConnecting(true); setConnectionError(''); try { await signInOwner(); await loadCharacters() } catch (error) { setConnectionError(error instanceof Error ? error.message : 'Character lookup failed.') } finally { setConnecting(false) } }
   async function syncCharacter() {
@@ -606,11 +630,12 @@ function App() {
   useEffect(() => {
     function handleEveSyncMessage(event: MessageEvent<unknown>) {
       const pending = pendingSync.current
-      if (!pending || event.source !== pending.popup || !EVE_SYNC_MESSAGE_ORIGINS.has(event.origin)) return
+      if (!pending || event.source !== pending.popup || !isForwardedSyncMessageOrigin(event.origin)) return
       const message = parseEveSyncMessage(event.data)
       if (!message || message.requestId !== pending.requestId || message.characterId !== pending.characterId) return
       pendingSync.current = null
       setSyncPending(false)
+      setConnectionError('')
       setSyncResult(message.status)
       setSnapshotReloadNonce((current) => current + 1)
       void loadCharacters().catch((error) => setConnectionError(error instanceof Error ? error.message : 'Character lookup failed.'))
@@ -619,6 +644,10 @@ function App() {
     const popupWatcher = window.setInterval(() => {
       const pending = pendingSync.current
       if (!pending || !pending.popup.closed) return
+      // The relay posts the result before closing; allow that cross-window
+      // message to arrive before treating the close as a failed sync.
+      if (pending.closedAt == null) { pending.closedAt = Date.now(); return }
+      if (Date.now() - pending.closedAt < SYNC_RESULT_GRACE_MS) return
       pendingSync.current = null
       setSyncPending(false)
       setConnectionError('The EVE sync window was closed before it reported a result.')
@@ -645,7 +674,7 @@ function App() {
 
   const navigation: Array<{ id: View; label: string; icon: string }> = [{ id: 'ships', label: 'Ship Browser', icon: '▤' }, { id: 'tree', label: 'Ship Tree', icon: '⌘' }, { id: 'bonuses', label: 'Ship Bonuses', icon: '◈' }, { id: 'fittings', label: 'Fittings', icon: '⌁' }, { id: 'activities', label: 'Careers & Activities', icon: '◇' }, { id: 'skills', label: 'Skill Planner', icon: '♢' }]
   const pageTitle = view === 'ships' ? 'Ship browser' : view === 'tree' ? 'Ship Tree' : view === 'bonuses' ? 'Ship bonus encyclopedia' : view === 'characters' ? 'Characters' : view === 'skills' ? 'Skill Planner' : view === 'fittings' ? 'Module catalogue' : 'Career activities'
-  return <div className="app-shell"><aside className="sidebar"><div className="brand"><span className="brand-mark">◉</span><span>EVE Career Manager</span></div><nav aria-label="Main navigation"><button type="button" className="nav-item" onClick={() => changeView('ships')}><span>⌂</span>Dashboard</button><button type="button" className={'nav-item ' + (view === 'characters' ? 'active' : '')} onClick={() => { changeView('characters'); openCharacterModal() }}><span>♙</span>Characters</button><p className="nav-label">CAREERS</p>{careerLabels.map((entry) => <button type="button" className="nav-item" key={entry} onClick={() => changeView('activities')}><span>·</span>{entry}</button>)}<p className="nav-label">REFERENCE</p>{navigation.map((entry) => <button type="button" className={'nav-item ' + (view === entry.id ? 'active' : '')} key={entry.id} onClick={() => changeView(entry.id)}><span>{entry.icon}</span>{entry.label}</button>)}</nav><div className="sidebar-foot"><span className="online-dot" />Classic Firebase Hosting · Spark</div></aside><div className="workspace"><header className="topbar"><div><p className="eyebrow">PERSONAL EVE REFERENCE</p><h1>{pageTitle}</h1></div><button className="character-button" type="button" aria-label={character ? `Open character sync for ${character.name}` : 'Open character sync'} onClick={openCharacterModal}><span className="account-mark">♙</span><span>{connecting ? 'Connecting…' : character?.name ?? 'Characters'}</span><span>⌄</span></button></header>{connectionError && <p className="connection-error">{connectionError}</p>}{view === 'ships' ? <ShipBrowser snapshot={snapshot} initialShipId={requestedShipId} /> : view === 'tree' ? <ShipTree snapshot={snapshot} onOpenShip={openShip} /> : view === 'bonuses' ? <BonusEncyclopedia /> : view === 'characters' ? <CharacterPanel characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} onSelect={setCharacterId} /> : view === 'skills' ? <SkillsWorkspace character={character} snapshot={snapshot} /> : view === 'fittings' ? <ModuleBrowser snapshot={snapshot} /> : <ActivityBrowser />}</div>{characterModalOpen && <CharacterSyncModal characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} syncing={syncing} syncPending={syncPending} syncResult={syncResult} onConnect={() => void connectCharacter()} onSync={syncCharacter} onManage={manageEveAuthorization} onSelect={setCharacterId} onClose={() => { setCharacterModalOpen(false); setSyncResult(null) }} />}</div>
+  return <div className="app-shell"><aside className="sidebar"><div className="brand"><span className="brand-mark">◉</span><span>EVE Career Manager</span></div><nav aria-label="Main navigation"><button type="button" className="nav-item" onClick={() => changeView('ships')}><span>⌂</span>Dashboard</button><button type="button" className={'nav-item ' + (view === 'characters' ? 'active' : '')} onClick={() => { changeView('characters'); openCharacterModal() }}><span>♙</span>Characters</button><p className="nav-label">CAREERS</p>{careerLabels.map((entry) => <button type="button" className="nav-item" key={entry} onClick={() => changeView('activities')}><span>·</span>{entry}</button>)}<p className="nav-label">REFERENCE</p>{navigation.map((entry) => <button type="button" className={'nav-item ' + (view === entry.id ? 'active' : '')} key={entry.id} onClick={() => changeView(entry.id)}><span>{entry.icon}</span>{entry.label}</button>)}</nav><div className="sidebar-foot"><span className="online-dot" />Classic Firebase Hosting · Spark</div></aside><div className="workspace"><header className="topbar"><div><p className="eyebrow">PERSONAL EVE REFERENCE</p><h1>{pageTitle}</h1></div><button className="character-button" type="button" aria-label={character ? `Open character sync for ${character.name}` : 'Open character sync'} onClick={openCharacterModal}><span className="account-mark">♙</span><span>{connecting ? 'Connecting…' : character?.name ?? 'Characters'}</span><span>⌄</span></button></header>{connectionError && <p className="connection-error">{connectionError}</p>}{view === 'ships' ? <ShipBrowser snapshot={snapshot} initialShipId={requestedShipId} /> : view === 'tree' ? <ShipTree snapshot={snapshot} onOpenShip={openShip} /> : view === 'bonuses' ? <BonusEncyclopedia /> : view === 'characters' ? <CharacterPanel characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} onSelect={selectCharacter} /> : view === 'skills' ? <SkillsWorkspace character={character} snapshot={snapshot} /> : view === 'fittings' ? <ModuleBrowser snapshot={snapshot} /> : <ActivityBrowser />}</div>{characterModalOpen && <CharacterSyncModal characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} syncing={syncing} syncPending={syncPending} syncResult={syncResult} onConnect={() => void connectCharacter()} onSync={syncCharacter} onManage={manageEveAuthorization} onSelect={selectCharacter} onClose={() => { setCharacterModalOpen(false); setSyncResult(null) }} />}</div>
 }
 
 
