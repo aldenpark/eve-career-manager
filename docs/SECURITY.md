@@ -8,7 +8,7 @@ Public web shell, static game assets and curated public data are deliberately no
 | Anonymous/other Google user accessing data | Deny by default; fixed owner UID plus path ownership, field rules; no wildcard permissive rules; test direct REST/SDK |
 | Browser changes synced skills or connection identity | Rules deny writes to ESI snapshots/connection records; user writes only validated own preferences/plans/fits |
 | Public privileged GAS endpoint/CSRF | MYSELF deployment, Google owner authentication, expiring one-use state; no cross-origin fetch dependency, no proxy accepting arbitrary targets |
-| OAuth code interception/replay | exact registered HTTPS redirect, PKCE where supported, state/owner binding, one-time exchange and vetted JWT verification |
+| OAuth code interception/replay | exact registered HTTPS redirect, PKCE where supported, state/owner binding, one-time exchange and official EVE SSO token verification with issuer/audience/expiry checks |
 | Secret leakage | private script properties, no shared editors, no tokens in Firestore/Docs/Sheets/static JS, local files/logs/URLs; redaction and scans |
 | Token theft/rotation race | lock, atomic replacement, limited scopes, revoke/disconnect; avoid unnecessary access token persistence |
 | IAM overreach | Firestore REST Google OAuth bypasses rules; least available IAM and explicit owner/collection allowlist, no client-controlled project/path; separate app environment |

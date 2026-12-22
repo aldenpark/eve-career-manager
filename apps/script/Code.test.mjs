@@ -3,7 +3,20 @@ import { readFile } from 'node:fs/promises'
 import vm from 'node:vm'
 
 const source = await readFile(new URL('./Code.js', import.meta.url), 'utf8')
-const context = {}
+const verifyCalls = []
+let verifyStatus = 200
+const context = {
+  UrlFetchApp: {
+    fetch(url, options) {
+      verifyCalls.push({ url, options })
+      return { getResponseCode: () => verifyStatus }
+    },
+  },
+  Utilities: {
+    base64DecodeWebSafe(value) { return Buffer.from(value, 'base64url') },
+    newBlob(value) { return { getDataAsString: () => Buffer.from(value).toString('utf8') } },
+  },
+}
 vm.runInNewContext(source, context)
 
 assert.equal(context.skillsAreValid_([{ skill_id: 3330, trained_skill_level: 4, active_skill_level: 3, skillpoints_in_skill: 123456 }]), true)
@@ -52,6 +65,29 @@ assert.equal(context.eveRefreshTokenKey_('2115345306'), 'EVE_REFRESH_TOKEN_21153
 assert.equal(context.normalizeCharacterId_(''), null)
 assert.throws(() => context.normalizeCharacterId_('not-an-id'), /Invalid EVE character ID/)
 assert.throws(() => context.eveRefreshTokenKey_(), /Missing EVE character ID/)
+
+const validClaims = {
+  iss: 'https://login.eveonline.com',
+  aud: ['client-id', 'EVE Online'],
+  exp: 2000000000,
+  sub: 'CHARACTER:EVE:2115345306',
+  scp: ['esi-skills.read_skills.v1'],
+}
+assert.equal(context.validateEveClaims_(validClaims, 'client-id', 1900000000), validClaims)
+assert.equal(context.eveCharacterId_(validClaims), '2115345306')
+assert.throws(() => context.validateEveClaims_({ ...validClaims, iss: 'https://example.invalid' }, 'client-id', 1900000000), /issuer is not trusted/)
+assert.throws(() => context.validateEveClaims_({ ...validClaims, aud: ['other-client', 'EVE Online'] }, 'client-id', 1900000000), /audience is not this application/)
+assert.throws(() => context.validateEveClaims_({ ...validClaims, exp: 1900000000 }, 'client-id', 1900000000), /expired/)
+
+const encodedClaims = Buffer.from(JSON.stringify(validClaims)).toString('base64url')
+const verified = context.verifiedEveClaims_(`header.${encodedClaims}.signature`, { getProperty: () => 'client-id' })
+assert.equal(verified.sub, validClaims.sub)
+assert.equal(verifyCalls.length, 1)
+assert.equal(verifyCalls[0].url, 'https://login.eveonline.com/v2/oauth/verify')
+assert.equal(verifyCalls[0].options.headers.Authorization, 'Bearer header.' + encodedClaims + '.signature')
+verifyStatus = 401
+assert.throws(() => context.verifiedEveClaims_(`header.${encodedClaims}.signature`, { getProperty: () => 'client-id' }), /verification failed with status 401/)
+verifyStatus = 200
 
 function properties(values) {
   return {

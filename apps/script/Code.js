@@ -8,6 +8,8 @@ const EVE_SCOPES = 'esi-skills.read_skills.v1 esi-skills.read_skillqueue.v1';
 const ESI_BASE_URL = 'https://esi.evetech.net';
 const ESI_COMPATIBILITY_DATE = '2026-12-20';
 const ESI_USER_AGENT = 'EVE Career Manager/0.1.0';
+const EVE_SSO_VERIFY_URL = 'https://login.eveonline.com/v2/oauth/verify';
+const EVE_SSO_ISSUERS = Object.freeze(['https://login.eveonline.com', 'https://login.eveonline.com/', 'login.eveonline.com']);
 const ESI_CACHE_KEY_PREFIX = 'eve-esi-v1';
 const ESI_CACHE_BODY_MAX_BYTES = 90 * 1024;
 const ESI_CACHE_DEFAULT_TTL_SECONDS = 600;
@@ -79,8 +81,8 @@ function getEveAuthorizationStatus() {
 function getEveGrantedScopes(characterId) {
   const properties = PropertiesService.getScriptProperties();
   const accessToken = refreshEveAccessToken_(properties, characterId);
-  const claims = decodeJwtPayload_(accessToken);
-  const tokenCharacterId = eveCharacterId_(accessToken);
+  const claims = verifiedEveClaims_(accessToken, properties);
+  const tokenCharacterId = eveCharacterId_(claims);
   const requestedCharacterId = normalizeCharacterId_(characterId);
   if (requestedCharacterId && tokenCharacterId !== requestedCharacterId) throw new Error('EVE token does not match the requested character');
   migrateLegacyRefreshToken_(properties, tokenCharacterId);
@@ -117,7 +119,8 @@ function handleEveCallback_(event) {
   if (response.getResponseCode() !== 200) throw new Error(`EVE OAuth token exchange failed: ${response.getResponseCode()}`);
   const token = JSON.parse(response.getContentText());
   if (!token.access_token || !token.refresh_token) throw new Error('EVE OAuth response did not include access and refresh tokens');
-  const characterId = eveCharacterId_(token.access_token);
+  const claims = verifiedEveClaims_(token.access_token, properties);
+  const characterId = eveCharacterId_(claims);
   // Store the refresh token by the character subject returned by EVE so one
   // owner can authorize multiple characters without token cross-use.
   properties.setProperty(eveRefreshTokenKey_(characterId), token.refresh_token);
@@ -129,7 +132,8 @@ function handleEveCallback_(event) {
 function readEveSkills() {
   const properties = PropertiesService.getScriptProperties();
   const accessToken = refreshEveAccessToken_(properties);
-  const characterId = eveCharacterId_(accessToken);
+  const claims = verifiedEveClaims_(accessToken, properties);
+  const characterId = eveCharacterId_(claims);
   migrateLegacyRefreshToken_(properties, characterId);
   const resultData = fetchEsiJson_(`/characters/${characterId}/skills/`, accessToken, properties, characterId, { attempted: false });
   const body = resultData.body;
@@ -151,8 +155,8 @@ function syncEveSkillsSnapshot(requestedCharacterId) {
     const { projectId, ownerUid } = firestoreConfig_();
     const normalizedRequestedCharacterId = normalizeCharacterId_(requestedCharacterId);
     const accessToken = refreshEveAccessToken_(properties, normalizedRequestedCharacterId);
-    let claims = decodeJwtPayload_(accessToken);
-    const tokenCharacterId = eveCharacterId_(accessToken);
+    let claims = verifiedEveClaims_(accessToken, properties);
+    const tokenCharacterId = eveCharacterId_(claims);
     if (normalizedRequestedCharacterId && tokenCharacterId !== normalizedRequestedCharacterId) throw new Error('EVE token does not match the requested character');
     characterId = tokenCharacterId;
     migrateLegacyRefreshToken_(properties, characterId);
@@ -165,7 +169,7 @@ function syncEveSkillsSnapshot(requestedCharacterId) {
     const queueResult = fetchOptionalEsiJson_(`/characters/${characterId}/skillqueue/`, currentAccessToken, properties, characterId, refreshState);
     currentAccessToken = queueResult.accessToken || currentAccessToken;
     const attributesResult = fetchOptionalEsiJson_(`/characters/${characterId}/attributes/`, currentAccessToken, properties, characterId, refreshState);
-    claims = decodeJwtPayload_(currentAccessToken);
+    claims = verifiedEveClaims_(currentAccessToken, properties);
     const queueScopeStatus = scopeStatus_(claims, 'esi-skills.read_skillqueue.v1');
     const attributesScopeStatus = scopeStatus_(claims, 'esi-skills.read_skills.v1');
     // Skills are required for a useful snapshot. Queue and attributes are
@@ -273,14 +277,32 @@ function writeCharacterSyncFailure_(characterId, attemptedAt) {
   if (response.getResponseCode() < 200 || response.getResponseCode() >= 300) throw new Error('Firestore sync failure status write failed');
 }
 
-function eveCharacterId_(accessToken) {
-  // This helper extracts the EVE subject used for routing. It does not verify
-  // JWT signatures; cryptographic token verification remains a separate O01 hardening task.
-  const claims = decodeJwtPayload_(accessToken);
-  const subject = claims.sub;
+function eveCharacterId_(claims) {
+  const subject = claims?.sub;
   const characterId = subject?.startsWith('CHARACTER:EVE:') ? subject.slice('CHARACTER:EVE:'.length) : null;
   if (!/^\d+$/.test(characterId || '')) throw new Error('EVE token did not identify a character');
   return characterId;
+}
+
+function verifiedEveClaims_(accessToken, properties) {
+  if (typeof accessToken !== 'string' || accessToken.length === 0) throw new Error('Missing EVE access token');
+  const response = UrlFetchApp.fetch(EVE_SSO_VERIFY_URL, {
+    method: 'get',
+    headers: { Authorization: `Bearer ${accessToken}` },
+    muteHttpExceptions: true,
+  });
+  if (response.getResponseCode() !== 200) throw new Error(`EVE access-token verification failed with status ${response.getResponseCode()}`);
+  const claims = decodeJwtPayload_(accessToken);
+  return validateEveClaims_(claims, properties.getProperty('EVE_CLIENT_ID'));
+}
+
+function validateEveClaims_(claims, clientId, nowSeconds = Math.floor(Date.now() / 1000)) {
+  if (!claims || !EVE_SSO_ISSUERS.includes(claims.iss)) throw new Error('EVE token issuer is not trusted');
+  if (!clientId || !Array.isArray(claims.aud) || !claims.aud.includes(clientId) || !claims.aud.includes('EVE Online')) {
+    throw new Error('EVE token audience is not this application');
+  }
+  if (!Number.isInteger(claims.exp) || claims.exp <= nowSeconds) throw new Error('EVE access token is expired');
+  return claims;
 }
 
 function fetchEsiJson_(path, accessToken, properties, characterId, refreshState) {
@@ -325,7 +347,8 @@ function fetchEsiJsonWithRefresh_(path, accessToken, properties, characterId, re
   }
   refreshState.attempted = true;
   const refreshedAccessToken = refreshEveAccessToken_(properties, characterId);
-  if (eveCharacterId_(refreshedAccessToken) !== characterId) throw new Error('EVE token character changed during refresh');
+  const refreshedClaims = verifiedEveClaims_(refreshedAccessToken, properties);
+  if (eveCharacterId_(refreshedClaims) !== characterId) throw new Error('EVE token character changed during refresh');
   result = fetchEsiJsonWithCache_(path, refreshedAccessToken);
   return { ...result, accessToken: refreshedAccessToken };
 }
