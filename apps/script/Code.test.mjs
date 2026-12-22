@@ -122,6 +122,7 @@ assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '21
 assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /postMessage/)
 assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /window\.top\.postMessage/)
 assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /eve-sync-result/)
+assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /data-message=/)
 assert.equal(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').xFrameOptionsMode, 'ALLOWALL')
 assert.match(context.renderSyncResultPage_(false, '<p>failed</p>', 'request-123', '2115345306').content, /sync=failed/)
 

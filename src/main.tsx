@@ -226,14 +226,21 @@ function syncResultFromSearch(search: string): SyncResult | null {
   return result === 'success' || result === 'failed' ? result : null
 }
 
-function installSyncPopupRelay(syncWindow: Window, syncUrl: string): void {
+function installSyncPopupRelay(syncWindow: Window, syncUrl: string, requestId: string, characterId: string): void {
   // Apps Script HTML Service runs inside a sandboxed iframe. Keep the popup's
   // top-level document on the Firebase origin so that it can relay the nested
   // Apps Script message to the main app and close itself safely.
   const popupDocument = syncWindow.document
   popupDocument.open()
-  popupDocument.write(`<!doctype html><html><head><title>EVE Career Manager</title></head><body><p>Syncing EVE data…</p><script>(function () { var origins = ${JSON.stringify([...EVE_SYNC_MESSAGE_ORIGINS])}; window.addEventListener('message', function (event) { if (!origins.includes(event.origin) || event.data?.type !== 'eve-sync-result') return; if (window.opener && !window.opener.closed) window.opener.postMessage(event.data, ${JSON.stringify(window.location.origin)}); window.close(); }); }());<\/script></body></html>`)
+  popupDocument.write('<!doctype html><html><head><title>EVE Career Manager</title></head><body><p>Syncing EVE data…</p></body></html>')
   popupDocument.close()
+  syncWindow.addEventListener('message', (event: MessageEvent<unknown>) => {
+    if (!EVE_SYNC_MESSAGE_ORIGINS.has(event.origin)) return
+    const message = parseEveSyncMessage(event.data)
+    if (!message || message.requestId !== requestId || message.characterId !== characterId) return
+    if (syncWindow.opener && !syncWindow.opener.closed) syncWindow.opener.postMessage(message, window.location.origin)
+    syncWindow.close()
+  })
   const frame = popupDocument.createElement('iframe')
   frame.title = 'Private EVE sync'
   frame.src = syncUrl
@@ -580,7 +587,7 @@ function App() {
       // forwards one typed Apps Script result and closes the popup; no browser
       // secret is sent to Apps Script.
       pendingSync.current = { characterId: selectedCharacterId, requestId, popup: syncWindow };
-      installSyncPopupRelay(syncWindow, syncUrl);
+      installSyncPopupRelay(syncWindow, syncUrl, requestId, selectedCharacterId);
       setSyncPending(true);
       setSyncing(false);
     } catch (error) { syncWindow.close(); setConnectionError(error instanceof Error ? error.message : 'EVE sync could not be started.'); setSyncing(false) }
