@@ -33,6 +33,8 @@ Use Vitest or equivalent for pure TS, React Testing Library, Firebase Local Emul
 | T27 | Queue SP progress uses only ESI current/start/end SP, clamps display percentage, and remains unknown when any input is missing or invalid | R06,R07,R16 |
 | T28 | Ship detail joins missing SDE prerequisites to private active/trained levels and matching ESI queue finish times; unqueued or missing finish times remain `No ETA` | R06,R07,R16 |
 | T29 | Reference-sheet imports reject unknown tabs, missing/duplicate stable keys, unsafe URLs and private-looking fields; canonical revision is unchanged by row/property reordering | R13,R15 |
+| T30 | SDE manifest comparison reports release/table drift without mutating the pinned manifest; release checklist covers rollback, Spark/quota, security and source-license evidence | R14,R15,R18 |
+| T31 | Readiness keeps missing skills/invalid fit/clone restriction as blockers, missing evidence as unknown, and only estimates training time from an explicitly validated rate | R08,R10,R12 |
 
 ## Implemented local checks
 
