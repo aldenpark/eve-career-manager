@@ -30,6 +30,7 @@ Status: Phase 0 research complete on 2026-12-20. Owner-approved Spark, Apps Scri
 | D23 | Treat SDE Dogma `requiredSkill1..3` pairs as the source of the skill prerequisite graph | implemented 2026-12-21; the importer now preserves direct skill prerequisites for all published SDE skills, the UI expands direct and transitive edges with explicit unknown/cycle states, and character readiness compares only active ESI levels |
 | D25 | Keep ship comparison read-only and source-bound to the existing SDE catalogue plus active ESI levels | implemented 2026-12-22; browser selection retains two to four public hull IDs across filters, compares exact SDE identity/base/fitting/bonus rows, uses active levels for current skill-dependent values and maximum V as a separate projection, and leaves fitted stats, clone rules, market values and unknown data unresolved |
 | D26 | Serialize only public Ship Browser filter choices in the URL | implemented 2026-12-22; search, curated/SDE filter IDs, characteristic selections/mode and the only-fly toggle restore from and replace query state, while character identity, snapshots, tokens and private values remain outside the URL |
+| D27 | Serialize only public SDE hull IDs for read-only comparison deep links | implemented 2026-12-22; comparison URLs normalize duplicate/invalid IDs, cap selections at four, discard IDs absent from the pinned catalogue during browser initialization, and never serialize character state or credentials |
 
 ## Open research decisions (record ADRs and exact evidence)
 | Question | Options / test | Impact |

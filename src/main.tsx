@@ -9,6 +9,7 @@ import { calculateQueueSkillProgress } from '../packages/domain/character-queue.
 import { buildEveSyncUrl } from '../packages/domain/eve-sync.mjs'
 import { dateValueMillis } from '../packages/domain/date-value.mjs'
 import { toggleShipComparisonSelection } from '../packages/domain/ship-comparison.mjs'
+import { parseShipComparisonState, serializeShipComparisonState } from '../packages/domain/ship-comparison-state.mjs'
 import { parseShipFilterState, serializeShipFilterState } from '../packages/domain/ship-filter-state.mjs'
 import { buildSkillReadiness } from '../packages/domain/skill-readiness.mjs'
 import { allShipTraits, buildSdeBonusRecords, getShipCharacteristicOptions, getShipCharacteristicValue, getShipFilterOptions, shipCharacteristicSpecs, shipHasCharacteristic, shipMatchesFilters } from '../packages/domain/ship-catalog'
@@ -336,7 +337,7 @@ function ShipComparison({ ships: selectedShips, snapshot, onToggle }: { ships: S
   rows.push({ label: 'Skill-dependent bonuses', values: selectedShips.map((ship) => comparisonSkillBonusText(ship, snapshot)) })
   rows.push({ label: 'Fixed role bonuses / capabilities', values: selectedShips.map(comparisonFixedBonusText) })
 
-  return <section className="ship-comparison" aria-label="Ship comparison"><div className="section-heading"><div><p className="eyebrow">READ-ONLY SDE COMPARISON</p><h3>Ship comparison</h3></div><span className="source-pill">{selectedShips.length} of 4 selected</span></div><p className="source-note">Base values and exact SDE trait text are compared side by side. Current skill-dependent values use active ESI levels; maximum V is a separate projection. Unsupported fitted, clone and market values stay out of this view.</p><div className="comparison-table-wrap"><table className="comparison-table"><thead><tr><th scope="col">Metric</th>{selectedShips.map((ship) => <th scope="col" key={ship.typeId}><div className="comparison-ship-heading"><strong>{ship.name}</strong><button type="button" className="text-button" onClick={() => onToggle(ship.typeId)}>Remove</button></div></th>)}</tr></thead><tbody>{rows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th>{row.values.map((value, index) => <td key={selectedShips[index].typeId}>{value}</td>)}</tr>)}</tbody></table></div></section>
+  return <section className="ship-comparison" aria-label="Ship comparison"><div className="section-heading"><div><p className="eyebrow">READ-ONLY SDE COMPARISON</p><h3>Ship comparison</h3></div><span className="source-pill">{selectedShips.length} of 4 selected</span></div><p className="source-note">Base values and exact SDE trait text are compared side by side. Current skill-dependent values use active ESI levels; maximum V is a separate projection. Unsupported fitted, clone and market values stay out of this view. Shareable comparison links include public SDE hull IDs only; character data remains private.</p><div className="comparison-table-wrap"><table className="comparison-table"><thead><tr><th scope="col">Metric</th>{selectedShips.map((ship) => <th scope="col" key={ship.typeId}><div className="comparison-ship-heading"><strong>{ship.name}</strong><button type="button" className="text-button" onClick={() => onToggle(ship.typeId)}>Remove</button></div></th>)}</tr></thead><tbody>{rows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th>{row.values.map((value, index) => <td key={selectedShips[index].typeId}>{value}</td>)}</tr>)}</tbody></table></div></section>
 }
 
 function ShipCard({ ship, eligibility, onOpen, isCompared, compareDisabled, onToggleCompare }: { ship: Ship; eligibility: EligibilityResult; onOpen: () => void; isCompared: boolean; compareDisabled: boolean; onToggleCompare: () => void }) {
@@ -388,7 +389,7 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
   const [onlyFly, setOnlyFly] = useState(initialFilters.onlyFly)
   // Keep comparison IDs separate from matchingShips so filters never silently
   // discard a hull the user already selected for side-by-side review.
-  const [comparisonIds, setComparisonIds] = useState<number[]>([])
+  const [comparisonIds, setComparisonIds] = useState(() => parseShipComparisonState(window.location.search).filter((shipId) => ships.some((ship) => ship.typeId === shipId)))
   const { groups: groupOptions, treeGroups: treeGroupOptions, factions: factionOptions, communityRoles: communityRoleOptions } = getShipFilterOptions(ships)
   const careerCounts = new Map(careerLabels.map((label) => [label, ships.filter((ship) => ship.careers.includes(label)).length]))
   const factionCounts = new Map(factionOptions.map(({ id }) => [id, ships.filter((ship) => String(ship.factionId ?? 'unknown') === id).length]))
@@ -406,10 +407,11 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
     // Replace only the public filter keys. This preserves view/hash state and
     // prevents private character identity or snapshot data from entering URLs.
     const url = new URL(window.location.href)
-    for (const key of ['q', 'career', 'group', 'tree', 'tech', 'faction', 'role', 'characteristics', 'mode', 'onlyFly']) url.searchParams.delete(key)
+    for (const key of ['q', 'career', 'group', 'tree', 'tech', 'faction', 'role', 'characteristics', 'mode', 'onlyFly', 'compare']) url.searchParams.delete(key)
     for (const [key, value] of serializeShipFilterState({ search, career, group, treeGroup, tech, faction, communityRole, characteristics, characteristicMode, onlyFly })) url.searchParams.set(key, value)
+    for (const [key, value] of serializeShipComparisonState(comparisonIds)) url.searchParams.set(key, value)
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
-  }, [career, characteristicMode, characteristics, communityRole, faction, group, onlyFly, search, tech, treeGroup])
+  }, [career, characteristicMode, characteristics, comparisonIds, communityRole, faction, group, onlyFly, search, tech, treeGroup])
   if (selectedShip) return <ShipDetail ship={selectedShip} snapshot={snapshot} onBack={() => setSelectedShipId(null)} />
   return <section className="panel ship-browser" aria-label="Ship browser">
     <div className="section-heading"><div><p className="eyebrow">SHIP-FIRST REFERENCE</p><h2>Ship browser</h2></div><span className="source-pill">{shipCatalog.coverage}</span></div>
