@@ -5,3 +5,5 @@ export declare function createPersonalSkillPlan(name: string, now?: string): Per
 export declare function addSkillToPersonalPlan(plan: PersonalSkillPlan, skillId: number | string, targetLevel?: number | string): PersonalSkillPlan
 export declare function removeSkillFromPersonalPlan(plan: PersonalSkillPlan, skillId: number | string): PersonalSkillPlan
 export declare function personalPlanProgress(plan: PersonalSkillPlan, characterSkills: Array<{ skillId: number | string; trainedLevel?: number }>, skillsAvailable: boolean): { completed: number | null; total: number }
+export type ExpandedPersonalSkillTarget = { skillId: number; skillName: string; targetLevel: number; source: 'plan' | 'prerequisite'; status: 'known' | 'unknown' | 'cycle' }
+export declare function expandPersonalSkillPlan(plan: PersonalSkillPlan, skills: Array<{ skillId: number | string; name: string; prerequisites?: Array<{ skillId: number | string; level: number }> }>): ExpandedPersonalSkillTarget[]

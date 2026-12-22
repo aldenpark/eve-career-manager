@@ -42,3 +42,60 @@ export function personalPlanProgress(plan, characterSkills, skillsAvailable) {
   const levels = new Map(characterSkills.map((skill) => [Number(skill.skillId), skill.trainedLevel]))
   return { completed: plan.skills.filter((skill) => (levels.get(skill.skillId) ?? 0) >= skill.targetLevel).length, total: plan.skills.length }
 }
+
+/**
+ * Expand plan targets into a deterministic prerequisite-first order. This is
+ * only an SDE requirement preview: without verified attributes and clone rules
+ * it must not invent training durations or claim that a queue can be written.
+ */
+export function expandPersonalSkillPlan(plan, skills) {
+  const byId = new Map(skills.map((skill) => [Number(skill.skillId), skill]))
+  const targets = new Map()
+  const requested = new Set()
+
+  function collect(skillId, targetLevel, path = [], isRequested = false) {
+    const id = Number(skillId)
+    const level = Number(targetLevel)
+    if (!Number.isInteger(id) || id <= 0 || !Number.isInteger(level) || level < 1 || level > 5) return
+    if (isRequested) requested.add(id)
+    targets.set(id, Math.max(targets.get(id) ?? 0, level))
+    if (path.includes(id)) return
+    const skill = byId.get(id)
+    if (!skill) return
+    for (const prerequisite of skill.prerequisites ?? []) collect(prerequisite.skillId, prerequisite.level, [...path, id])
+  }
+
+  // The plan's requested skills are the roots; shared prerequisites merge at
+  // their highest required level before the display order is calculated.
+  for (const skill of plan.skills) collect(skill.skillId, skill.targetLevel, [], true)
+
+  const orderedIds = []
+  const visited = new Set()
+  const stack = []
+  const cycleIds = new Set()
+  function visit(id) {
+    if (visited.has(id)) return
+    const cycleStart = stack.indexOf(id)
+    if (cycleStart >= 0) {
+      stack.slice(cycleStart).forEach((cycleId) => cycleIds.add(cycleId))
+      return
+    }
+    stack.push(id)
+    for (const prerequisite of byId.get(id)?.prerequisites ?? []) visit(Number(prerequisite.skillId))
+    stack.pop()
+    visited.add(id)
+    orderedIds.push(id)
+  }
+  for (const id of targets.keys()) visit(id)
+
+  return orderedIds.map((skillId) => {
+    const skill = byId.get(skillId)
+    return {
+      skillId,
+      skillName: skill?.name ?? `Unknown skill (${skillId})`,
+      targetLevel: targets.get(skillId),
+      source: requested.has(skillId) ? 'plan' : 'prerequisite',
+      status: !skill ? 'unknown' : cycleIds.has(skillId) ? 'cycle' : 'known',
+    }
+  })
+}
