@@ -12,5 +12,8 @@ assert.equal(afterburner.group, 'Propulsion Module')
 assert.equal(afterburner.techLevel, 2)
 assert.deepEqual(afterburner.prerequisites, [{ skillId: 3450, skillName: 'Afterburner', level: 4 }])
 assert.deepEqual(afterburner.fitting, { cpuUsage: 15, powergridUsage: 11, calibrationCost: null })
+assert.equal(afterburner.slot, 'medium')
+assert.equal(afterburner.requiresTurretHardpoint, false)
+assert.equal(afterburner.requiresLauncherHardpoint, false)
 
 console.log('SDE module catalogue fixture passed')

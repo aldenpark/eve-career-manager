@@ -28,7 +28,7 @@ type ShipBonus = { kind: 'fixed' | 'perLevel' | 'capability'; value?: number; un
 type SkillBonus = { skillId: number; skillName: string; bonuses: ShipBonus[] }
 type CommunityRoleEvidence = { role: string; sourceId: string; text: string }
 type ShipEffect = { effectId: number; isDefault: boolean }
-type ShipFitting = { powergridOutput: number | null; cpuOutput: number | null; calibration: number | null; highSlots: number | null; mediumSlots: number | null; lowSlots: number | null; rigSlots: number | null; turretHardpoints: number | null; launcherHardpoints: number | null; droneCapacity: number | null; droneBandwidth: number | null }
+type ShipFitting = { powergridOutput: number | null; cpuOutput: number | null; calibration: number | null; highSlots: number | null; mediumSlots: number | null; lowSlots: number | null; rigSlots: number | null; serviceSlots: number | null; subsystemSlots: number | null; turretHardpoints: number | null; launcherHardpoints: number | null; droneCapacity: number | null; droneBandwidth: number | null }
 type ShipTreeElement = { position: number; elementId: number; name: string }
 type ShipTreeFaction = { factionId: number; name: string; description: string; icon?: string; elements: ShipTreeElement[] }
 type ShipTreeGroup = { id: number; name: string; description: string; elements: ShipTreeElement[] }
@@ -109,6 +109,8 @@ const fittingFields: Array<{ key: keyof ShipFitting; label: string }> = [
   { key: 'mediumSlots', label: 'Medium Slots' },
   { key: 'lowSlots', label: 'Low Slots' },
   { key: 'rigSlots', label: 'Rig Slots' },
+  { key: 'serviceSlots', label: 'Service Slots' },
+  { key: 'subsystemSlots', label: 'Subsystem Slots' },
   { key: 'turretHardpoints', label: 'Turret Hardpoints' },
   { key: 'launcherHardpoints', label: 'Launcher Hardpoints' },
   { key: 'droneCapacity', label: 'Drone Capacity' },

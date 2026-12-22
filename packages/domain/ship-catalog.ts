@@ -22,6 +22,8 @@ export type ShipFitting = {
   mediumSlots: number | null
   lowSlots: number | null
   rigSlots: number | null
+  serviceSlots: number | null
+  subsystemSlots: number | null
   turretHardpoints: number | null
   launcherHardpoints: number | null
   droneCapacity: number | null

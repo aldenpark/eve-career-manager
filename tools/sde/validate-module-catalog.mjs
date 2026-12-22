@@ -21,6 +21,9 @@ for (const module of catalog.modules) {
   assert.ok(module.attributes && typeof module.attributes === 'object' && !Array.isArray(module.attributes), `${module.name} attributes are not an object`)
   assert.ok(Array.isArray(module.effects), `${module.name} effects are not an array`)
   assert.ok(module.fitting && typeof module.fitting === 'object', `${module.name} fitting is not an object`)
+  assert.ok(['high', 'medium', 'low', 'rig', 'service', 'subsystem', null].includes(module.slot), `${module.name} has an invalid slot classification`)
+  assert.equal(typeof module.requiresTurretHardpoint, 'boolean', `${module.name} has no turret hardpoint classification`)
+  assert.equal(typeof module.requiresLauncherHardpoint, 'boolean', `${module.name} has no launcher hardpoint classification`)
   for (const requirement of module.prerequisites) {
     assert.ok(Number.isInteger(requirement.skillId), `${module.name} prerequisite has no skill ID`)
     assert.ok(requirement.skillName, `${module.name} prerequisite has no name`)
