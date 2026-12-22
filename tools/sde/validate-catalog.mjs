@@ -21,6 +21,13 @@ for (const skill of catalog.skills) {
   assert.ok(Number.isInteger(skill.skillId), 'Skill has no integer ID')
   assert.ok(Number.isInteger(skill.groupId), `Skill ${skill.skillId} has no group ID`)
   assert.ok(skill.name, `Skill ${skill.skillId} has no name`)
+  assert.ok(Array.isArray(skill.prerequisites), `Skill ${skill.skillId} prerequisites are not an array`)
+  for (const requirement of skill.prerequisites) {
+    assert.ok(Number.isInteger(requirement.skillId), `Skill ${skill.skillId} prerequisite has no integer ID`)
+    assert.ok(skillIds.has(requirement.skillId), `Skill ${skill.skillId} prerequisite is outside the skill registry`)
+    assert.ok(requirement.skillName, `Skill ${skill.skillId} prerequisite has no name`)
+    assert.ok(Number.isInteger(requirement.level) && requirement.level >= 1 && requirement.level <= 5, `Skill ${skill.skillId} has invalid prerequisite level`)
+  }
 }
 
 for (const ship of catalog.ships) {

@@ -11,8 +11,8 @@ assert.deepEqual(normalizeType({ typeID: 587, groupID: 25, shipTreeGroupID: 8, n
   id: 587, groupId: 25, shipTreeGroupId: 8, name: 'Rifter', description: null, factionId: null, published: true,
   marketGroupId: null, metaGroupId: null, techLevel: null, traits: null,
 })
-assert.deepEqual(normalizeSkill({ typeID: 3329, groupID: 255, name: { en: 'Caldari Frigate' }, published: true }), {
-  skillId: 3329, groupId: 255, name: 'Caldari Frigate',
+assert.deepEqual(normalizeSkill({ typeID: 3329, groupID: 255, name: { en: 'Caldari Frigate' }, published: true }, [{ skillId: 3330, skillName: 'Spaceship Command', level: 3 }]), {
+  skillId: 3329, groupId: 255, name: 'Caldari Frigate', prerequisites: [{ skillId: 3330, skillName: 'Spaceship Command', level: 3 }],
 })
 assert.deepEqual(normalizeTypeBonus({ typeID: 587, roleBonuses: [{ bonus: 5 }], miscBonuses: [{ bonusText: { en: 'mode bonus' } }], types: [{ typeID: 3329, bonuses: [{ bonus: 7.5 }] }] }), {
   typeId: 587, roleBonuses: [{ bonus: 5 }], miscBonuses: [{ bonusText: { en: 'mode bonus' } }], types: [{ typeId: 3329, bonuses: [{ bonus: 7.5 }] }],

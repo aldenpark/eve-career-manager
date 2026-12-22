@@ -20,2567 +20,7463 @@
     {
       "skillId": 60381,
       "groupId": 1218,
-      "name": "Abyssal Ore Processing"
+      "name": "Abyssal Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3452,
       "groupId": 275,
-      "name": "Acceleration Control"
+      "name": "Acceleration Control",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 16622,
       "groupId": 274,
-      "name": "Accounting"
+      "name": "Accounting",
+      "prerequisites": [
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 89689,
       "groupId": 1210,
-      "name": "Advanced Armor Layering"
+      "name": "Advanced Armor Layering",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        },
+        {
+          "skillId": 33078,
+          "skillName": "Armor Layering",
+          "level": 4
+        },
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 16597,
       "groupId": 274,
-      "name": "Advanced Broker Relations"
+      "name": "Advanced Broker Relations",
+      "prerequisites": [
+        {
+          "skillId": 16622,
+          "skillName": "Accounting",
+          "level": 4
+        },
+        {
+          "skillId": 3446,
+          "skillName": "Broker Relations",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 77725,
       "groupId": 268,
-      "name": "Advanced Capital Ship Construction"
+      "name": "Advanced Capital Ship Construction",
+      "prerequisites": [
+        {
+          "skillId": 22242,
+          "skillName": "Capital Ship Construction",
+          "level": 4
+        },
+        {
+          "skillId": 3398,
+          "skillName": "Advanced Large Ship Construction",
+          "level": 4
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 73912,
       "groupId": 274,
-      "name": "Advanced Contracting"
+      "name": "Advanced Contracting",
+      "prerequisites": [
+        {
+          "skillId": 25235,
+          "skillName": "Contracting",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 88377,
       "groupId": 255,
-      "name": "Advanced Doomsday Operation"
+      "name": "Advanced Doomsday Operation",
+      "prerequisites": [
+        {
+          "skillId": 24563,
+          "skillName": "Doomsday Operation",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 23566,
       "groupId": 273,
-      "name": "Advanced Drone Avionics"
+      "name": "Advanced Drone Avionics",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        },
+        {
+          "skillId": 3427,
+          "skillName": "Electronic Warfare",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 81373,
       "groupId": 4734,
-      "name": "Advanced Induction Efficiency"
+      "name": "Advanced Induction Efficiency",
+      "prerequisites": [
+        {
+          "skillId": 81372,
+          "skillName": "Induction Efficiency",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3396,
       "groupId": 268,
-      "name": "Advanced Industrial Ship Construction"
+      "name": "Advanced Industrial Ship Construction",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 2
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3388,
       "groupId": 268,
-      "name": "Advanced Industry"
+      "name": "Advanced Industry",
+      "prerequisites": [
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33407,
       "groupId": 1220,
-      "name": "Advanced Infomorph Psychology"
+      "name": "Advanced Infomorph Psychology",
+      "prerequisites": [
+        {
+          "skillId": 24242,
+          "skillName": "Infomorph Psychology",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 24624,
       "groupId": 270,
-      "name": "Advanced Laboratory Operation"
+      "name": "Advanced Laboratory Operation",
+      "prerequisites": [
+        {
+          "skillId": 3406,
+          "skillName": "Laboratory Operation",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3398,
       "groupId": 268,
-      "name": "Advanced Large Ship Construction"
+      "name": "Advanced Large Ship Construction",
+      "prerequisites": [
+        {
+          "skillId": 3397,
+          "skillName": "Advanced Medium Ship Construction",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 24625,
       "groupId": 268,
-      "name": "Advanced Mass Production"
+      "name": "Advanced Mass Production",
+      "prerequisites": [
+        {
+          "skillId": 3387,
+          "skillName": "Mass Production",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 45749,
       "groupId": 1218,
-      "name": "Advanced Mass Reactions"
+      "name": "Advanced Mass Reactions",
+      "prerequisites": [
+        {
+          "skillId": 45748,
+          "skillName": "Mass Reactions",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3397,
       "groupId": 268,
-      "name": "Advanced Medium Ship Construction"
+      "name": "Advanced Medium Ship Construction",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 3
+        },
+        {
+          "skillId": 3395,
+          "skillName": "Advanced Small Ship Construction",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 2403,
       "groupId": 1241,
-      "name": "Advanced Planetology"
+      "name": "Advanced Planetology",
+      "prerequisites": [
+        {
+          "skillId": 2406,
+          "skillName": "Planetology",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3395,
       "groupId": 268,
-      "name": "Advanced Small Ship Construction"
+      "name": "Advanced Small Ship Construction",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 1
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 20342,
       "groupId": 257,
-      "name": "Advanced Spaceship Command"
+      "name": "Advanced Spaceship Command",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 81371,
       "groupId": 4734,
-      "name": "Advanced Studio Management"
+      "name": "Advanced Studio Management",
+      "prerequisites": [
+        {
+          "skillId": 81370,
+          "skillName": "Studio Management",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3430,
       "groupId": 1213,
-      "name": "Advanced Target Management"
+      "name": "Advanced Target Management",
+      "prerequisites": [
+        {
+          "skillId": 3429,
+          "skillName": "Target Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11207,
       "groupId": 1216,
-      "name": "Advanced Weapon Upgrades"
+      "name": "Advanced Weapon Upgrades",
+      "prerequisites": [
+        {
+          "skillId": 3318,
+          "skillName": "Weapon Upgrades",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3450,
       "groupId": 275,
-      "name": "Afterburner"
+      "name": "Afterburner",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 33095,
       "groupId": 257,
-      "name": "Amarr Battlecruiser"
+      "name": "Amarr Battlecruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3335,
+          "skillName": "Amarr Cruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3339,
       "groupId": 257,
-      "name": "Amarr Battleship"
+      "name": "Amarr Battleship",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 4
+        },
+        {
+          "skillId": 33095,
+          "skillName": "Amarr Battlecruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 24311,
       "groupId": 257,
-      "name": "Amarr Carrier"
+      "name": "Amarr Carrier",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 4
+        },
+        {
+          "skillId": 3339,
+          "skillName": "Amarr Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 30539,
       "groupId": 1240,
-      "name": "Amarr Core Systems"
+      "name": "Amarr Core Systems",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3335,
       "groupId": 257,
-      "name": "Amarr Cruiser"
+      "name": "Amarr Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 2
+        },
+        {
+          "skillId": 33091,
+          "skillName": "Amarr Destroyer",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30532,
       "groupId": 1240,
-      "name": "Amarr Defensive Systems"
+      "name": "Amarr Defensive Systems",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        },
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33091,
       "groupId": 257,
-      "name": "Amarr Destroyer"
+      "name": "Amarr Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 3331,
+          "skillName": "Amarr Frigate",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 20525,
       "groupId": 257,
-      "name": "Amarr Dreadnought"
+      "name": "Amarr Dreadnought",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 3
+        },
+        {
+          "skillId": 3339,
+          "skillName": "Amarr Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 22043,
+          "skillName": "Tactical Weapon Reconfiguration",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 12484,
       "groupId": 273,
-      "name": "Amarr Drone Specialization"
+      "name": "Amarr Drone Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 23087,
       "groupId": 270,
-      "name": "Amarr Encryption Methods"
+      "name": "Amarr Encryption Methods",
+      "prerequisites": [
+        {
+          "skillId": 21718,
+          "skillName": "Hacking",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 92397,
       "groupId": 273,
-      "name": "Amarr Fighter Specialization"
+      "name": "Amarr Fighter Specialization",
+      "prerequisites": [
+        {
+          "skillId": 23069,
+          "skillName": "Fighters",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 20524,
       "groupId": 257,
-      "name": "Amarr Freighter"
+      "name": "Amarr Freighter",
+      "prerequisites": [
+        {
+          "skillId": 20342,
+          "skillName": "Advanced Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 3343,
+          "skillName": "Amarr Hauler",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3331,
       "groupId": 257,
-      "name": "Amarr Frigate"
+      "name": "Amarr Frigate",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3343,
       "groupId": 257,
-      "name": "Amarr Hauler"
+      "name": "Amarr Hauler",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30537,
       "groupId": 1240,
-      "name": "Amarr Offensive Systems"
+      "name": "Amarr Offensive Systems",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30538,
       "groupId": 1240,
-      "name": "Amarr Propulsion Systems"
+      "name": "Amarr Propulsion Systems",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11444,
       "groupId": 270,
-      "name": "Amarr Starship Engineering"
+      "name": "Amarr Starship Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 30650,
       "groupId": 257,
-      "name": "Amarr Strategic Cruiser"
+      "name": "Amarr Strategic Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3335,
+          "skillName": "Amarr Cruiser",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 34390,
       "groupId": 257,
-      "name": "Amarr Tactical Destroyer"
+      "name": "Amarr Tactical Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 33091,
+          "skillName": "Amarr Destroyer",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3347,
       "groupId": 257,
-      "name": "Amarr Titan"
+      "name": "Amarr Titan",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 5
+        },
+        {
+          "skillId": 3339,
+          "skillName": "Amarr Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11584,
       "groupId": 1545,
-      "name": "Anchoring"
+      "name": "Anchoring",
+      "prerequisites": []
     },
     {
       "skillId": 13278,
       "groupId": 1217,
-      "name": "Archaeology"
+      "name": "Archaeology",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        },
+        {
+          "skillId": 3551,
+          "skillName": "Survey",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33078,
       "groupId": 1210,
-      "name": "Armor Layering"
+      "name": "Armor Layering",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 26253,
       "groupId": 269,
-      "name": "Armor Rigging"
+      "name": "Armor Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 20494,
       "groupId": 258,
-      "name": "Armored Command"
+      "name": "Armored Command",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 11569,
       "groupId": 258,
-      "name": "Armored Command Specialist"
+      "name": "Armored Command Specialist",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        },
+        {
+          "skillId": 20494,
+          "skillName": "Armored Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12095,
       "groupId": 257,
-      "name": "Assault Frigates"
+      "name": "Assault Frigates",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3410,
       "groupId": 1218,
-      "name": "Astrogeology"
+      "name": "Astrogeology",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 4
+        },
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 25811,
       "groupId": 1217,
-      "name": "Astrometric Acquisition"
+      "name": "Astrometric Acquisition",
+      "prerequisites": [
+        {
+          "skillId": 3412,
+          "skillName": "Astrometrics",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 25810,
       "groupId": 1217,
-      "name": "Astrometric Pinpointing"
+      "name": "Astrometric Pinpointing",
+      "prerequisites": [
+        {
+          "skillId": 3412,
+          "skillName": "Astrometrics",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 25739,
       "groupId": 1217,
-      "name": "Astrometric Rangefinding"
+      "name": "Astrometric Rangefinding",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3412,
       "groupId": 1217,
-      "name": "Astrometrics"
+      "name": "Astrometrics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 11487,
       "groupId": 270,
-      "name": "Astronautic Engineering"
+      "name": "Astronautic Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 26254,
       "groupId": 269,
-      "name": "Astronautics Rigging"
+      "name": "Astronautics Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3322,
       "groupId": 256,
-      "name": "Auto-Targeting Missiles"
+      "name": "Auto-Targeting Missiles",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 81377,
       "groupId": 4734,
-      "name": "Basic Induction"
+      "name": "Basic Induction",
+      "prerequisites": []
     },
     {
       "skillId": 81375,
       "groupId": 4734,
-      "name": "Batch Sequencing"
+      "name": "Batch Sequencing",
+      "prerequisites": []
     },
     {
       "skillId": 3405,
       "groupId": 1220,
-      "name": "Biology"
+      "name": "Biology",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 28656,
       "groupId": 257,
-      "name": "Black Ops"
+      "name": "Black Ops",
+      "prerequisites": [
+        {
+          "skillId": 11579,
+          "skillName": "Cloaking",
+          "level": 4
+        },
+        {
+          "skillId": 21611,
+          "skillName": "Jump Drive Calibration",
+          "level": 4
+        },
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 28073,
       "groupId": 256,
-      "name": "Bomb Deployment"
+      "name": "Bomb Deployment",
+      "prerequisites": [
+        {
+          "skillId": 12441,
+          "skillName": "Missile Bombardment",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 86261,
       "groupId": 256,
-      "name": "Breacher Pod Clone Efficacity"
+      "name": "Breacher Pod Clone Efficacity",
+      "prerequisites": [
+        {
+          "skillId": 86260,
+          "skillName": "Breacher Pod Launcher Operation",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 86262,
       "groupId": 256,
-      "name": "Breacher Pod Clone Longevity"
+      "name": "Breacher Pod Clone Longevity",
+      "prerequisites": [
+        {
+          "skillId": 86260,
+          "skillName": "Breacher Pod Launcher Operation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 86260,
       "groupId": 256,
-      "name": "Breacher Pod Launcher Operation"
+      "name": "Breacher Pod Launcher Operation",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 3
+        },
+        {
+          "skillId": 24242,
+          "skillName": "Infomorph Psychology",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 86263,
       "groupId": 256,
-      "name": "Breacher Pod Projection"
+      "name": "Breacher Pod Projection",
+      "prerequisites": [
+        {
+          "skillId": 86260,
+          "skillName": "Breacher Pod Launcher Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 86264,
       "groupId": 256,
-      "name": "Breacher Pod Rapid Firing"
+      "name": "Breacher Pod Rapid Firing",
+      "prerequisites": [
+        {
+          "skillId": 86260,
+          "skillName": "Breacher Pod Launcher Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3446,
       "groupId": 274,
-      "name": "Broker Relations"
+      "name": "Broker Relations",
+      "prerequisites": [
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 27911,
       "groupId": 272,
-      "name": "Burst Projector Operation"
+      "name": "Burst Projector Operation",
+      "prerequisites": [
+        {
+          "skillId": 3427,
+          "skillName": "Electronic Warfare",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 33096,
       "groupId": 257,
-      "name": "Caldari Battlecruiser"
+      "name": "Caldari Battlecruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3334,
+          "skillName": "Caldari Cruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3338,
       "groupId": 257,
-      "name": "Caldari Battleship"
+      "name": "Caldari Battleship",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 4
+        },
+        {
+          "skillId": 33096,
+          "skillName": "Caldari Battlecruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 24312,
       "groupId": 257,
-      "name": "Caldari Carrier"
+      "name": "Caldari Carrier",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 4
+        },
+        {
+          "skillId": 3338,
+          "skillName": "Caldari Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 30548,
       "groupId": 1240,
-      "name": "Caldari Core Systems"
+      "name": "Caldari Core Systems",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3334,
       "groupId": 257,
-      "name": "Caldari Cruiser"
+      "name": "Caldari Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 2
+        },
+        {
+          "skillId": 33092,
+          "skillName": "Caldari Destroyer",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30544,
       "groupId": 1240,
-      "name": "Caldari Defensive Systems"
+      "name": "Caldari Defensive Systems",
+      "prerequisites": [
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33092,
       "groupId": 257,
-      "name": "Caldari Destroyer"
+      "name": "Caldari Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 3330,
+          "skillName": "Caldari Frigate",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 20530,
       "groupId": 257,
-      "name": "Caldari Dreadnought"
+      "name": "Caldari Dreadnought",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 3
+        },
+        {
+          "skillId": 3338,
+          "skillName": "Caldari Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 22043,
+          "skillName": "Tactical Weapon Reconfiguration",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 12487,
       "groupId": 273,
-      "name": "Caldari Drone Specialization"
+      "name": "Caldari Drone Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 21790,
       "groupId": 270,
-      "name": "Caldari Encryption Methods"
+      "name": "Caldari Encryption Methods",
+      "prerequisites": [
+        {
+          "skillId": 21718,
+          "skillName": "Hacking",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 92400,
       "groupId": 273,
-      "name": "Caldari Fighter Specialization"
+      "name": "Caldari Fighter Specialization",
+      "prerequisites": [
+        {
+          "skillId": 23069,
+          "skillName": "Fighters",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 20526,
       "groupId": 257,
-      "name": "Caldari Freighter"
+      "name": "Caldari Freighter",
+      "prerequisites": [
+        {
+          "skillId": 20342,
+          "skillName": "Advanced Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 3342,
+          "skillName": "Caldari Hauler",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3330,
       "groupId": 257,
-      "name": "Caldari Frigate"
+      "name": "Caldari Frigate",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3342,
       "groupId": 257,
-      "name": "Caldari Hauler"
+      "name": "Caldari Hauler",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30549,
       "groupId": 1240,
-      "name": "Caldari Offensive Systems"
+      "name": "Caldari Offensive Systems",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 5
+        },
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30552,
       "groupId": 1240,
-      "name": "Caldari Propulsion Systems"
+      "name": "Caldari Propulsion Systems",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11454,
       "groupId": 270,
-      "name": "Caldari Starship Engineering"
+      "name": "Caldari Starship Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 30651,
       "groupId": 257,
-      "name": "Caldari Strategic Cruiser"
+      "name": "Caldari Strategic Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3334,
+          "skillName": "Caldari Cruiser",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 35680,
       "groupId": 257,
-      "name": "Caldari Tactical Destroyer"
+      "name": "Caldari Tactical Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 33092,
+          "skillName": "Caldari Destroyer",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3346,
       "groupId": 257,
-      "name": "Caldari Titan"
+      "name": "Caldari Titan",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 5
+        },
+        {
+          "skillId": 3338,
+          "skillName": "Caldari Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3423,
       "groupId": 1216,
-      "name": "Capacitor Emission Systems"
+      "name": "Capacitor Emission Systems",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 3
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3418,
       "groupId": 1216,
-      "name": "Capacitor Management"
+      "name": "Capacitor Management",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3417,
       "groupId": 1216,
-      "name": "Capacitor Systems Operation"
+      "name": "Capacitor Systems Operation",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 41404,
       "groupId": 255,
-      "name": "Capital Artillery Specialization"
+      "name": "Capital Artillery Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 5
+        },
+        {
+          "skillId": 21667,
+          "skillName": "Capital Projectile Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 41403,
       "groupId": 255,
-      "name": "Capital Autocannon Specialization"
+      "name": "Capital Autocannon Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 5
+        },
+        {
+          "skillId": 21667,
+          "skillName": "Capital Projectile Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 41408,
       "groupId": 255,
-      "name": "Capital Beam Laser Specialization"
+      "name": "Capital Beam Laser Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 5
+        },
+        {
+          "skillId": 20327,
+          "skillName": "Capital Energy Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 41405,
       "groupId": 255,
-      "name": "Capital Blaster Specialization"
+      "name": "Capital Blaster Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 5
+        },
+        {
+          "skillId": 21666,
+          "skillName": "Capital Hybrid Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 24572,
       "groupId": 1216,
-      "name": "Capital Capacitor Emission Systems"
+      "name": "Capital Capacitor Emission Systems",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        },
+        {
+          "skillId": 3423,
+          "skillName": "Capacitor Emission Systems",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 92541,
       "groupId": 255,
-      "name": "Capital Disintegrator Specialization"
+      "name": "Capital Disintegrator Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 5
+        },
+        {
+          "skillId": 52998,
+          "skillName": "Capital Precursor Weapon",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 20327,
       "groupId": 255,
-      "name": "Capital Energy Turret"
+      "name": "Capital Energy Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 3309,
+          "skillName": "Large Energy Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 21666,
       "groupId": 255,
-      "name": "Capital Hybrid Turret"
+      "name": "Capital Hybrid Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 3307,
+          "skillName": "Large Hybrid Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 28585,
       "groupId": 1218,
-      "name": "Capital Industrial Reconfiguration"
+      "name": "Capital Industrial Reconfiguration",
+      "prerequisites": [
+        {
+          "skillId": 24625,
+          "skillName": "Advanced Mass Production",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 28374,
       "groupId": 257,
-      "name": "Capital Industrial Ships"
+      "name": "Capital Industrial Ships",
+      "prerequisites": [
+        {
+          "skillId": 20342,
+          "skillName": "Advanced Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 29637,
+          "skillName": "Industrial Command Ships",
+          "level": 3
+        },
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 83094,
       "groupId": 275,
-      "name": "Capital Jump Portal Generation"
+      "name": "Capital Jump Portal Generation",
+      "prerequisites": [
+        {
+          "skillId": 24562,
+          "skillName": "Jump Portal Generation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 83464,
       "groupId": 275,
-      "name": "Capital Micro Jump Drive Operation"
+      "name": "Capital Micro Jump Drive Operation",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 5
+        },
+        {
+          "skillId": 4385,
+          "skillName": "Micro Jump Drive Operation",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 52998,
       "groupId": 255,
-      "name": "Capital Precursor Weapon"
+      "name": "Capital Precursor Weapon",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 47872,
+          "skillName": "Large Precursor Weapon",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 21667,
       "groupId": 255,
-      "name": "Capital Projectile Turret"
+      "name": "Capital Projectile Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 3308,
+          "skillName": "Large Projectile Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 41407,
       "groupId": 255,
-      "name": "Capital Pulse Laser Specialization"
+      "name": "Capital Pulse Laser Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 5
+        },
+        {
+          "skillId": 20327,
+          "skillName": "Capital Energy Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 41406,
       "groupId": 255,
-      "name": "Capital Railgun Specialization"
+      "name": "Capital Railgun Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 5
+        },
+        {
+          "skillId": 21666,
+          "skillName": "Capital Hybrid Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 24568,
       "groupId": 1210,
-      "name": "Capital Remote Armor Repair Systems"
+      "name": "Capital Remote Armor Repair Systems",
+      "prerequisites": [
+        {
+          "skillId": 16069,
+          "skillName": "Remote Armor Repair Systems",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 27936,
       "groupId": 1210,
-      "name": "Capital Remote Hull Repair Systems"
+      "name": "Capital Remote Hull Repair Systems",
+      "prerequisites": [
+        {
+          "skillId": 27902,
+          "skillName": "Remote Hull Repair Systems",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 21803,
       "groupId": 1210,
-      "name": "Capital Repair Systems"
+      "name": "Capital Repair Systems",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        },
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "level": 5
+        },
+        {
+          "skillId": 3393,
+          "skillName": "Repair Systems",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 24571,
       "groupId": 1209,
-      "name": "Capital Shield Emission Systems"
+      "name": "Capital Shield Emission Systems",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        },
+        {
+          "skillId": 3422,
+          "skillName": "Shield Emission Systems",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 21802,
       "groupId": 1209,
-      "name": "Capital Shield Operation"
+      "name": "Capital Shield Operation",
+      "prerequisites": [
+        {
+          "skillId": 3419,
+          "skillName": "Shield Management",
+          "level": 5
+        },
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 5
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 22242,
       "groupId": 268,
-      "name": "Capital Ship Construction"
+      "name": "Capital Ship Construction",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 5
+        },
+        {
+          "skillId": 3388,
+          "skillName": "Advanced Industry",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 62451,
       "groupId": 1218,
-      "name": "Capital Shipboard Compression Technology"
+      "name": "Capital Shipboard Compression Technology",
+      "prerequisites": [
+        {
+          "skillId": 28585,
+          "skillName": "Capital Industrial Reconfiguration",
+          "level": 1
+        },
+        {
+          "skillId": 62450,
+          "skillName": "Shipboard Compression Technology",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 20533,
       "groupId": 257,
-      "name": "Capital Ships"
+      "name": "Capital Ships",
+      "prerequisites": [
+        {
+          "skillId": 20342,
+          "skillName": "Advanced Spaceship Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11579,
       "groupId": 272,
-      "name": "Cloaking"
+      "name": "Cloaking",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 24606,
       "groupId": 1220,
-      "name": "Cloning Facility Operation"
+      "name": "Cloning Facility Operation",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 60378,
       "groupId": 1218,
-      "name": "Coherent Ore Processing"
+      "name": "Coherent Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3385,
+          "skillName": "Reprocessing",
+          "level": 5
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3354,
       "groupId": 258,
-      "name": "Command Burst Specialist"
+      "name": "Command Burst Specialist",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 93983,
       "groupId": 257,
-      "name": "Command Carriers"
+      "name": "Command Carriers",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 4
+        },
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "level": 5
+        },
+        {
+          "skillId": 21610,
+          "skillName": "Jump Fuel Conservation",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 2505,
       "groupId": 1241,
-      "name": "Command Center Upgrades"
+      "name": "Command Center Upgrades",
+      "prerequisites": []
     },
     {
       "skillId": 37615,
       "groupId": 257,
-      "name": "Command Destroyers"
+      "name": "Command Destroyers",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 3354,
+          "skillName": "Command Burst Specialist",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 23950,
       "groupId": 257,
-      "name": "Command Ships"
+      "name": "Command Ships",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 3354,
+          "skillName": "Command Burst Specialist",
+          "level": 4
+        },
+        {
+          "skillId": 11574,
+          "skillName": "Wing Command",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 46153,
       "groupId": 1218,
-      "name": "Common Moon Ore Processing"
+      "name": "Common Moon Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 60380,
       "groupId": 1218,
-      "name": "Complex Ore Processing"
+      "name": "Complex Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3359,
       "groupId": 278,
-      "name": "Connections"
+      "name": "Connections",
+      "prerequisites": [
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 25235,
       "groupId": 274,
-      "name": "Contracting"
+      "name": "Contracting",
+      "prerequisites": [
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3316,
       "groupId": 255,
-      "name": "Controlled Bursts"
+      "name": "Controlled Bursts",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 30325,
       "groupId": 270,
-      "name": "Core Subsystem Technology"
+      "name": "Core Subsystem Technology",
+      "prerequisites": [
+        {
+          "skillId": 3403,
+          "skillName": "Research",
+          "level": 5
+        },
+        {
+          "skillId": 11433,
+          "skillName": "High Energy Physics",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 25233,
       "groupId": 274,
-      "name": "Corporation Contracting"
+      "name": "Corporation Contracting",
+      "prerequisites": [
+        {
+          "skillId": 25235,
+          "skillName": "Contracting",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3363,
       "groupId": 266,
-      "name": "Corporation Management"
+      "name": "Corporation Management",
+      "prerequisites": []
     },
     {
       "skillId": 12093,
       "groupId": 257,
-      "name": "Covert Ops"
+      "name": "Covert Ops",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3432,
+          "skillName": "Electronics Upgrades",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3426,
       "groupId": 1216,
-      "name": "CPU Management"
+      "name": "CPU Management",
+      "prerequisites": []
     },
     {
       "skillId": 3361,
       "groupId": 278,
-      "name": "Criminal Connections"
+      "name": "Criminal Connections",
+      "prerequisites": [
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 20212,
       "groupId": 256,
-      "name": "Cruise Missile Specialization"
+      "name": "Cruise Missile Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        },
+        {
+          "skillId": 3326,
+          "skillName": "Cruise Missiles",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3326,
       "groupId": 256,
-      "name": "Cruise Missiles"
+      "name": "Cruise Missiles",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 5
+        },
+        {
+          "skillId": 3324,
+          "skillName": "Heavy Missiles",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33467,
       "groupId": 274,
-      "name": "Customs Code Expertise"
+      "name": "Customs Code Expertise",
+      "prerequisites": [
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3411,
       "groupId": 1220,
-      "name": "Cybernetics"
+      "name": "Cybernetics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 21603,
       "groupId": 275,
-      "name": "Cynosural Field Theory"
+      "name": "Cynosural Field Theory",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 16595,
       "groupId": 274,
-      "name": "Daytrading"
+      "name": "Daytrading",
+      "prerequisites": [
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 11395,
       "groupId": 1218,
-      "name": "Deep Core Mining"
+      "name": "Deep Core Mining",
+      "prerequisites": [
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 5
+        },
+        {
+          "skillId": 3410,
+          "skillName": "Astrogeology",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3323,
       "groupId": 256,
-      "name": "Defender Missiles"
+      "name": "Defender Missiles",
+      "prerequisites": []
     },
     {
       "skillId": 30324,
       "groupId": 270,
-      "name": "Defensive Subsystem Technology"
+      "name": "Defensive Subsystem Technology",
+      "prerequisites": [
+        {
+          "skillId": 3403,
+          "skillName": "Research",
+          "level": 5
+        },
+        {
+          "skillId": 11442,
+          "skillName": "Nanite Engineering",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3357,
       "groupId": 278,
-      "name": "Diplomacy"
+      "name": "Diplomacy",
+      "prerequisites": [
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3368,
       "groupId": 266,
-      "name": "Diplomatic Relations"
+      "name": "Diplomatic Relations",
+      "prerequisites": [
+        {
+          "skillId": 3363,
+          "skillName": "Corporation Management",
+          "level": 2
+        },
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 77739,
       "groupId": 255,
-      "name": "Disruptive Lance Operation"
+      "name": "Disruptive Lance Operation",
+      "prerequisites": [
+        {
+          "skillId": 11433,
+          "skillName": "High Energy Physics",
+          "level": 4
+        },
+        {
+          "skillId": 3421,
+          "skillName": "Energy Pulse Weapons",
+          "level": 4
+        },
+        {
+          "skillId": 11207,
+          "skillName": "Advanced Weapon Upgrades",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3894,
       "groupId": 278,
-      "name": "Distribution Connections"
+      "name": "Distribution Connections",
+      "prerequisites": [
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "level": 3
+        },
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 24563,
       "groupId": 255,
-      "name": "Doomsday Operation"
+      "name": "Doomsday Operation",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3421,
+          "skillName": "Energy Pulse Weapons",
+          "level": 5
+        },
+        {
+          "skillId": 11207,
+          "skillName": "Advanced Weapon Upgrades",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 41537,
       "groupId": 255,
-      "name": "Doomsday Rapid Firing"
+      "name": "Doomsday Rapid Firing",
+      "prerequisites": [
+        {
+          "skillId": 24563,
+          "skillName": "Doomsday Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3437,
       "groupId": 273,
-      "name": "Drone Avionics"
+      "name": "Drone Avionics",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 23618,
       "groupId": 273,
-      "name": "Drone Durability"
+      "name": "Drone Durability",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3442,
       "groupId": 273,
-      "name": "Drone Interfacing"
+      "name": "Drone Interfacing",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12305,
       "groupId": 273,
-      "name": "Drone Navigation"
+      "name": "Drone Navigation",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 23606,
       "groupId": 273,
-      "name": "Drone Sharpshooting"
+      "name": "Drone Sharpshooting",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3436,
       "groupId": 273,
-      "name": "Drones"
+      "name": "Drones",
+      "prerequisites": []
     },
     {
       "skillId": 26255,
       "groupId": 269,
-      "name": "Drones Rigging"
+      "name": "Drones Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 26224,
       "groupId": 268,
-      "name": "Drug Manufacturing"
+      "name": "Drug Manufacturing",
+      "prerequisites": []
     },
     {
       "skillId": 54794,
       "groupId": 257,
-      "name": "EDENCOM Battleship"
+      "name": "EDENCOM Battleship",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 55032,
+          "skillName": "EDENCOM Cruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 55032,
       "groupId": 257,
-      "name": "EDENCOM Cruiser"
+      "name": "EDENCOM Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 2
+        },
+        {
+          "skillId": 55031,
+          "skillName": "EDENCOM Frigate",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 55031,
       "groupId": 257,
-      "name": "EDENCOM Frigate"
+      "name": "EDENCOM Frigate",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 11448,
       "groupId": 270,
-      "name": "Electromagnetic Physics"
+      "name": "Electromagnetic Physics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 28615,
       "groupId": 257,
-      "name": "Electronic Attack Ships"
+      "name": "Electronic Attack Ships",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3428,
+          "skillName": "Long Range Targeting",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11453,
       "groupId": 270,
-      "name": "Electronic Engineering"
+      "name": "Electronic Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 26256,
       "groupId": 269,
-      "name": "Electronic Superiority Rigging"
+      "name": "Electronic Superiority Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3427,
       "groupId": 272,
-      "name": "Electronic Warfare"
+      "name": "Electronic Warfare",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3432,
       "groupId": 1216,
-      "name": "Electronics Upgrades"
+      "name": "Electronics Upgrades",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 2
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 73910,
       "groupId": 1220,
-      "name": "Elite Infomorph Psychology"
+      "name": "Elite Infomorph Psychology",
+      "prerequisites": [
+        {
+          "skillId": 33407,
+          "skillName": "Advanced Infomorph Psychology",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 22806,
       "groupId": 1210,
-      "name": "EM Armor Compensation"
+      "name": "EM Armor Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 12365,
       "groupId": 1209,
-      "name": "EM Shield Compensation"
+      "name": "EM Shield Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3732,
       "groupId": 266,
-      "name": "Empire Control"
+      "name": "Empire Control",
+      "prerequisites": [
+        {
+          "skillId": 3731,
+          "skillName": "Megacorp Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3424,
       "groupId": 1216,
-      "name": "Energy Grid Upgrades"
+      "name": "Energy Grid Upgrades",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 2
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3421,
       "groupId": 1216,
-      "name": "Energy Pulse Weapons"
+      "name": "Energy Pulse Weapons",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 2
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 26258,
       "groupId": 269,
-      "name": "Energy Weapon Rigging"
+      "name": "Energy Weapon Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 90040,
       "groupId": 1218,
-      "name": "Erratic Ore Processing"
+      "name": "Erratic Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3453,
       "groupId": 275,
-      "name": "Evasive Maneuvering"
+      "name": "Evasive Maneuvering",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 46156,
       "groupId": 1218,
-      "name": "Exceptional Moon Ore Processing"
+      "name": "Exceptional Moon Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 84220,
       "groupId": 4734,
-      "name": "Executive Paragon Partnership"
+      "name": "Executive Paragon Partnership",
+      "prerequisites": [
+        {
+          "skillId": 84218,
+          "skillName": "Paragon Partnership",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 22551,
       "groupId": 257,
-      "name": "Exhumers"
+      "name": "Exhumers",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 4
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 5
+        },
+        {
+          "skillId": 3410,
+          "skillName": "Astrogeology",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 89611,
       "groupId": 258,
-      "name": "Expedition Command"
+      "name": "Expedition Command",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 89609,
       "groupId": 257,
-      "name": "Expedition Command Ships"
+      "name": "Expedition Command Ships",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 3412,
+          "skillName": "Astrometrics",
+          "level": 5
+        },
+        {
+          "skillId": 89610,
+          "skillName": "Expedition Command Specialist",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 89610,
       "groupId": 258,
-      "name": "Expedition Command Specialist"
+      "name": "Expedition Command Specialist",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        },
+        {
+          "skillId": 89611,
+          "skillName": "Expedition Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 33856,
       "groupId": 257,
-      "name": "Expedition Frigates"
+      "name": "Expedition Frigates",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3432,
+          "skillName": "Electronics Upgrades",
+          "level": 5
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 22807,
       "groupId": 1210,
-      "name": "Explosive Armor Compensation"
+      "name": "Explosive Armor Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 12367,
       "groupId": 1209,
-      "name": "Explosive Shield Compensation"
+      "name": "Explosive Shield Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3358,
       "groupId": 278,
-      "name": "Fast Talk"
+      "name": "Fast Talk",
+      "prerequisites": [
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 24613,
       "groupId": 273,
-      "name": "Fighter Hangar Management"
+      "name": "Fighter Hangar Management",
+      "prerequisites": [
+        {
+          "skillId": 23069,
+          "skillName": "Fighters",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 23069,
       "groupId": 273,
-      "name": "Fighters"
+      "name": "Fighters",
+      "prerequisites": [
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "level": 5
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 47445,
       "groupId": 257,
-      "name": "Flag Cruisers"
+      "name": "Flag Cruisers",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 24764,
+          "skillName": "Fleet Command",
+          "level": 1
+        },
+        {
+          "skillId": 3430,
+          "skillName": "Advanced Target Management",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 24764,
       "groupId": 258,
-      "name": "Fleet Command"
+      "name": "Fleet Command",
+      "prerequisites": [
+        {
+          "skillId": 11574,
+          "skillName": "Wing Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 62453,
       "groupId": 258,
-      "name": "Fleet Compression Logistics"
+      "name": "Fleet Compression Logistics",
+      "prerequisites": [
+        {
+          "skillId": 22552,
+          "skillName": "Mining Director",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 57318,
       "groupId": 258,
-      "name": "Fleet Coordination"
+      "name": "Fleet Coordination",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 5
+        },
+        {
+          "skillId": 57317,
+          "skillName": "Fleet Formations",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 57317,
       "groupId": 258,
-      "name": "Fleet Formations"
+      "name": "Fleet Formations",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 91017,
       "groupId": 278,
-      "name": "Freelancing"
+      "name": "Freelancing",
+      "prerequisites": []
     },
     {
       "skillId": 19760,
       "groupId": 272,
-      "name": "Frequency Modulation"
+      "name": "Frequency Modulation",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 3
+        },
+        {
+          "skillId": 3427,
+          "skillName": "Electronic Warfare",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3451,
       "groupId": 275,
-      "name": "Fuel Conservation"
+      "name": "Fuel Conservation",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 2
+        },
+        {
+          "skillId": 3450,
+          "skillName": "Afterburner",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 33097,
       "groupId": 257,
-      "name": "Gallente Battlecruiser"
+      "name": "Gallente Battlecruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3332,
+          "skillName": "Gallente Cruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3336,
       "groupId": 257,
-      "name": "Gallente Battleship"
+      "name": "Gallente Battleship",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 4
+        },
+        {
+          "skillId": 33097,
+          "skillName": "Gallente Battlecruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 24313,
       "groupId": 257,
-      "name": "Gallente Carrier"
+      "name": "Gallente Carrier",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 4
+        },
+        {
+          "skillId": 3336,
+          "skillName": "Gallente Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 30546,
       "groupId": 1240,
-      "name": "Gallente Core Systems"
+      "name": "Gallente Core Systems",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3332,
       "groupId": 257,
-      "name": "Gallente Cruiser"
+      "name": "Gallente Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 2
+        },
+        {
+          "skillId": 33093,
+          "skillName": "Gallente Destroyer",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30540,
       "groupId": 1240,
-      "name": "Gallente Defensive Systems"
+      "name": "Gallente Defensive Systems",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        },
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33093,
       "groupId": 257,
-      "name": "Gallente Destroyer"
+      "name": "Gallente Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 3328,
+          "skillName": "Gallente Frigate",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 20531,
       "groupId": 257,
-      "name": "Gallente Dreadnought"
+      "name": "Gallente Dreadnought",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 3
+        },
+        {
+          "skillId": 3336,
+          "skillName": "Gallente Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 22043,
+          "skillName": "Tactical Weapon Reconfiguration",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 12486,
       "groupId": 273,
-      "name": "Gallente Drone Specialization"
+      "name": "Gallente Drone Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 23121,
       "groupId": 270,
-      "name": "Gallente Encryption Methods"
+      "name": "Gallente Encryption Methods",
+      "prerequisites": [
+        {
+          "skillId": 21718,
+          "skillName": "Hacking",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 92398,
       "groupId": 273,
-      "name": "Gallente Fighter Specialization"
+      "name": "Gallente Fighter Specialization",
+      "prerequisites": [
+        {
+          "skillId": 23069,
+          "skillName": "Fighters",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 20527,
       "groupId": 257,
-      "name": "Gallente Freighter"
+      "name": "Gallente Freighter",
+      "prerequisites": [
+        {
+          "skillId": 20342,
+          "skillName": "Advanced Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 3340,
+          "skillName": "Gallente Hauler",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3328,
       "groupId": 257,
-      "name": "Gallente Frigate"
+      "name": "Gallente Frigate",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3340,
       "groupId": 257,
-      "name": "Gallente Hauler"
+      "name": "Gallente Hauler",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30550,
       "groupId": 1240,
-      "name": "Gallente Offensive Systems"
+      "name": "Gallente Offensive Systems",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30553,
       "groupId": 1240,
-      "name": "Gallente Propulsion Systems"
+      "name": "Gallente Propulsion Systems",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11450,
       "groupId": 270,
-      "name": "Gallente Starship Engineering"
+      "name": "Gallente Starship Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 30652,
       "groupId": 257,
-      "name": "Gallente Strategic Cruiser"
+      "name": "Gallente Strategic Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3332,
+          "skillName": "Gallente Cruiser",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 35685,
       "groupId": 257,
-      "name": "Gallente Tactical Destroyer"
+      "name": "Gallente Tactical Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 33093,
+          "skillName": "Gallente Destroyer",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3344,
       "groupId": 257,
-      "name": "Gallente Titan"
+      "name": "Gallente Titan",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 5
+        },
+        {
+          "skillId": 3336,
+          "skillName": "Gallente Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 25544,
       "groupId": 1218,
-      "name": "Gas Cloud Harvesting"
+      "name": "Gas Cloud Harvesting",
+      "prerequisites": [
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 62452,
       "groupId": 1218,
-      "name": "Gas Decompression Efficiency"
+      "name": "Gas Decompression Efficiency",
+      "prerequisites": [
+        {
+          "skillId": 62450,
+          "skillName": "Shipboard Compression Technology",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33000,
       "groupId": 1213,
-      "name": "Gravimetric Sensor Compensation"
+      "name": "Gravimetric Sensor Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 11446,
       "groupId": 270,
-      "name": "Graviton Physics"
+      "name": "Graviton Physics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 20312,
       "groupId": 256,
-      "name": "Guided Missile Precision"
+      "name": "Guided Missile Precision",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3300,
       "groupId": 255,
-      "name": "Gunnery"
+      "name": "Gunnery",
+      "prerequisites": []
     },
     {
       "skillId": 21718,
       "groupId": 1217,
-      "name": "Hacking"
+      "name": "Hacking",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        },
+        {
+          "skillId": 3432,
+          "skillName": "Electronics Upgrades",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 16591,
       "groupId": 257,
-      "name": "Heavy Assault Cruisers"
+      "name": "Heavy Assault Cruisers",
+      "prerequisites": [
+        {
+          "skillId": 3424,
+          "skillName": "Energy Grid Upgrades",
+          "level": 5
+        },
+        {
+          "skillId": 3318,
+          "skillName": "Weapon Upgrades",
+          "level": 5
+        },
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 25718,
       "groupId": 256,
-      "name": "Heavy Assault Missile Specialization"
+      "name": "Heavy Assault Missile Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        },
+        {
+          "skillId": 25719,
+          "skillName": "Heavy Assault Missiles",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 25719,
       "groupId": 256,
-      "name": "Heavy Assault Missiles"
+      "name": "Heavy Assault Missiles",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 3
+        },
+        {
+          "skillId": 3321,
+          "skillName": "Light Missiles",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3441,
       "groupId": 273,
-      "name": "Heavy Drone Operation"
+      "name": "Heavy Drone Operation",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 32339,
       "groupId": 273,
-      "name": "Heavy Fighters"
+      "name": "Heavy Fighters",
+      "prerequisites": [
+        {
+          "skillId": 23069,
+          "skillName": "Fighters",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 28609,
       "groupId": 257,
-      "name": "Heavy Interdiction Cruisers"
+      "name": "Heavy Interdiction Cruisers",
+      "prerequisites": [
+        {
+          "skillId": 3435,
+          "skillName": "Propulsion Jamming",
+          "level": 5
+        },
+        {
+          "skillId": 11446,
+          "skillName": "Graviton Physics",
+          "level": 4
+        },
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 20211,
       "groupId": 256,
-      "name": "Heavy Missile Specialization"
+      "name": "Heavy Missile Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        },
+        {
+          "skillId": 3324,
+          "skillName": "Heavy Missiles",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3324,
       "groupId": 256,
-      "name": "Heavy Missiles"
+      "name": "Heavy Missiles",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 3
+        },
+        {
+          "skillId": 3321,
+          "skillName": "Light Missiles",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 11433,
       "groupId": 270,
-      "name": "High Energy Physics"
+      "name": "High Energy Physics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3454,
       "groupId": 275,
-      "name": "High Speed Maneuvering"
+      "name": "High Speed Maneuvering",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 3
+        },
+        {
+          "skillId": 3450,
+          "skillName": "Afterburner",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 81369,
       "groupId": 4734,
-      "name": "Hub Algorithm Optimization"
+      "name": "Hub Algorithm Optimization",
+      "prerequisites": [
+        {
+          "skillId": 81368,
+          "skillName": "Hub Promotion",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 81368,
       "groupId": 4734,
-      "name": "Hub Promotion"
+      "name": "Hub Promotion",
+      "prerequisites": []
     },
     {
       "skillId": 3394,
       "groupId": 1210,
-      "name": "Hull Upgrades"
+      "name": "Hull Upgrades",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 97263,
       "groupId": 273,
-      "name": "Hybrid Drone Specialization"
+      "name": "Hybrid Drone Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 26259,
       "groupId": 269,
-      "name": "Hybrid Weapon Rigging"
+      "name": "Hybrid Weapon Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 11443,
       "groupId": 270,
-      "name": "Hydromagnetic Physics"
+      "name": "Hydromagnetic Physics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 16281,
       "groupId": 1218,
-      "name": "Ice Harvesting"
+      "name": "Ice Harvesting",
+      "prerequisites": [
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 43702,
       "groupId": 273,
-      "name": "Ice Harvesting Drone Operation"
+      "name": "Ice Harvesting Drone Operation",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 1
+        },
+        {
+          "skillId": 16281,
+          "skillName": "Ice Harvesting",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 43703,
       "groupId": 273,
-      "name": "Ice Harvesting Drone Specialization"
+      "name": "Ice Harvesting Drone Specialization",
+      "prerequisites": [
+        {
+          "skillId": 43702,
+          "skillName": "Ice Harvesting Drone Operation",
+          "level": 5
+        },
+        {
+          "skillId": 16281,
+          "skillName": "Ice Harvesting",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 18025,
       "groupId": 1218,
-      "name": "Ice Processing"
+      "name": "Ice Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 11443,
+          "skillName": "Hydromagnetic Physics",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 81372,
       "groupId": 4734,
-      "name": "Induction Efficiency"
+      "name": "Induction Efficiency",
+      "prerequisites": [
+        {
+          "skillId": 81377,
+          "skillName": "Basic Induction",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 29637,
       "groupId": 257,
-      "name": "Industrial Command Ships"
+      "name": "Industrial Command Ships",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 3184,
+          "skillName": "ORE Hauler",
+          "level": 3
+        },
+        {
+          "skillId": 22552,
+          "skillName": "Mining Director",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 58956,
       "groupId": 1218,
-      "name": "Industrial Reconfiguration"
+      "name": "Industrial Reconfiguration",
+      "prerequisites": [
+        {
+          "skillId": 24625,
+          "skillName": "Advanced Mass Production",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 81365,
       "groupId": 4734,
-      "name": "Industrial Sequencing"
+      "name": "Industrial Sequencing",
+      "prerequisites": [
+        {
+          "skillId": 81364,
+          "skillName": "Mass Sequencing",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3380,
       "groupId": 268,
-      "name": "Industry"
+      "name": "Industry",
+      "prerequisites": []
     },
     {
       "skillId": 24242,
       "groupId": 1220,
-      "name": "Infomorph Psychology"
+      "name": "Infomorph Psychology",
+      "prerequisites": []
     },
     {
       "skillId": 33399,
       "groupId": 1220,
-      "name": "Infomorph Synchronizing"
+      "name": "Infomorph Synchronizing",
+      "prerequisites": [
+        {
+          "skillId": 24242,
+          "skillName": "Infomorph Psychology",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 20495,
       "groupId": 258,
-      "name": "Information Command"
+      "name": "Information Command",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3352,
       "groupId": 258,
-      "name": "Information Command Specialist"
+      "name": "Information Command Specialist",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        },
+        {
+          "skillId": 20495,
+          "skillName": "Information Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12092,
       "groupId": 257,
-      "name": "Interceptors"
+      "name": "Interceptors",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3453,
+          "skillName": "Evasive Maneuvering",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12098,
       "groupId": 257,
-      "name": "Interdictors"
+      "name": "Interdictors",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 4
+        },
+        {
+          "skillId": 11446,
+          "skillName": "Graviton Physics",
+          "level": 1
+        },
+        {
+          "skillId": 3435,
+          "skillName": "Propulsion Jamming",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 2495,
       "groupId": 1241,
-      "name": "Interplanetary Consolidation"
+      "name": "Interplanetary Consolidation",
+      "prerequisites": []
     },
     {
       "skillId": 44067,
       "groupId": 1209,
-      "name": "Invulnerability Core Operation"
+      "name": "Invulnerability Core Operation",
+      "prerequisites": [
+        {
+          "skillId": 3420,
+          "skillName": "Tactical Shield Manipulation",
+          "level": 5
+        },
+        {
+          "skillId": 24571,
+          "skillName": "Capital Shield Emission Systems",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 21611,
       "groupId": 275,
-      "name": "Jump Drive Calibration"
+      "name": "Jump Drive Calibration",
+      "prerequisites": [
+        {
+          "skillId": 3456,
+          "skillName": "Jump Drive Operation",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3456,
       "groupId": 275,
-      "name": "Jump Drive Operation"
+      "name": "Jump Drive Operation",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 5
+        },
+        {
+          "skillId": 3455,
+          "skillName": "Warp Drive Operation",
+          "level": 5
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 29029,
       "groupId": 257,
-      "name": "Jump Freighters"
+      "name": "Jump Freighters",
+      "prerequisites": [
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 5
+        },
+        {
+          "skillId": 20342,
+          "skillName": "Advanced Spaceship Command",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 21610,
       "groupId": 275,
-      "name": "Jump Fuel Conservation"
+      "name": "Jump Fuel Conservation",
+      "prerequisites": [
+        {
+          "skillId": 3456,
+          "skillName": "Jump Drive Operation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 24562,
       "groupId": 275,
-      "name": "Jump Portal Generation"
+      "name": "Jump Portal Generation",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3412,
+          "skillName": "Astrometrics",
+          "level": 5
+        },
+        {
+          "skillId": 3456,
+          "skillName": "Jump Drive Operation",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 26252,
       "groupId": 269,
-      "name": "Jury Rigging"
+      "name": "Jury Rigging",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 22808,
       "groupId": 1210,
-      "name": "Kinetic Armor Compensation"
+      "name": "Kinetic Armor Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 12366,
       "groupId": 1209,
-      "name": "Kinetic Shield Compensation"
+      "name": "Kinetic Shield Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3406,
       "groupId": 270,
-      "name": "Laboratory Operation"
+      "name": "Laboratory Operation",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33001,
       "groupId": 1213,
-      "name": "Ladar Sensor Compensation"
+      "name": "Ladar Sensor Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 77738,
       "groupId": 257,
-      "name": "Lancer Dreadnoughts"
+      "name": "Lancer Dreadnoughts",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 4
+        },
+        {
+          "skillId": 22043,
+          "skillName": "Tactical Weapon Reconfiguration",
+          "level": 4
+        },
+        {
+          "skillId": 11433,
+          "skillName": "High Energy Physics",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 12203,
       "groupId": 255,
-      "name": "Large Artillery Specialization"
+      "name": "Large Artillery Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 5
+        },
+        {
+          "skillId": 3308,
+          "skillName": "Large Projectile Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12209,
       "groupId": 255,
-      "name": "Large Autocannon Specialization"
+      "name": "Large Autocannon Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 5
+        },
+        {
+          "skillId": 3308,
+          "skillName": "Large Projectile Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12205,
       "groupId": 255,
-      "name": "Large Beam Laser Specialization"
+      "name": "Large Beam Laser Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 5
+        },
+        {
+          "skillId": 3309,
+          "skillName": "Large Energy Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12212,
       "groupId": 255,
-      "name": "Large Blaster Specialization"
+      "name": "Large Blaster Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 5
+        },
+        {
+          "skillId": 3307,
+          "skillName": "Large Hybrid Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 47875,
       "groupId": 255,
-      "name": "Large Disintegrator Specialization"
+      "name": "Large Disintegrator Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 5
+        },
+        {
+          "skillId": 47872,
+          "skillName": "Large Precursor Weapon",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3309,
       "groupId": 255,
-      "name": "Large Energy Turret"
+      "name": "Large Energy Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 3306,
+          "skillName": "Medium Energy Turret",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3307,
       "groupId": 255,
-      "name": "Large Hybrid Turret"
+      "name": "Large Hybrid Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 3304,
+          "skillName": "Medium Hybrid Turret",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 47872,
       "groupId": 255,
-      "name": "Large Precursor Weapon"
+      "name": "Large Precursor Weapon",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 47871,
+          "skillName": "Medium Precursor Weapon",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3308,
       "groupId": 255,
-      "name": "Large Projectile Turret"
+      "name": "Large Projectile Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 3305,
+          "skillName": "Medium Projectile Turret",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 12215,
       "groupId": 255,
-      "name": "Large Pulse Laser Specialization"
+      "name": "Large Pulse Laser Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 5
+        },
+        {
+          "skillId": 3309,
+          "skillName": "Large Energy Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12207,
       "groupId": 255,
-      "name": "Large Railgun Specialization"
+      "name": "Large Railgun Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 5
+        },
+        {
+          "skillId": 3307,
+          "skillName": "Large Hybrid Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 54826,
       "groupId": 255,
-      "name": "Large Vorton Projector"
+      "name": "Large Vorton Projector",
+      "prerequisites": [
+        {
+          "skillId": 55033,
+          "skillName": "Vorton Projector Operation",
+          "level": 5
+        },
+        {
+          "skillId": 55035,
+          "skillName": "Medium Vorton Projector",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 54829,
       "groupId": 255,
-      "name": "Large Vorton Specialization"
+      "name": "Large Vorton Specialization",
+      "prerequisites": [
+        {
+          "skillId": 54841,
+          "skillName": "Vorton Arc Guidance",
+          "level": 5
+        },
+        {
+          "skillId": 54826,
+          "skillName": "Large Vorton Projector",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11447,
       "groupId": 270,
-      "name": "Laser Physics"
+      "name": "Laser Physics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 26260,
       "groupId": 269,
-      "name": "Launcher Rigging"
+      "name": "Launcher Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3348,
       "groupId": 258,
-      "name": "Leadership"
+      "name": "Leadership",
+      "prerequisites": []
     },
     {
       "skillId": 24241,
       "groupId": 273,
-      "name": "Light Drone Operation"
+      "name": "Light Drone Operation",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 40572,
       "groupId": 273,
-      "name": "Light Fighters"
+      "name": "Light Fighters",
+      "prerequisites": [
+        {
+          "skillId": 23069,
+          "skillName": "Fighters",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 20210,
       "groupId": 256,
-      "name": "Light Missile Specialization"
+      "name": "Light Missile Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        },
+        {
+          "skillId": 3321,
+          "skillName": "Light Missiles",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3321,
       "groupId": 256,
-      "name": "Light Missiles"
+      "name": "Light Missiles",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 12096,
       "groupId": 257,
-      "name": "Logistics Cruisers"
+      "name": "Logistics Cruisers",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3431,
+          "skillName": "Signature Analysis",
+          "level": 5
+        },
+        {
+          "skillId": 3428,
+          "skillName": "Long Range Targeting",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 40328,
       "groupId": 257,
-      "name": "Logistics Frigates"
+      "name": "Logistics Frigates",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3431,
+          "skillName": "Signature Analysis",
+          "level": 5
+        },
+        {
+          "skillId": 3428,
+          "skillName": "Long Range Targeting",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 19759,
       "groupId": 272,
-      "name": "Long Distance Jamming"
+      "name": "Long Distance Jamming",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        },
+        {
+          "skillId": 3427,
+          "skillName": "Electronic Warfare",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3428,
       "groupId": 1213,
-      "name": "Long Range Targeting"
+      "name": "Long Range Targeting",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 32999,
       "groupId": 1213,
-      "name": "Magnetometric Sensor Compensation"
+      "name": "Magnetometric Sensor Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 28667,
       "groupId": 257,
-      "name": "Marauders"
+      "name": "Marauders",
+      "prerequisites": [
+        {
+          "skillId": 3424,
+          "skillName": "Energy Grid Upgrades",
+          "level": 5
+        },
+        {
+          "skillId": 11207,
+          "skillName": "Advanced Weapon Upgrades",
+          "level": 5
+        },
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 16598,
       "groupId": 274,
-      "name": "Marketing"
+      "name": "Marketing",
+      "prerequisites": [
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3387,
       "groupId": 268,
-      "name": "Mass Production"
+      "name": "Mass Production",
+      "prerequisites": [
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 45748,
       "groupId": 1218,
-      "name": "Mass Reactions"
+      "name": "Mass Reactions",
+      "prerequisites": [
+        {
+          "skillId": 45746,
+          "skillName": "Reactions",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 81364,
       "groupId": 4734,
-      "name": "Mass Sequencing"
+      "name": "Mass Sequencing",
+      "prerequisites": [
+        {
+          "skillId": 81375,
+          "skillName": "Batch Sequencing",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 11452,
       "groupId": 270,
-      "name": "Mechanical Engineering"
+      "name": "Mechanical Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3392,
       "groupId": 1210,
-      "name": "Mechanics"
+      "name": "Mechanics",
+      "prerequisites": []
     },
     {
       "skillId": 12202,
       "groupId": 255,
-      "name": "Medium Artillery Specialization"
+      "name": "Medium Artillery Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 4
+        },
+        {
+          "skillId": 3305,
+          "skillName": "Medium Projectile Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12208,
       "groupId": 255,
-      "name": "Medium Autocannon Specialization"
+      "name": "Medium Autocannon Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 4
+        },
+        {
+          "skillId": 3305,
+          "skillName": "Medium Projectile Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12204,
       "groupId": 255,
-      "name": "Medium Beam Laser Specialization"
+      "name": "Medium Beam Laser Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 4
+        },
+        {
+          "skillId": 3306,
+          "skillName": "Medium Energy Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12211,
       "groupId": 255,
-      "name": "Medium Blaster Specialization"
+      "name": "Medium Blaster Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 4
+        },
+        {
+          "skillId": 3304,
+          "skillName": "Medium Hybrid Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 47874,
       "groupId": 255,
-      "name": "Medium Disintegrator Specialization"
+      "name": "Medium Disintegrator Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 4
+        },
+        {
+          "skillId": 47871,
+          "skillName": "Medium Precursor Weapon",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 33699,
       "groupId": 273,
-      "name": "Medium Drone Operation"
+      "name": "Medium Drone Operation",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3306,
       "groupId": 255,
-      "name": "Medium Energy Turret"
+      "name": "Medium Energy Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 3
+        },
+        {
+          "skillId": 3303,
+          "skillName": "Small Energy Turret",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3304,
       "groupId": 255,
-      "name": "Medium Hybrid Turret"
+      "name": "Medium Hybrid Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 3
+        },
+        {
+          "skillId": 3301,
+          "skillName": "Small Hybrid Turret",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 47871,
       "groupId": 255,
-      "name": "Medium Precursor Weapon"
+      "name": "Medium Precursor Weapon",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 3
+        },
+        {
+          "skillId": 47870,
+          "skillName": "Small Precursor Weapon",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3305,
       "groupId": 255,
-      "name": "Medium Projectile Turret"
+      "name": "Medium Projectile Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 3
+        },
+        {
+          "skillId": 3302,
+          "skillName": "Small Projectile Turret",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 12214,
       "groupId": 255,
-      "name": "Medium Pulse Laser Specialization"
+      "name": "Medium Pulse Laser Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 4
+        },
+        {
+          "skillId": 3306,
+          "skillName": "Medium Energy Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12206,
       "groupId": 255,
-      "name": "Medium Railgun Specialization"
+      "name": "Medium Railgun Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 4
+        },
+        {
+          "skillId": 3304,
+          "skillName": "Medium Hybrid Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 55035,
       "groupId": 255,
-      "name": "Medium Vorton Projector"
+      "name": "Medium Vorton Projector",
+      "prerequisites": [
+        {
+          "skillId": 55033,
+          "skillName": "Vorton Projector Operation",
+          "level": 3
+        },
+        {
+          "skillId": 55034,
+          "skillName": "Small Vorton Projector",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 54828,
       "groupId": 255,
-      "name": "Medium Vorton Specialization"
+      "name": "Medium Vorton Specialization",
+      "prerequisites": [
+        {
+          "skillId": 54841,
+          "skillName": "Vorton Arc Guidance",
+          "level": 4
+        },
+        {
+          "skillId": 55035,
+          "skillName": "Medium Vorton Projector",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3731,
       "groupId": 266,
-      "name": "Megacorp Management"
+      "name": "Megacorp Management",
+      "prerequisites": [
+        {
+          "skillId": 3363,
+          "skillName": "Corporation Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 85233,
       "groupId": 1545,
-      "name": "Mercenary Den Management"
+      "name": "Mercenary Den Management",
+      "prerequisites": [
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "level": 3
+        },
+        {
+          "skillId": 3361,
+          "skillName": "Criminal Connections",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 12189,
       "groupId": 1218,
-      "name": "Mercoxit Ore Processing"
+      "name": "Mercoxit Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3409,
       "groupId": 270,
-      "name": "Metallurgy"
+      "name": "Metallurgy",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 4385,
       "groupId": 275,
-      "name": "Micro Jump Drive Operation"
+      "name": "Micro Jump Drive Operation",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 4
+        },
+        {
+          "skillId": 3455,
+          "skillName": "Warp Drive Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3386,
       "groupId": 1218,
-      "name": "Mining"
+      "name": "Mining",
+      "prerequisites": []
     },
     {
       "skillId": 17940,
       "groupId": 257,
-      "name": "Mining Barge"
+      "name": "Mining Barge",
+      "prerequisites": [
+        {
+          "skillId": 3410,
+          "skillName": "Astrogeology",
+          "level": 3
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 5
+        },
+        {
+          "skillId": 32918,
+          "skillName": "Mining Frigate",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3893,
       "groupId": 278,
-      "name": "Mining Connections"
+      "name": "Mining Connections",
+      "prerequisites": [
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 3
+        },
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 89241,
       "groupId": 257,
-      "name": "Mining Destroyer"
+      "name": "Mining Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 4
+        },
+        {
+          "skillId": 32918,
+          "skillName": "Mining Frigate",
+          "level": 3
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 22552,
       "groupId": 258,
-      "name": "Mining Director"
+      "name": "Mining Director",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        },
+        {
+          "skillId": 22536,
+          "skillName": "Mining Foreman",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3438,
       "groupId": 273,
-      "name": "Mining Drone Operation"
+      "name": "Mining Drone Operation",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 1
+        },
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 22541,
       "groupId": 273,
-      "name": "Mining Drone Specialization"
+      "name": "Mining Drone Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3438,
+          "skillName": "Mining Drone Operation",
+          "level": 5
+        },
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 90728,
       "groupId": 1218,
-      "name": "Mining Exploitation"
+      "name": "Mining Exploitation",
+      "prerequisites": [
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 5
+        },
+        {
+          "skillId": 90727,
+          "skillName": "Mining Precision",
+          "level": 4
+        },
+        {
+          "skillId": 3410,
+          "skillName": "Astrogeology",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 22536,
       "groupId": 258,
-      "name": "Mining Foreman"
+      "name": "Mining Foreman",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 32918,
       "groupId": 257,
-      "name": "Mining Frigate"
+      "name": "Mining Frigate",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 90727,
       "groupId": 1218,
-      "name": "Mining Precision"
+      "name": "Mining Precision",
+      "prerequisites": [
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 22578,
       "groupId": 1218,
-      "name": "Mining Upgrades"
+      "name": "Mining Upgrades",
+      "prerequisites": [
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33098,
       "groupId": 257,
-      "name": "Minmatar Battlecruiser"
+      "name": "Minmatar Battlecruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3333,
+          "skillName": "Minmatar Cruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3337,
       "groupId": 257,
-      "name": "Minmatar Battleship"
+      "name": "Minmatar Battleship",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 4
+        },
+        {
+          "skillId": 33098,
+          "skillName": "Minmatar Battlecruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 24314,
       "groupId": 257,
-      "name": "Minmatar Carrier"
+      "name": "Minmatar Carrier",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 4
+        },
+        {
+          "skillId": 3337,
+          "skillName": "Minmatar Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 30547,
       "groupId": 1240,
-      "name": "Minmatar Core Systems"
+      "name": "Minmatar Core Systems",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3333,
       "groupId": 257,
-      "name": "Minmatar Cruiser"
+      "name": "Minmatar Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 2
+        },
+        {
+          "skillId": 33094,
+          "skillName": "Minmatar Destroyer",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30545,
       "groupId": 1240,
-      "name": "Minmatar Defensive Systems"
+      "name": "Minmatar Defensive Systems",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        },
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 33094,
       "groupId": 257,
-      "name": "Minmatar Destroyer"
+      "name": "Minmatar Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 3329,
+          "skillName": "Minmatar Frigate",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 20532,
       "groupId": 257,
-      "name": "Minmatar Dreadnought"
+      "name": "Minmatar Dreadnought",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 3
+        },
+        {
+          "skillId": 3337,
+          "skillName": "Minmatar Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 22043,
+          "skillName": "Tactical Weapon Reconfiguration",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 12485,
       "groupId": 273,
-      "name": "Minmatar Drone Specialization"
+      "name": "Minmatar Drone Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 21791,
       "groupId": 270,
-      "name": "Minmatar Encryption Methods"
+      "name": "Minmatar Encryption Methods",
+      "prerequisites": [
+        {
+          "skillId": 21718,
+          "skillName": "Hacking",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 92399,
       "groupId": 273,
-      "name": "Minmatar Fighter Specialization"
+      "name": "Minmatar Fighter Specialization",
+      "prerequisites": [
+        {
+          "skillId": 23069,
+          "skillName": "Fighters",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 20528,
       "groupId": 257,
-      "name": "Minmatar Freighter"
+      "name": "Minmatar Freighter",
+      "prerequisites": [
+        {
+          "skillId": 20342,
+          "skillName": "Advanced Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 3341,
+          "skillName": "Minmatar Hauler",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3329,
       "groupId": 257,
-      "name": "Minmatar Frigate"
+      "name": "Minmatar Frigate",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3341,
       "groupId": 257,
-      "name": "Minmatar Hauler"
+      "name": "Minmatar Hauler",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30551,
       "groupId": 1240,
-      "name": "Minmatar Offensive Systems"
+      "name": "Minmatar Offensive Systems",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 5
+        },
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 30554,
       "groupId": 1240,
-      "name": "Minmatar Propulsion Systems"
+      "name": "Minmatar Propulsion Systems",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11445,
       "groupId": 270,
-      "name": "Minmatar Starship Engineering"
+      "name": "Minmatar Starship Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 30653,
       "groupId": 257,
-      "name": "Minmatar Strategic Cruiser"
+      "name": "Minmatar Strategic Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3333,
+          "skillName": "Minmatar Cruiser",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 34533,
       "groupId": 257,
-      "name": "Minmatar Tactical Destroyer"
+      "name": "Minmatar Tactical Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 33094,
+          "skillName": "Minmatar Destroyer",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3345,
       "groupId": 257,
-      "name": "Minmatar Titan"
+      "name": "Minmatar Titan",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 5
+        },
+        {
+          "skillId": 3337,
+          "skillName": "Minmatar Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12441,
       "groupId": 256,
-      "name": "Missile Bombardment"
+      "name": "Missile Bombardment",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3319,
       "groupId": 256,
-      "name": "Missile Launcher Operation"
+      "name": "Missile Launcher Operation",
+      "prerequisites": []
     },
     {
       "skillId": 12442,
       "groupId": 256,
-      "name": "Missile Projection"
+      "name": "Missile Projection",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 11529,
       "groupId": 270,
-      "name": "Molecular Engineering"
+      "name": "Molecular Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3312,
       "groupId": 255,
-      "name": "Motion Prediction"
+      "name": "Motion Prediction",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 81367,
       "groupId": 4734,
-      "name": "Multi-thread Sequencing"
+      "name": "Multi-thread Sequencing",
+      "prerequisites": [
+        {
+          "skillId": 81366,
+          "skillName": "Parallel Sequencing",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 81896,
       "groupId": 270,
-      "name": "Mutagenic Stabilization"
+      "name": "Mutagenic Stabilization",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3405,
+          "skillName": "Biology",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 60515,
       "groupId": 273,
-      "name": "Mutated Drone Specialization"
+      "name": "Mutated Drone Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        },
+        {
+          "skillId": 12486,
+          "skillName": "Gallente Drone Specialization",
+          "level": 1
+        },
+        {
+          "skillId": 12484,
+          "skillName": "Amarr Drone Specialization",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 11442,
       "groupId": 270,
-      "name": "Nanite Engineering"
+      "name": "Nanite Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 28880,
       "groupId": 1216,
-      "name": "Nanite Interfacing"
+      "name": "Nanite Interfacing",
+      "prerequisites": [
+        {
+          "skillId": 28879,
+          "skillName": "Nanite Operation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 28879,
       "groupId": 1216,
-      "name": "Nanite Operation"
+      "name": "Nanite Operation",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3449,
       "groupId": 275,
-      "name": "Navigation"
+      "name": "Navigation",
+      "prerequisites": []
     },
     {
       "skillId": 3356,
       "groupId": 278,
-      "name": "Negotiation"
+      "name": "Negotiation",
+      "prerequisites": [
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 25538,
       "groupId": 1220,
-      "name": "Neurotoxin Control"
+      "name": "Neurotoxin Control",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 4
+        },
+        {
+          "skillId": 3405,
+          "skillName": "Biology",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 25530,
       "groupId": 1220,
-      "name": "Neurotoxin Recovery"
+      "name": "Neurotoxin Recovery",
+      "prerequisites": [
+        {
+          "skillId": 25538,
+          "skillName": "Neurotoxin Control",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 11451,
       "groupId": 270,
-      "name": "Nuclear Physics"
+      "name": "Nuclear Physics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 30327,
       "groupId": 270,
-      "name": "Offensive Subsystem Technology"
+      "name": "Offensive Subsystem Technology",
+      "prerequisites": [
+        {
+          "skillId": 3403,
+          "skillName": "Research",
+          "level": 5
+        },
+        {
+          "skillId": 11433,
+          "skillName": "High Energy Physics",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 34327,
       "groupId": 257,
-      "name": "ORE Freighter"
+      "name": "ORE Freighter",
+      "prerequisites": [
+        {
+          "skillId": 20342,
+          "skillName": "Advanced Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 3184,
+          "skillName": "ORE Hauler",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3184,
       "groupId": 257,
-      "name": "ORE Hauler"
+      "name": "ORE Hauler",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3400,
       "groupId": 268,
-      "name": "Outpost Construction"
+      "name": "Outpost Construction",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 5
+        },
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 84218,
       "groupId": 4734,
-      "name": "Paragon Partnership"
+      "name": "Paragon Partnership",
+      "prerequisites": [
+        {
+          "skillId": 84217,
+          "skillName": "Paragon Relations",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 84217,
       "groupId": 4734,
-      "name": "Paragon Relations"
+      "name": "Paragon Relations",
+      "prerequisites": []
     },
     {
       "skillId": 81366,
       "groupId": 4734,
-      "name": "Parallel Sequencing"
+      "name": "Parallel Sequencing",
+      "prerequisites": []
     },
     {
       "skillId": 81374,
       "groupId": 4734,
-      "name": "Peak Induction Acceleration"
+      "name": "Peak Induction Acceleration",
+      "prerequisites": [
+        {
+          "skillId": 81373,
+          "skillName": "Advanced Induction Efficiency",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 2406,
       "groupId": 1241,
-      "name": "Planetology"
+      "name": "Planetology",
+      "prerequisites": [
+        {
+          "skillId": 13279,
+          "skillName": "Remote Sensing",
+          "level": 3
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 11441,
       "groupId": 270,
-      "name": "Plasma Physics"
+      "name": "Plasma Physics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3413,
       "groupId": 1216,
-      "name": "Power Grid Management"
+      "name": "Power Grid Management",
+      "prerequisites": []
     },
     {
       "skillId": 49743,
       "groupId": 257,
-      "name": "Precursor Battlecruiser"
+      "name": "Precursor Battlecruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 4
+        },
+        {
+          "skillId": 47868,
+          "skillName": "Precursor Cruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 47869,
       "groupId": 257,
-      "name": "Precursor Battleship"
+      "name": "Precursor Battleship",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 49743,
+          "skillName": "Precursor Battlecruiser",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 47868,
       "groupId": 257,
-      "name": "Precursor Cruiser"
+      "name": "Precursor Cruiser",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 4
+        },
+        {
+          "skillId": 49742,
+          "skillName": "Precursor Destroyer",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 49742,
       "groupId": 257,
-      "name": "Precursor Destroyer"
+      "name": "Precursor Destroyer",
+      "prerequisites": [
+        {
+          "skillId": 47867,
+          "skillName": "Precursor Frigate",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 52997,
       "groupId": 257,
-      "name": "Precursor Dreadnought"
+      "name": "Precursor Dreadnought",
+      "prerequisites": [
+        {
+          "skillId": 20533,
+          "skillName": "Capital Ships",
+          "level": 3
+        },
+        {
+          "skillId": 47869,
+          "skillName": "Precursor Battleship",
+          "level": 3
+        },
+        {
+          "skillId": 22043,
+          "skillName": "Tactical Weapon Reconfiguration",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 47867,
       "groupId": 257,
-      "name": "Precursor Frigate"
+      "name": "Precursor Frigate",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 16594,
       "groupId": 274,
-      "name": "Procurement"
+      "name": "Procurement",
+      "prerequisites": [
+        {
+          "skillId": 16598,
+          "skillName": "Marketing",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 26257,
       "groupId": 269,
-      "name": "Projectile Weapon Rigging"
+      "name": "Projectile Weapon Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3435,
       "groupId": 272,
-      "name": "Propulsion Jamming"
+      "name": "Propulsion Jamming",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 3
+        },
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 30788,
       "groupId": 270,
-      "name": "Propulsion Subsystem Technology"
+      "name": "Propulsion Subsystem Technology",
+      "prerequisites": [
+        {
+          "skillId": 3403,
+          "skillName": "Research",
+          "level": 5
+        },
+        {
+          "skillId": 11446,
+          "skillName": "Graviton Physics",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 11455,
       "groupId": 270,
-      "name": "Quantum Physics"
+      "name": "Quantum Physics",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 33002,
       "groupId": 1213,
-      "name": "Radar Sensor Compensation"
+      "name": "Radar Sensor Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3310,
       "groupId": 255,
-      "name": "Rapid Firing"
+      "name": "Rapid Firing",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 21071,
       "groupId": 256,
-      "name": "Rapid Launch"
+      "name": "Rapid Launch",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 46155,
       "groupId": 1218,
-      "name": "Rare Moon Ore Processing"
+      "name": "Rare Moon Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 45746,
       "groupId": 1218,
-      "name": "Reactions"
+      "name": "Reactions",
+      "prerequisites": []
     },
     {
       "skillId": 22761,
       "groupId": 257,
-      "name": "Recon Ships"
+      "name": "Recon Ships",
+      "prerequisites": [
+        {
+          "skillId": 11579,
+          "skillName": "Cloaking",
+          "level": 4
+        },
+        {
+          "skillId": 3431,
+          "skillName": "Signature Analysis",
+          "level": 5
+        },
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 16069,
       "groupId": 1210,
-      "name": "Remote Armor Repair Systems"
+      "name": "Remote Armor Repair Systems",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 3
+        },
+        {
+          "skillId": 3393,
+          "skillName": "Repair Systems",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 27902,
       "groupId": 1210,
-      "name": "Remote Hull Repair Systems"
+      "name": "Remote Hull Repair Systems",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 45750,
       "groupId": 1218,
-      "name": "Remote Reactions"
+      "name": "Remote Reactions",
+      "prerequisites": [
+        {
+          "skillId": 45746,
+          "skillName": "Reactions",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 13279,
       "groupId": 1241,
-      "name": "Remote Sensing"
+      "name": "Remote Sensing",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3439,
       "groupId": 273,
-      "name": "Repair Drone Operation"
+      "name": "Repair Drone Operation",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 5
+        },
+        {
+          "skillId": 23618,
+          "skillName": "Drone Durability",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3393,
       "groupId": 1210,
-      "name": "Repair Systems"
+      "name": "Repair Systems",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3385,
       "groupId": 1218,
-      "name": "Reprocessing"
+      "name": "Reprocessing",
+      "prerequisites": [
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3389,
       "groupId": 1218,
-      "name": "Reprocessing Efficiency"
+      "name": "Reprocessing Efficiency",
+      "prerequisites": [
+        {
+          "skillId": 3385,
+          "skillName": "Reprocessing",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3403,
       "groupId": 270,
-      "name": "Research"
+      "name": "Research",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 12179,
       "groupId": 270,
-      "name": "Research Project Management"
+      "name": "Research Project Management",
+      "prerequisites": [
+        {
+          "skillId": 3406,
+          "skillName": "Laboratory Operation",
+          "level": 5
+        },
+        {
+          "skillId": 3403,
+          "skillName": "Research",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 32797,
       "groupId": 1216,
-      "name": "Resistance Phasing"
+      "name": "Resistance Phasing",
+      "prerequisites": [
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3444,
       "groupId": 274,
-      "name": "Retail"
+      "name": "Retail",
+      "prerequisites": [
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 11449,
       "groupId": 270,
-      "name": "Rocket Science"
+      "name": "Rocket Science",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 20209,
       "groupId": 256,
-      "name": "Rocket Specialization"
+      "name": "Rocket Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        },
+        {
+          "skillId": 3320,
+          "skillName": "Rockets",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3320,
       "groupId": 256,
-      "name": "Rockets"
+      "name": "Rockets",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3440,
       "groupId": 273,
-      "name": "Salvage Drone Operation"
+      "name": "Salvage Drone Operation",
+      "prerequisites": [
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "level": 4
+        },
+        {
+          "skillId": 25863,
+          "skillName": "Salvaging",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 57164,
       "groupId": 273,
-      "name": "Salvage Drone Specialization"
+      "name": "Salvage Drone Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3440,
+          "skillName": "Salvage Drone Operation",
+          "level": 5
+        },
+        {
+          "skillId": 25863,
+          "skillName": "Salvaging",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 25863,
       "groupId": 1218,
-      "name": "Salvaging"
+      "name": "Salvaging",
+      "prerequisites": [
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 3
+        },
+        {
+          "skillId": 3551,
+          "skillName": "Survey",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3402,
       "groupId": 270,
-      "name": "Science"
+      "name": "Science",
+      "prerequisites": []
     },
     {
       "skillId": 24270,
       "groupId": 270,
-      "name": "Scientific Networking"
+      "name": "Scientific Networking",
+      "prerequisites": [
+        {
+          "skillId": 3406,
+          "skillName": "Laboratory Operation",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 12196,
       "groupId": 1218,
-      "name": "Scrapmetal Processing"
+      "name": "Scrapmetal Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3895,
       "groupId": 278,
-      "name": "Security Connections"
+      "name": "Security Connections",
+      "prerequisites": [
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "level": 3
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3433,
       "groupId": 272,
-      "name": "Sensor Linking"
+      "name": "Sensor Linking",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 23594,
       "groupId": 273,
-      "name": "Sentry Drone Interfacing"
+      "name": "Sentry Drone Interfacing",
+      "prerequisites": [
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "level": 4
+        },
+        {
+          "skillId": 23606,
+          "skillName": "Drone Sharpshooting",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3311,
       "groupId": 255,
-      "name": "Sharpshooter"
+      "name": "Sharpshooter",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3350,
       "groupId": 258,
-      "name": "Shield Command"
+      "name": "Shield Command",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3351,
       "groupId": 258,
-      "name": "Shield Command Specialist"
+      "name": "Shield Command Specialist",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        },
+        {
+          "skillId": 3350,
+          "skillName": "Shield Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 21059,
       "groupId": 1209,
-      "name": "Shield Compensation"
+      "name": "Shield Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3422,
       "groupId": 1209,
-      "name": "Shield Emission Systems"
+      "name": "Shield Emission Systems",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 3
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3419,
       "groupId": 1209,
-      "name": "Shield Management"
+      "name": "Shield Management",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3416,
       "groupId": 1209,
-      "name": "Shield Operation"
+      "name": "Shield Operation",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 26261,
       "groupId": 269,
-      "name": "Shield Rigging"
+      "name": "Shield Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3425,
       "groupId": 1209,
-      "name": "Shield Upgrades"
+      "name": "Shield Upgrades",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 2
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 62450,
       "groupId": 1218,
-      "name": "Shipboard Compression Technology"
+      "name": "Shipboard Compression Technology",
+      "prerequisites": [
+        {
+          "skillId": 58956,
+          "skillName": "Industrial Reconfiguration",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 19761,
       "groupId": 272,
-      "name": "Signal Dispersion"
+      "name": "Signal Dispersion",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        },
+        {
+          "skillId": 3427,
+          "skillName": "Electronic Warfare",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 19766,
       "groupId": 272,
-      "name": "Signal Suppression"
+      "name": "Signal Suppression",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        },
+        {
+          "skillId": 3433,
+          "skillName": "Sensor Linking",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3431,
       "groupId": 1213,
-      "name": "Signature Analysis"
+      "name": "Signature Analysis",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 19922,
       "groupId": 272,
-      "name": "Signature Focusing"
+      "name": "Signature Focusing",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        },
+        {
+          "skillId": 19921,
+          "skillName": "Target Painting",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 4411,
       "groupId": 272,
-      "name": "Signature Masking"
+      "name": "Signature Masking",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 60377,
       "groupId": 1218,
-      "name": "Simple Ore Processing"
+      "name": "Simple Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3385,
+          "skillName": "Reprocessing",
+          "level": 4
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3349,
       "groupId": 258,
-      "name": "Skirmish Command"
+      "name": "Skirmish Command",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 11572,
       "groupId": 258,
-      "name": "Skirmish Command Specialist"
+      "name": "Skirmish Command Specialist",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 1
+        },
+        {
+          "skillId": 3349,
+          "skillName": "Skirmish Command",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3408,
       "groupId": 270,
-      "name": "Sleeper Encryption Methods"
+      "name": "Sleeper Encryption Methods",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        },
+        {
+          "skillId": 3403,
+          "skillName": "Research",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 21789,
       "groupId": 270,
-      "name": "Sleeper Technology"
+      "name": "Sleeper Technology",
+      "prerequisites": [
+        {
+          "skillId": 13278,
+          "skillName": "Archaeology",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 12201,
       "groupId": 255,
-      "name": "Small Artillery Specialization"
+      "name": "Small Artillery Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 3
+        },
+        {
+          "skillId": 3302,
+          "skillName": "Small Projectile Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11084,
       "groupId": 255,
-      "name": "Small Autocannon Specialization"
+      "name": "Small Autocannon Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 3
+        },
+        {
+          "skillId": 3302,
+          "skillName": "Small Projectile Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11083,
       "groupId": 255,
-      "name": "Small Beam Laser Specialization"
+      "name": "Small Beam Laser Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 3
+        },
+        {
+          "skillId": 3303,
+          "skillName": "Small Energy Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 12210,
       "groupId": 255,
-      "name": "Small Blaster Specialization"
+      "name": "Small Blaster Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 3
+        },
+        {
+          "skillId": 3301,
+          "skillName": "Small Hybrid Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 47873,
       "groupId": 255,
-      "name": "Small Disintegrator Specialization"
+      "name": "Small Disintegrator Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 3
+        },
+        {
+          "skillId": 47870,
+          "skillName": "Small Precursor Weapon",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3303,
       "groupId": 255,
-      "name": "Small Energy Turret"
+      "name": "Small Energy Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3301,
       "groupId": 255,
-      "name": "Small Hybrid Turret"
+      "name": "Small Hybrid Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 47870,
       "groupId": 255,
-      "name": "Small Precursor Weapon"
+      "name": "Small Precursor Weapon",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3302,
       "groupId": 255,
-      "name": "Small Projectile Turret"
+      "name": "Small Projectile Turret",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 12213,
       "groupId": 255,
-      "name": "Small Pulse Laser Specialization"
+      "name": "Small Pulse Laser Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "level": 3
+        },
+        {
+          "skillId": 3303,
+          "skillName": "Small Energy Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 11082,
       "groupId": 255,
-      "name": "Small Railgun Specialization"
+      "name": "Small Railgun Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "level": 3
+        },
+        {
+          "skillId": 3301,
+          "skillName": "Small Hybrid Turret",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 55034,
       "groupId": 255,
-      "name": "Small Vorton Projector"
+      "name": "Small Vorton Projector",
+      "prerequisites": [
+        {
+          "skillId": 55033,
+          "skillName": "Vorton Projector Operation",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 54827,
       "groupId": 255,
-      "name": "Small Vorton Specialization"
+      "name": "Small Vorton Specialization",
+      "prerequisites": [
+        {
+          "skillId": 54841,
+          "skillName": "Vorton Arc Guidance",
+          "level": 3
+        },
+        {
+          "skillId": 55034,
+          "skillName": "Small Vorton Projector",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3355,
       "groupId": 278,
-      "name": "Social"
+      "name": "Social",
+      "prerequisites": []
     },
     {
       "skillId": 12241,
       "groupId": 266,
-      "name": "Sovereignty"
+      "name": "Sovereignty",
+      "prerequisites": [
+        {
+          "skillId": 3732,
+          "skillName": "Empire Control",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3327,
       "groupId": 257,
-      "name": "Spaceship Command"
+      "name": "Spaceship Command",
+      "prerequisites": []
     },
     {
       "skillId": 43728,
       "groupId": 258,
-      "name": "Spatial Phenomena Generation"
+      "name": "Spatial Phenomena Generation",
+      "prerequisites": [
+        {
+          "skillId": 24764,
+          "skillName": "Fleet Command",
+          "level": 1
+        },
+        {
+          "skillId": 3354,
+          "skillName": "Command Burst Specialist",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3373,
       "groupId": 1545,
-      "name": "Starbase Defense Management"
+      "name": "Starbase Defense Management",
+      "prerequisites": [
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 37797,
       "groupId": 1545,
-      "name": "Structure Doomsday Operation"
+      "name": "Structure Doomsday Operation",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 1
+        },
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 37798,
       "groupId": 1545,
-      "name": "Structure Electronic Systems"
+      "name": "Structure Electronic Systems",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 1
+        },
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 37799,
       "groupId": 1545,
-      "name": "Structure Engineering Systems"
+      "name": "Structure Engineering Systems",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 1
+        },
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 37796,
       "groupId": 1545,
-      "name": "Structure Missile Systems"
+      "name": "Structure Missile Systems",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        },
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 81370,
       "groupId": 4734,
-      "name": "Studio Management"
+      "name": "Studio Management",
+      "prerequisites": []
     },
     {
       "skillId": 24268,
       "groupId": 268,
-      "name": "Supply Chain Management"
+      "name": "Supply Chain Management",
+      "prerequisites": [
+        {
+          "skillId": 3387,
+          "skillName": "Mass Production",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 40573,
       "groupId": 273,
-      "name": "Support Fighters"
+      "name": "Support Fighters",
+      "prerequisites": [
+        {
+          "skillId": 23069,
+          "skillName": "Fighters",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 3315,
       "groupId": 255,
-      "name": "Surgical Strike"
+      "name": "Surgical Strike",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3551,
       "groupId": 1217,
-      "name": "Survey"
+      "name": "Survey",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 96100,
       "groupId": 269,
-      "name": "Synchronization Rigging"
+      "name": "Synchronization Rigging",
+      "prerequisites": [
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 27906,
       "groupId": 272,
-      "name": "Tactical Logistics Reconfiguration"
+      "name": "Tactical Logistics Reconfiguration",
+      "prerequisites": [
+        {
+          "skillId": 12096,
+          "skillName": "Logistics Cruisers",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3420,
       "groupId": 1209,
-      "name": "Tactical Shield Manipulation"
+      "name": "Tactical Shield Manipulation",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 22043,
       "groupId": 255,
-      "name": "Tactical Weapon Reconfiguration"
+      "name": "Tactical Weapon Reconfiguration",
+      "prerequisites": [
+        {
+          "skillId": 11207,
+          "skillName": "Advanced Weapon Upgrades",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 23123,
       "groupId": 270,
-      "name": "Takmahl Technology"
+      "name": "Takmahl Technology",
+      "prerequisites": [
+        {
+          "skillId": 13278,
+          "skillName": "Archaeology",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 20433,
       "groupId": 270,
-      "name": "Talocan Technology"
+      "name": "Talocan Technology",
+      "prerequisites": [
+        {
+          "skillId": 13278,
+          "skillName": "Archaeology",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 3429,
       "groupId": 1213,
-      "name": "Target Management"
+      "name": "Target Management",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 20314,
       "groupId": 256,
-      "name": "Target Navigation Prediction"
+      "name": "Target Navigation Prediction",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 19921,
       "groupId": 272,
-      "name": "Target Painting"
+      "name": "Target Painting",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 22809,
       "groupId": 1210,
-      "name": "Thermal Armor Compensation"
+      "name": "Thermal Armor Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 11566,
       "groupId": 1209,
-      "name": "Thermal Shield Compensation"
+      "name": "Thermal Shield Compensation",
+      "prerequisites": [
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 28164,
       "groupId": 1216,
-      "name": "Thermodynamics"
+      "name": "Thermodynamics",
+      "prerequisites": [
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "level": 4
+        },
+        {
+          "skillId": 3418,
+          "skillName": "Capacitor Management",
+          "level": 3
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 20213,
       "groupId": 256,
-      "name": "Torpedo Specialization"
+      "name": "Torpedo Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        },
+        {
+          "skillId": 3325,
+          "skillName": "Torpedoes",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 3325,
       "groupId": 256,
-      "name": "Torpedoes"
+      "name": "Torpedoes",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 4
+        },
+        {
+          "skillId": 3324,
+          "skillName": "Heavy Missiles",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3443,
       "groupId": 274,
-      "name": "Trade"
+      "name": "Trade",
+      "prerequisites": []
     },
     {
       "skillId": 3317,
       "groupId": 255,
-      "name": "Trajectory Analysis"
+      "name": "Trajectory Analysis",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 19719,
       "groupId": 257,
-      "name": "Transport Ships"
+      "name": "Transport Ships",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 52308,
       "groupId": 270,
-      "name": "Triglavian Encryption Methods"
+      "name": "Triglavian Encryption Methods",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        },
+        {
+          "skillId": 3403,
+          "skillName": "Research",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 52307,
       "groupId": 270,
-      "name": "Triglavian Quantum Engineering"
+      "name": "Triglavian Quantum Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 18580,
       "groupId": 274,
-      "name": "Tycoon"
+      "name": "Tycoon",
+      "prerequisites": [
+        {
+          "skillId": 16596,
+          "skillName": "Wholesale",
+          "level": 5
+        },
+        {
+          "skillId": 16598,
+          "skillName": "Marketing",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 46152,
       "groupId": 1218,
-      "name": "Ubiquitous Moon Ore Processing"
+      "name": "Ubiquitous Moon Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 46154,
       "groupId": 1218,
-      "name": "Uncommon Moon Ore Processing"
+      "name": "Uncommon Moon Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 90398,
       "groupId": 1218,
-      "name": "Unrefined Minerals Processing"
+      "name": "Unrefined Minerals Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 5
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 55025,
       "groupId": 270,
-      "name": "Upwell Encryption Methods"
+      "name": "Upwell Encryption Methods",
+      "prerequisites": [
+        {
+          "skillId": 21718,
+          "skillName": "Hacking",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 81044,
       "groupId": 257,
-      "name": "Upwell Freighter"
+      "name": "Upwell Freighter",
+      "prerequisites": [
+        {
+          "skillId": 20342,
+          "skillName": "Advanced Spaceship Command",
+          "level": 5
+        },
+        {
+          "skillId": 81032,
+          "skillName": "Upwell Hauler",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 81032,
       "groupId": 257,
-      "name": "Upwell Hauler"
+      "name": "Upwell Hauler",
+      "prerequisites": [
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 81050,
       "groupId": 270,
-      "name": "Upwell Starship Engineering"
+      "name": "Upwell Starship Engineering",
+      "prerequisites": [
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "level": 5
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 60379,
       "groupId": 1218,
-      "name": "Variegated Ore Processing"
+      "name": "Variegated Ore Processing",
+      "prerequisites": [
+        {
+          "skillId": 3389,
+          "skillName": "Reprocessing Efficiency",
+          "level": 4
+        },
+        {
+          "skillId": 3409,
+          "skillName": "Metallurgy",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3447,
       "groupId": 274,
-      "name": "Visibility"
+      "name": "Visibility",
+      "prerequisites": [
+        {
+          "skillId": 16594,
+          "skillName": "Procurement",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 55511,
       "groupId": 255,
-      "name": "Vorton Arc Extension"
+      "name": "Vorton Arc Extension",
+      "prerequisites": [
+        {
+          "skillId": 55033,
+          "skillName": "Vorton Projector Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 54841,
       "groupId": 255,
-      "name": "Vorton Arc Guidance"
+      "name": "Vorton Arc Guidance",
+      "prerequisites": [
+        {
+          "skillId": 55033,
+          "skillName": "Vorton Projector Operation",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 54840,
       "groupId": 255,
-      "name": "Vorton Power Amplification"
+      "name": "Vorton Power Amplification",
+      "prerequisites": [
+        {
+          "skillId": 55033,
+          "skillName": "Vorton Projector Operation",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 55033,
       "groupId": 255,
-      "name": "Vorton Projector Operation"
+      "name": "Vorton Projector Operation",
+      "prerequisites": []
     },
     {
       "skillId": 20315,
       "groupId": 256,
-      "name": "Warhead Upgrades"
+      "name": "Warhead Upgrades",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3455,
       "groupId": 275,
-      "name": "Warp Drive Operation"
+      "name": "Warp Drive Operation",
+      "prerequisites": [
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "level": 1
+        }
+      ]
     },
     {
       "skillId": 19767,
       "groupId": 272,
-      "name": "Weapon Destabilization"
+      "name": "Weapon Destabilization",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 4
+        },
+        {
+          "skillId": 3434,
+          "skillName": "Weapon Disruption",
+          "level": 4
+        }
+      ]
     },
     {
       "skillId": 3434,
       "groupId": 272,
-      "name": "Weapon Disruption"
+      "name": "Weapon Disruption",
+      "prerequisites": [
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "level": 3
+        }
+      ]
     },
     {
       "skillId": 3318,
       "groupId": 1216,
-      "name": "Weapon Upgrades"
+      "name": "Weapon Upgrades",
+      "prerequisites": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 16596,
       "groupId": 274,
-      "name": "Wholesale"
+      "name": "Wholesale",
+      "prerequisites": [
+        {
+          "skillId": 3444,
+          "skillName": "Retail",
+          "level": 5
+        },
+        {
+          "skillId": 16598,
+          "skillName": "Marketing",
+          "level": 2
+        }
+      ]
     },
     {
       "skillId": 11574,
       "groupId": 258,
-      "name": "Wing Command"
+      "name": "Wing Command",
+      "prerequisites": [
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 41410,
       "groupId": 256,
-      "name": "XL Cruise Missile Specialization"
+      "name": "XL Cruise Missile Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        },
+        {
+          "skillId": 32435,
+          "skillName": "XL Cruise Missiles",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 32435,
       "groupId": 256,
-      "name": "XL Cruise Missiles"
+      "name": "XL Cruise Missiles",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 5
+        },
+        {
+          "skillId": 3326,
+          "skillName": "Cruise Missiles",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 41409,
       "groupId": 256,
-      "name": "XL Torpedo Specialization"
+      "name": "XL Torpedo Specialization",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 1
+        },
+        {
+          "skillId": 21668,
+          "skillName": "XL Torpedoes",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 21668,
       "groupId": 256,
-      "name": "XL Torpedoes"
+      "name": "XL Torpedoes",
+      "prerequisites": [
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "level": 5
+        },
+        {
+          "skillId": 3325,
+          "skillName": "Torpedoes",
+          "level": 5
+        }
+      ]
     },
     {
       "skillId": 23124,
       "groupId": 270,
-      "name": "Yan Jung Technology"
+      "name": "Yan Jung Technology",
+      "prerequisites": [
+        {
+          "skillId": 13278,
+          "skillName": "Archaeology",
+          "level": 2
+        }
+      ]
     }
   ],
   "dogmaAttributes": [
