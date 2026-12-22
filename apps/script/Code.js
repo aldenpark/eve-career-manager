@@ -16,7 +16,6 @@ const ESI_CACHE_DEFAULT_TTL_SECONDS = 600;
 const ESI_CACHE_MAX_TTL_SECONDS = 21600;
 const EVE_SSO_REVOKE_URL = 'https://login.eveonline.com/v2/oauth/revoke';
 const EVE_MANAGE_STATE_PREFIX = 'eve-manage-state-';
-const APP_RETURN_URL = 'https://eve-career-manager.web.app';
 
 function doGet(event) {
   if (event?.parameter?.action === 'sync') {
@@ -53,11 +52,6 @@ function doGet(event) {
     .setMimeType(ContentService.MimeType.TEXT);
 }
 
-function syncReturnUrl_(status) {
-  if (!['success', 'failed'].includes(status)) throw new Error('Invalid sync result status');
-  return `${APP_RETURN_URL}/?view=characters&sync=${status}`;
-}
-
 function renderSyncResultPage_(success, details, requestId, characterId) {
   const status = success ? 'success' : 'failed';
   const heading = success ? 'EVE sync completed' : 'EVE sync failed';
@@ -65,8 +59,8 @@ function renderSyncResultPage_(success, details, requestId, characterId) {
   // HTML Service runs this page in a sandboxed iframe. The Firebase-origin
   // popup relay owns the top-level browsing context and forwards this message
   // to the main app before closing the popup.
-  const callback = '<script>(function () { var element = document.getElementById("eve-sync-result"); var message = JSON.parse(element.getAttribute("data-message")); if (window.top !== window) window.top.postMessage(message, "https://eve-career-manager.web.app"); }());</script>';
-  return HtmlService.createHtmlOutput(`<main><h1>${heading}</h1>${details}<p><a href="${syncReturnUrl_(status)}" target="_top">Return to EVE Career Manager</a></p><div id="eve-sync-result" data-message="${message}"></div>${callback}</main>`).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  const callback = '<script>(function () { var element = document.getElementById("eve-sync-result"); var closeButton = document.getElementById("close-sync-window"); closeButton.addEventListener("click", function () { window.top.close(); }); var message = JSON.parse(element.getAttribute("data-message")); if (window.top !== window) window.top.postMessage(message, "https://eve-career-manager.web.app"); }());</script>';
+  return HtmlService.createHtmlOutput(`<main><h1>${heading}</h1>${details}<p><button id="close-sync-window" type="button">Close this window</button></p><div id="eve-sync-result" data-message="${message}"></div>${callback}</main>`).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function doPost(event) {
