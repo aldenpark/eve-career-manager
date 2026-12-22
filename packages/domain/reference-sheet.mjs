@@ -15,12 +15,12 @@ export const REFERENCE_TAB_SPECS = Object.freeze({
   Careers: { key: 'careerId', generated: false },
   Activities: { key: 'activityId', generated: false },
   ShipGroups: { key: 'groupId', generated: true },
-  Ships: { key: 'shipId', generated: true },
+  Ships: { key: 'typeId', generated: true },
   ShipBonuses: { key: 'bonusId', generated: true },
   ShipRequirements: { key: 'requirementId', generated: true },
   ShipActivities: { key: 'shipActivityId', generated: false },
   BonusTaxonomy: { key: 'bonusId', generated: false },
-  Modules: { key: 'moduleId', generated: true },
+  Modules: { key: 'typeId', generated: true },
   Fittings: { key: 'fitId', generated: false },
   FittingModules: { key: 'fitModuleId', generated: false },
   Skills: { key: 'skillId', generated: true },
@@ -40,8 +40,10 @@ function isHttpUrl(value) {
   return typeof value === 'string' && /^https?:\/\/[^\s]+$/i.test(value)
 }
 
-function sortedKeys(row) {
-  return Object.keys(row).sort()
+function canonicalValue(value) {
+  if (Array.isArray(value)) return value.map(canonicalValue)
+  if (!isRecord(value)) return value
+  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalValue(value[key])]))
 }
 
 /**
@@ -96,8 +98,12 @@ export function canonicalReferenceRows(tabName, rows) {
 
   const spec = REFERENCE_TAB_SPECS[tabName]
   return rows
-    .map((row) => Object.fromEntries(sortedKeys(row).map((key) => [key, row[key]])))
-    .sort((left, right) => String(left[spec.key]).localeCompare(String(right[spec.key])))
+    .map(canonicalValue)
+    .sort((left, right) => {
+      const leftKey = String(left[spec.key])
+      const rightKey = String(right[spec.key])
+      return leftKey < rightKey ? -1 : leftKey > rightKey ? 1 : 0
+    })
 }
 
 /**

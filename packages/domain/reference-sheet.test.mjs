@@ -21,8 +21,8 @@ test('rejects duplicate stable keys and private fields', () => {
 })
 
 test('canonical rows are independent of input and property order', () => {
-  const first = [{ activityId: 'z', label: 'Z' }, { activityId: 'a', label: 'A' }]
-  const second = [{ label: 'A', activityId: 'a' }, { label: 'Z', activityId: 'z' }]
+  const first = [{ activityId: 'z', label: 'Z', evidence: { source: 'wiki', rank: 2 } }, { activityId: 'a', label: 'A' }]
+  const second = [{ label: 'A', activityId: 'a' }, { evidence: { rank: 2, source: 'wiki' }, label: 'Z', activityId: 'z' }]
   assert.deepEqual(canonicalReferenceRows('Activities', first), canonicalReferenceRows('Activities', second))
   assert.equal(referenceRevision('Activities', first), referenceRevision('Activities', second))
 })
