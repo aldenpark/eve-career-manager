@@ -8,6 +8,7 @@ import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResu
 import { calculateQueueSkillProgress } from '../packages/domain/character-queue.mjs'
 import { buildEveSyncUrl } from '../packages/domain/eve-sync.mjs'
 import { dateValueMillis } from '../packages/domain/date-value.mjs'
+import { toggleShipComparisonSelection } from '../packages/domain/ship-comparison.mjs'
 import { buildSkillReadiness } from '../packages/domain/skill-readiness.mjs'
 import { allShipTraits, buildSdeBonusRecords, getShipCharacteristicOptions, getShipCharacteristicValue, getShipFilterOptions, shipCharacteristicSpecs, shipHasCharacteristic, shipMatchesFilters } from '../packages/domain/ship-catalog'
 import { SkillsWorkspace } from './skills-workspace'
@@ -294,10 +295,53 @@ function BonusEncyclopedia() {
   </section>
 }
 
-function ShipCard({ ship, eligibility, onOpen }: { ship: Ship; eligibility: EligibilityResult; onOpen: () => void }) {
+function comparisonEligibilityLabel(eligibility: EligibilityResult): string {
+  if (eligibility.status === 'eligible') return 'Can fly'
+  if (eligibility.status === 'ineligible') return `Missing ${eligibility.missing.length} skill${eligibility.missing.length === 1 ? '' : 's'}`
+  return 'Unknown — snapshot unavailable'
+}
+
+function comparisonSkillBonusText(ship: Ship, snapshot: CharacterSnapshot | null): string {
+  if (ship.skillBonuses.length === 0) return 'No skill-dependent SDE bonuses'
+  return ship.skillBonuses.flatMap((skill) => skill.bonuses.map((bonus) => {
+    const active = getSkillLevels(snapshot, skill.skillId).active
+    const current = active == null ? 'current unknown' : `current ${formatTrait(bonus, active)}`
+    return `${skill.skillName}: ${current}; maximum V ${formatTrait(bonus, 5)}`
+  })).join(' · ')
+}
+
+function comparisonFixedBonusText(ship: Ship): string {
+  const bonuses = [...ship.roleBonuses, ...ship.miscBonuses]
+  return bonuses.length > 0 ? bonuses.map((bonus) => formatTrait(bonus)).join(' · ') : 'No fixed role or capability records'
+}
+
+function ShipComparison({ ships: selectedShips, snapshot, onToggle }: { ships: Ship[]; snapshot: CharacterSnapshot | null; onToggle: (shipId: number) => void }) {
+  const rows: Array<{ label: string; values: string[] }> = [
+    { label: 'Eligibility', values: selectedShips.map((ship) => comparisonEligibilityLabel(evaluateShipEligibility(ship.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available'))) },
+    { label: 'Faction', values: selectedShips.map((ship) => ship.faction) },
+    { label: 'Ship Tree / inventory group', values: selectedShips.map((ship) => `${ship.shipTreeGroup ?? 'Not assigned'} / ${ship.group}`) },
+    { label: 'Technology', values: selectedShips.map((ship) => `Tech ${formatTechLevel(ship.techLevel)}`) },
+    { label: 'Intended activities', values: selectedShips.map((ship) => ship.activities.length > 0 ? ship.activities.join(' · ') : 'No curated activity mapping') },
+    { label: 'Community role evidence', values: selectedShips.map((ship) => ship.communityRoles.length > 0 ? ship.communityRoles.join(' · ') : 'No community role evidence') },
+  ]
+
+  // These rows stay source-bound: null SDE values remain Unknown instead of
+  // being converted into zero or a simulated fitted value.
+  shipCharacteristicSpecs.filter((spec) => spec.attributeId).forEach((spec) => {
+    const definition = dogmaAttributeDefinitions.get(spec.attributeId!)
+    rows.push({ label: definition?.displayName ?? spec.label, values: selectedShips.map((ship) => formatSdeValue(getShipCharacteristicValue(ship, spec.id), definition?.unitDisplayName)) })
+  })
+  fittingFields.forEach((field) => rows.push({ label: field.label, values: selectedShips.map((ship) => formatSdeValue(ship.fitting[field.key])) }))
+  rows.push({ label: 'Skill-dependent bonuses', values: selectedShips.map((ship) => comparisonSkillBonusText(ship, snapshot)) })
+  rows.push({ label: 'Fixed role bonuses / capabilities', values: selectedShips.map(comparisonFixedBonusText) })
+
+  return <section className="ship-comparison" aria-label="Ship comparison"><div className="section-heading"><div><p className="eyebrow">READ-ONLY SDE COMPARISON</p><h3>Ship comparison</h3></div><span className="source-pill">{selectedShips.length} of 4 selected</span></div><p className="source-note">Base values and exact SDE trait text are compared side by side. Current skill-dependent values use active ESI levels; maximum V is a separate projection. Unsupported fitted, clone and market values stay out of this view.</p><div className="comparison-table-wrap"><table className="comparison-table"><thead><tr><th scope="col">Metric</th>{selectedShips.map((ship) => <th scope="col" key={ship.typeId}><div className="comparison-ship-heading"><strong>{ship.name}</strong><button type="button" className="text-button" onClick={() => onToggle(ship.typeId)}>Remove</button></div></th>)}</tr></thead><tbody>{rows.map((row) => <tr key={row.label}><th scope="row">{row.label}</th>{row.values.map((value, index) => <td key={selectedShips[index].typeId}>{value}</td>)}</tr>)}</tbody></table></div></section>
+}
+
+function ShipCard({ ship, eligibility, onOpen, isCompared, compareDisabled, onToggleCompare }: { ship: Ship; eligibility: EligibilityResult; onOpen: () => void; isCompared: boolean; compareDisabled: boolean; onToggleCompare: () => void }) {
   const traits = allShipTraits(ship)
   const eligibilityLabel = eligibility.status === 'eligible' ? 'Can fly' : eligibility.status === 'ineligible' ? `Missing ${eligibility.missing.length} skill${eligibility.missing.length === 1 ? '' : 's'}` : 'Eligibility unknown'
-  return <article className="ship-card"><div className="ship-card-main"><div className="ship-mark" aria-hidden="true">{ship.name.slice(0, 1)}</div><div className="ship-card-copy"><div className="ship-card-title"><h3>{ship.name}</h3><span className={`status ${eligibility.status}`}>{eligibilityLabel}</span></div><p>{ship.faction} · {ship.shipTreeGroup ?? ship.group} · Tech {formatTechLevel(ship.techLevel)}</p><div className="trait-chips">{traits.length > 0 ? traits.slice(0, 4).map((trait, index) => <span key={`${trait.kind}-${trait.text}-${index}`}>{formatTrait(trait)}</span>) : <span>No SDE trait records</span>}</div></div></div><div className="ship-card-meta"><div><strong>Intended activities</strong><span>{ship.activities.length > 0 ? ship.activities.join(' · ') : 'No curated activity mapping'}</span></div><div><strong>Career association</strong><span>{ship.careers.length > 0 ? ship.careers.join(' · ') : 'No curated career mapping'}</span></div><div><strong>Community role evidence</strong><span>{ship.communityRoles.length > 0 ? ship.communityRoles.join(' · ') : 'No community role evidence'}</span></div></div><div className="ship-card-actions"><span className="source-label">Exact SDE typeBonus text · career labels and wiki role evidence remain separate</span><button type="button" onClick={onOpen}>View ship details</button></div></article>
+  return <article className="ship-card"><div className="ship-card-main"><div className="ship-mark" aria-hidden="true">{ship.name.slice(0, 1)}</div><div className="ship-card-copy"><div className="ship-card-title"><h3>{ship.name}</h3><span className={`status ${eligibility.status}`}>{eligibilityLabel}</span></div><p>{ship.faction} · {ship.shipTreeGroup ?? ship.group} · Tech {formatTechLevel(ship.techLevel)}</p><div className="trait-chips">{traits.length > 0 ? traits.slice(0, 4).map((trait, index) => <span key={`${trait.kind}-${trait.text}-${index}`}>{formatTrait(trait)}</span>) : <span>No SDE trait records</span>}</div></div></div><div className="ship-card-meta"><div><strong>Intended activities</strong><span>{ship.activities.length > 0 ? ship.activities.join(' · ') : 'No curated activity mapping'}</span></div><div><strong>Career association</strong><span>{ship.careers.length > 0 ? ship.careers.join(' · ') : 'No curated career mapping'}</span></div><div><strong>Community role evidence</strong><span>{ship.communityRoles.length > 0 ? ship.communityRoles.join(' · ') : 'No community role evidence'}</span></div></div><div className="ship-card-actions"><span className="source-label">Exact SDE typeBonus text · career labels and wiki role evidence remain separate</span><div className="ship-card-action-buttons"><button type="button" className={isCompared ? 'compare-button selected' : 'compare-button'} aria-pressed={isCompared} disabled={compareDisabled} onClick={onToggleCompare}>{isCompared ? 'Remove comparison' : 'Compare ship'}</button><button type="button" onClick={onOpen}>View ship details</button></div></div></article>
 }
 
 function ShipDetail({ ship, snapshot, onBack }: { ship: Ship; snapshot: CharacterSnapshot | null; onBack: () => void }) {
@@ -340,6 +384,9 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
   const [characteristicMode, setCharacteristicMode] = useState<'and' | 'or'>('and')
   const [selectedShipId, setSelectedShipId] = useState<number | null>(initialShipId ?? null)
   const [onlyFly, setOnlyFly] = useState(false)
+  // Keep comparison IDs separate from matchingShips so filters never silently
+  // discard a hull the user already selected for side-by-side review.
+  const [comparisonIds, setComparisonIds] = useState<number[]>([])
   const { groups: groupOptions, treeGroups: treeGroupOptions, factions: factionOptions, communityRoles: communityRoleOptions } = getShipFilterOptions(ships)
   const careerCounts = new Map(careerLabels.map((label) => [label, ships.filter((ship) => ship.careers.includes(label)).length]))
   const factionCounts = new Map(factionOptions.map(({ id }) => [id, ships.filter((ship) => String(ship.factionId ?? 'unknown') === id).length]))
@@ -350,6 +397,8 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
     return shipMatchesFilters(ship, { search, career, group, treeGroup, tech, faction, communityRole, characteristics, characteristicMode, onlyFly }, eligibility.status)
   }), [career, characteristicMode, characteristics, communityRole, faction, group, onlyFly, search, snapshot, tech, treeGroup])
   const selectedShip = ships.find((ship) => ship.typeId === selectedShipId)
+  const comparisonShips = comparisonIds.map((shipId) => ships.find((ship) => ship.typeId === shipId)).filter((ship): ship is Ship => Boolean(ship))
+  const toggleComparison = (shipId: number) => setComparisonIds((current) => toggleShipComparisonSelection(current, shipId))
   const resetFilters = () => { setSearch(''); setCareer('all'); setGroup('all'); setTreeGroup('all'); setTech('all'); setFaction('all'); setCommunityRole('all'); setCharacteristics([]); setCharacteristicMode('and'); setOnlyFly(false) }
   if (selectedShip) return <ShipDetail ship={selectedShip} snapshot={snapshot} onBack={() => setSelectedShipId(null)} />
   return <section className="panel ship-browser" aria-label="Ship browser">
@@ -366,8 +415,10 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
     </div>
     <CharacteristicFilter selected={characteristics} mode={characteristicMode} onAdd={(characteristic) => setCharacteristics((current) => [...current, characteristic])} onRemove={(characteristic) => setCharacteristics((current) => current.filter((entry) => entry !== characteristic))} onModeChange={setCharacteristicMode} />
     <div className="eligibility-row"><label className="disabled-control"><input type="checkbox" checked={onlyFly} disabled={!snapshot?.skills || snapshot.skillsStatus !== 'available'} onChange={(event) => setOnlyFly(event.target.checked)} /> Only ships I can fly</label><span>{snapshot?.skillsStatus === 'available' ? 'Uses active skill levels from the latest snapshot.' : 'Connect a complete character snapshot to evaluate flight prerequisites.'}</span><button className="text-button" type="button" onClick={resetFilters}>Reset filters</button></div>
-    <div className="results-heading"><span>{matchingShips.length} matching ship{matchingShips.length === 1 ? '' : 's'}</span><span>SDE catalogue sorted by name</span></div>
-    <div className="ship-list">{matchingShips.map((ship) => <ShipCard key={ship.typeId} ship={ship} eligibility={evaluateShipEligibility(ship.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available')} onOpen={() => setSelectedShipId(ship.typeId)} />)}{matchingShips.length === 0 && <p className="empty-state">No SDE ships match these filters. Unknown data is not treated as a match.</p>}</div>
+    <div className="results-heading"><span>{matchingShips.length} matching ship{matchingShips.length === 1 ? '' : 's'}</span><span>{comparisonIds.length}/4 selected for comparison</span>{comparisonIds.length > 0 && <button className="text-button" type="button" onClick={() => setComparisonIds([])}>Clear comparison</button>}</div>
+    {comparisonShips.length >= 2 && <ShipComparison ships={comparisonShips} snapshot={snapshot} onToggle={toggleComparison} />}
+    {comparisonShips.length === 1 && <p className="source-note">One ship selected. Select at least one more hull to compare side by side.</p>}
+    <div className="ship-list">{matchingShips.map((ship) => <ShipCard key={ship.typeId} ship={ship} eligibility={evaluateShipEligibility(ship.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available')} isCompared={comparisonIds.includes(ship.typeId)} compareDisabled={comparisonIds.length >= 4 && !comparisonIds.includes(ship.typeId)} onToggleCompare={() => toggleComparison(ship.typeId)} onOpen={() => setSelectedShipId(ship.typeId)} />)}{matchingShips.length === 0 && <p className="empty-state">No SDE ships match these filters. Unknown data is not treated as a match.</p>}</div>
     <p className="coverage-note">{shipCatalog.coverage} Module fitting eligibility, clone/account restrictions, and full Dogma simulation remain separate work.</p>
   </section>
 }
