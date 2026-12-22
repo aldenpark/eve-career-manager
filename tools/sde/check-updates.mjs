@@ -7,8 +7,11 @@ if (!response.ok) throw new Error(`SDE update check failed: ${response.status}`)
 
 const candidate = manifestFromRelease(await response.json())
 const diff = diffSdeManifests(pinned, candidate)
-console.log(process.argv.includes('--json') ? JSON.stringify(diff, null, 2) : formatManifestDiff(diff))
-if (diff.changed) {
-  console.log('Pinned manifest was not changed. Review the diff, run the importer, and validate before release.')
-  process.exitCode = 2
+const jsonOutput = process.argv.includes('--json')
+if (jsonOutput) {
+  console.log(JSON.stringify(diff, null, 2))
+} else {
+  console.log(formatManifestDiff(diff))
+  if (diff.changed) console.log('Pinned manifest was not changed. Review the diff, run the importer, and validate before release.')
 }
+if (diff.changed) process.exitCode = 2
