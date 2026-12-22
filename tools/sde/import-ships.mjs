@@ -183,6 +183,21 @@ function effectsFor(type) {
   return (dogma.dogmaEffects ?? []).map((effect) => normalizeDogmaEffect(effect))
 }
 
+function moduleStructureFor(type) {
+  const dogma = dogmaByTypeId.get(type.typeID)
+  if (!dogma) throw new Error(`Module ${type.typeID} has no typeDogma record`)
+  const effectIds = new Set((dogma.dogmaEffects ?? []).map((effect) => effect.effectID))
+  // These are the published SDE Dogma effects whose descriptions define the
+  // module's fitting slot or hardpoint requirement.
+  const slot = [[12, 'high'], [13, 'medium'], [11, 'low'], [2663, 'rig'], [6306, 'service'], [3772, 'subsystem']]
+    .find(([effectId]) => effectIds.has(effectId))?.[1] ?? null
+  return {
+    slot,
+    requiresTurretHardpoint: effectIds.has(42),
+    requiresLauncherHardpoint: effectIds.has(40),
+  }
+}
+
 function fittingFor(attributes) {
   const values = new Map(Object.entries(attributes).map(([attributeId, value]) => [Number(attributeId), value]))
   const valueFor = (attributeId) => values.get(attributeId) ?? null
@@ -194,6 +209,8 @@ function fittingFor(attributes) {
     mediumSlots: valueFor(13),
     lowSlots: valueFor(12),
     rigSlots: valueFor(1137),
+    serviceSlots: valueFor(2056),
+    subsystemSlots: valueFor(1367),
     turretHardpoints: valueFor(102),
     launcherHardpoints: valueFor(101),
     droneCapacity: valueFor(283),
@@ -301,6 +318,7 @@ const modules = tables.types
       attributes,
       effects: effectsFor(type),
       fitting,
+      ...moduleStructureFor(type),
     }
   })
   .sort((left, right) => left.name.localeCompare(right.name) || left.typeId - right.typeId)
@@ -353,7 +371,7 @@ const moduleOutput = {
   sdeReleaseDate: manifest.releaseDate,
   sourceBase: `${manifest.source}${manifest.release}`,
   coverage: `All ${modules.length} published records in the SDE Module category. Structure Module records are intentionally excluded.`,
-  limitation: 'Direct prerequisites and compact Dogma records are preserved for future fitting validation. Slot restrictions, fit structure, clone rules and full Dogma simulation are not inferred.',
+  limitation: 'Direct prerequisites and compact Dogma records are preserved for fitting validation. Slot and hardpoint counts use published SDE effects; ship restrictions, fit charges, clone rules and full Dogma simulation are not inferred.',
   modules,
 }
 
