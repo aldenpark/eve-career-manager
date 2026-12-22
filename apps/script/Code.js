@@ -586,8 +586,14 @@ function migrateLegacyRefreshToken_(properties, characterId) {
   const tokenKey = eveRefreshTokenKey_(characterId);
   const legacyToken = properties.getProperty('EVE_REFRESH_TOKEN');
   // Preserve existing installations by copying the old single-character token
-  // into its character-scoped key. The legacy value is left intact for rollback.
-  if (legacyToken && !properties.getProperty(tokenKey)) properties.setProperty(tokenKey, legacyToken);
+  // into its character-scoped key. Delete it only after the copy succeeds so a
+  // failed property write cannot discard the only refresh credential. If a
+  // scoped token already exists, the legacy token's character is ambiguous and
+  // must remain until an owner explicitly resolves that old installation.
+  if (legacyToken && !properties.getProperty(tokenKey)) {
+    properties.setProperty(tokenKey, legacyToken);
+    properties.deleteProperty('EVE_REFRESH_TOKEN');
+  }
   if (!properties.getProperty('EVE_ACTIVE_CHARACTER_ID')) properties.setProperty('EVE_ACTIVE_CHARACTER_ID', characterId);
 }
 

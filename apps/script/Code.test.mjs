@@ -96,9 +96,30 @@ function properties(values) {
   }
 }
 
+function mutableProperties(initialValues) {
+  const values = { ...initialValues }
+  return {
+    getProperty(key) { return values[key] || null },
+    getProperties() { return { ...values } },
+    setProperty(key, value) { values[key] = value },
+    deleteProperty(key) { delete values[key] },
+    values,
+  }
+}
+
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN_2115345306: 'token-a', EVE_REFRESH_TOKEN_2115345307: 'token-b' }), '2115345307'), 'EVE_REFRESH_TOKEN_2115345307')
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN: 'legacy' }), '2115345306'), 'EVE_REFRESH_TOKEN')
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN: 'legacy', EVE_ACTIVE_CHARACTER_ID: '2115345307' }), '2115345306'), 'EVE_REFRESH_TOKEN_2115345306')
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN_2115345307: 'token-b', EVE_ACTIVE_CHARACTER_ID: '2115345307' }), null), 'EVE_REFRESH_TOKEN_2115345307')
+
+const migratedProperties = mutableProperties({ EVE_REFRESH_TOKEN: 'legacy', EVE_ACTIVE_CHARACTER_ID: '2115345306' })
+context.migrateLegacyRefreshToken_(migratedProperties, '2115345306')
+assert.equal(migratedProperties.values.EVE_REFRESH_TOKEN_2115345306, 'legacy')
+assert.equal(migratedProperties.values.EVE_REFRESH_TOKEN, undefined)
+
+const ambiguousLegacyProperties = mutableProperties({ EVE_REFRESH_TOKEN: 'legacy', EVE_REFRESH_TOKEN_2115345306: 'scoped' })
+context.migrateLegacyRefreshToken_(ambiguousLegacyProperties, '2115345306')
+assert.equal(ambiguousLegacyProperties.values.EVE_REFRESH_TOKEN, 'legacy')
+assert.equal(ambiguousLegacyProperties.values.EVE_REFRESH_TOKEN_2115345306, 'scoped')
 
 console.log('Apps Script serialization and queue diagnostics fixtures passed')
