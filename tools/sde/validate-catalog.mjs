@@ -35,6 +35,9 @@ for (const skill of catalog.skills) {
   assert.ok(Number.isInteger(skill.groupId), `Skill ${skill.skillId} has no group ID`)
   assert.ok(skill.name, `Skill ${skill.skillId} has no name`)
   assert.ok(Array.isArray(skill.prerequisites), `Skill ${skill.skillId} prerequisites are not an array`)
+  assert.ok(Number.isFinite(skill.training?.rank) && skill.training.rank > 0, `Skill ${skill.skillId} has no training rank`)
+  assert.ok(skill.training.primaryAttribute, `Skill ${skill.skillId} has no primary training attribute`)
+  assert.ok(skill.training.secondaryAttribute, `Skill ${skill.skillId} has no secondary training attribute`)
   for (const requirement of skill.prerequisites) {
     assert.ok(Number.isInteger(requirement.skillId), `Skill ${skill.skillId} prerequisite has no integer ID`)
     assert.ok(skillIds.has(requirement.skillId), `Skill ${skill.skillId} prerequisite is outside the skill registry`)

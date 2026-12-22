@@ -118,8 +118,25 @@ function modulePrerequisitesFor(type) {
   })
 }
 
+function trainingFor(type) {
+  const dogma = dogmaByTypeId.get(type.typeID)
+  if (!dogma) throw new Error(`Skill ${type.typeID} has no typeDogma record`)
+  const attributes = new Map((dogma.dogmaAttributes ?? []).map((attribute) => [attribute.attributeID, attribute.value]))
+  const rank = attributes.get(275)
+  const primaryAttributeId = attributes.get(180)
+  const secondaryAttributeId = attributes.get(181)
+  if (rank == null || primaryAttributeId == null || secondaryAttributeId == null) throw new Error(`Skill ${type.typeID} has incomplete training attributes`)
+  return {
+    rank: Number(rank),
+    primaryAttributeId: Number(primaryAttributeId),
+    primaryAttribute: dogmaAttributesById.get(Number(primaryAttributeId))?.name ?? null,
+    secondaryAttributeId: Number(secondaryAttributeId),
+    secondaryAttribute: dogmaAttributesById.get(Number(secondaryAttributeId))?.name ?? null,
+  }
+}
+
 const skills = skillTypes
-  .map((type) => normalizeSkill(type, prerequisitesFor(type)))
+  .map((type) => normalizeSkill(type, prerequisitesFor(type), trainingFor(type)))
   .sort((left, right) => left.name.localeCompare(right.name) || left.skillId - right.skillId)
 const skillsById = new Map(skills.map((skill) => [skill.skillId, skill]))
 
@@ -319,6 +336,7 @@ const output = {
   communityRoleRetrievedAt: communityRoles.retrievedAt,
   cloneGradeSource: 'https://developers.eveonline.com/docs/guides/staticdata/',
   cloneGradeNote: 'Alpha clone skill ceilings are copied from the pinned SDE cloneGrades table. Account subscription state and non-skill restrictions remain unknown.',
+  skillTrainingNote: 'Skill rank and primary/secondary attribute references are copied from the pinned SDE. Training estimates use the official SP formula only when current ESI skill SP and attributes are available.',
   cloneGrades: cloneGradesForSde(),
   skills,
   dogmaAttributes: dogmaAttributeDefinitions,
