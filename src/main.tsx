@@ -5,7 +5,7 @@ import './firebase'
 import { firebaseApp } from './firebase'
 import { getSignedInOwner, signInOwner } from './auth'
 import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResult, type ShipPrerequisite } from './ship-eligibility'
-import { calculateQueueSkillProgress } from '../packages/domain/character-queue.mjs'
+import { buildCharacterQueueRows } from '../packages/domain/character-queue-view.mjs'
 import { buildEveManagementUrl, buildEveSyncUrl, parseEveSyncMessage } from '../packages/domain/eve-sync.mjs'
 import { dateValueMillis } from '../packages/domain/date-value.mjs'
 import { toggleShipComparisonSelection } from '../packages/domain/ship-comparison.mjs'
@@ -67,6 +67,7 @@ type PendingSync = { characterId: string; requestId: string; popup: Window; clos
 type DateValue = string | { toDate: () => Date }
 type Character = { id: string; name: string; syncedAt?: DateValue; lastSyncAttemptAt?: DateValue; lastSyncStatus?: SyncStatus; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; attributesStatus?: SnapshotStatus; attributesScopeStatus?: ScopeStatus }
 type CharacterQueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
+type CharacterQueueRow = CharacterQueueEntry & { progress: { currentSp: number; levelStartSp: number; levelEndSp: number; percent: number } | null; finishMillis: number | null; remainingMillis: number | null }
 type CharacterAttributes = { charisma?: number; intelligence?: number; memory?: number; perception?: number; willpower?: number; bonusRemaps?: number; accruedRemapCooldownDate?: string; lastRemapDate?: string }
 type CharacterSnapshot = {
   revision?: number
@@ -170,13 +171,10 @@ function formatDate(value?: DateValue): string {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(timestamp)
 }
 
-function formatRemaining(value?: DateValue, now = Date.now()): string {
-  if (!value) return 'ETA unknown'
-  const timestamp = dateValueMillis(value)
-  if (!Number.isFinite(timestamp)) return 'ETA unknown'
-  const remaining = timestamp - now
-  if (remaining <= 0) return 'Due or complete'
-  const minutes = Math.floor(remaining / 60000)
+function formatRemainingMillis(value: number | null): string {
+  if (value == null) return 'ETA unknown'
+  if (value <= 0) return 'Due or complete'
+  const minutes = Math.floor(value / 60000)
   const days = Math.floor(minutes / 1440)
   const hours = Math.floor((minutes % 1440) / 60)
   const rest = minutes % 60
@@ -216,11 +214,9 @@ function formatSkillPoints(value?: number): string {
   return value == null ? 'Unknown' : value.toLocaleString()
 }
 
-function formatQueueProgress(entry: CharacterQueueEntry, snapshot: CharacterSnapshot | null): string {
-  const currentSp = snapshot?.skills?.find((skill) => Number(skill.skillId) === Number(entry.skillId))?.skillPoints
-  const progress = calculateQueueSkillProgress(currentSp, entry.levelStartSp, entry.levelEndSp)
-  if (!progress) return entry.levelEndSp == null ? 'Unknown' : `Target ${formatSkillPoints(entry.levelEndSp)} SP`
-  return `${Math.round(progress.percent)}% · ${formatSkillPoints(progress.currentSp)} / ${formatSkillPoints(progress.levelEndSp)} SP`
+function formatQueueProgress(entry: CharacterQueueRow): string {
+  if (!entry.progress) return entry.levelEndSp == null ? 'Unknown' : `Target ${formatSkillPoints(entry.levelEndSp)} SP`
+  return `${Math.round(entry.progress.percent)}% · ${formatSkillPoints(entry.progress.currentSp)} / ${formatSkillPoints(entry.progress.levelEndSp)} SP`
 }
 
 function getSkillLevels(snapshot: CharacterSnapshot | null, skillId: number): { active?: number; trained?: number } {
@@ -317,7 +313,7 @@ function CharacterPanel({ characters, characterId, snapshot, loading, onSelect }
     { key: 'memory', label: 'Memory' },
     { key: 'charisma', label: 'Charisma' },
   ]
-  const queue = [...(snapshot?.queue ?? [])].sort((left, right) => left.queuePosition - right.queuePosition)
+  const queue = buildCharacterQueueRows(snapshot, Date.now()) as CharacterQueueRow[]
   const syncState = getSyncState(snapshot?.syncedAt ?? character.syncedAt)
   const syncStatus = character.lastSyncStatus ?? snapshot?.lastSyncStatus
   const lastSyncAttemptAt = character.lastSyncAttemptAt ?? snapshot?.lastSyncAttemptAt
@@ -335,7 +331,7 @@ function CharacterPanel({ characters, characterId, snapshot, loading, onSelect }
     <div className="status-grid"><div><span>Skills</span><strong className={'snapshot-status ' + skillsStatus}>{statusLabel(skillsStatus)}</strong></div><div><span>Attributes</span><strong className={'snapshot-status ' + attributesStatus}>{statusLabel(attributesStatus)}</strong><small>Scope: {scopeStatusLabel(attributesScopeStatus)}</small></div><div><span>Skill queue</span><strong className={'snapshot-status ' + queueStatus}>{statusLabel(queueStatus)}</strong><small>Scope: {scopeStatusLabel(queueScopeStatus)}</small></div></div>
     <section className="character-section"><div className="section-heading"><h3>Character skills</h3><span className="source-pill">SDE names · {skillsStatus === 'available' ? characterSkills.length : 'unknown'} shown</span></div>{skillsStatus === 'available' ? <><label className="skill-search">Find a skill<input type="search" value={skillSearch} onChange={(event) => setSkillSearch(event.target.value)} placeholder="Search trained skills…" /></label>{characterSkills.length > 0 ? <div className="table-wrap"><table className="skills-table"><thead><tr><th>Skill</th><th>Active level</th><th>Trained level</th><th>Skill points</th></tr></thead><tbody>{characterSkills.map((skill) => <tr key={String(skill.skillId)}><td><strong>{skillName(skill.skillId)}</strong><small>Skill ID {skill.skillId}</small></td><td>{formatSkillLevel(skill.activeLevel)}</td><td>{formatSkillLevel(skill.trainedLevel)}</td><td>{formatSkillPoints(skill.skillPoints)}</td></tr>)}</tbody></table></div> : <p className="detail-muted">No character skills match this search.</p>}</> : <p className="unknown-box">Character skills are {statusLabel(skillsStatus).toLowerCase()}. No level or skill-point value is inferred for missing ESI data.</p>}</section>
     <section className="character-section"><div className="section-heading"><h3>Character attributes</h3><span className="source-pill">ESI snapshot</span></div>{attributesStatus === 'available' && snapshot?.attributes ? <div className="attribute-grid character-attributes">{attributes.map((attribute) => <div className="attribute-row" key={attribute.key}><span>{attribute.label}</span><strong>{snapshot.attributes?.[attribute.key] ?? 'Unknown'}</strong></div>)}</div> : <p className="unknown-box">Attributes are {statusLabel(attributesStatus).toLowerCase()}. No value is substituted for missing ESI data.</p>}</section>
-    <section className="character-section"><div className="section-heading"><h3>Skill training queue</h3><span className="source-pill">ESI queue · {queueStatus === 'available' ? queue.length : 'unknown'} entries</span></div>{queueStatus === 'available' ? queue.length > 0 ? <div className="table-wrap"><table className="queue-table"><thead><tr><th>Position</th><th>Skill</th><th>Target level</th><th>SP progress</th><th>Finishes</th><th>Estimate</th></tr></thead><tbody>{queue.map((entry) => <tr key={entry.queuePosition}><td>{entry.queuePosition + 1}</td><td><strong>{skillName(entry.skillId)}</strong><small>Skill ID {entry.skillId}</small></td><td>{entry.finishedLevel}/5</td><td>{formatQueueProgress(entry, snapshot)}</td><td>{formatDate(entry.finishDate)}</td><td>{formatRemaining(entry.finishDate)}</td></tr>)}</tbody></table></div> : <p className="detail-muted">The latest ESI snapshot reports an empty skill queue.</p> : <p className="unknown-box">The skill queue is {statusLabel(queueStatus).toLowerCase()}. Scope is {scopeStatusLabel(queueScopeStatus).toLowerCase()}. No training estimate is inferred from stale or missing data.</p>}</section>
+    <section className="character-section"><div className="section-heading"><h3>Skill training queue</h3><span className="source-pill">ESI queue · {queueStatus === 'available' ? queue.length : 'unknown'} entries</span></div>{queueStatus === 'available' ? queue.length > 0 ? <div className="table-wrap"><table className="queue-table"><thead><tr><th>Position</th><th>Skill</th><th>Target level</th><th>SP progress</th><th>Finishes</th><th>Estimate</th></tr></thead><tbody>{queue.map((entry) => <tr key={entry.queuePosition}><td>{entry.queuePosition + 1}</td><td><strong>{skillName(entry.skillId)}</strong><small>Skill ID {entry.skillId}</small></td><td>{entry.finishedLevel}/5</td><td>{formatQueueProgress(entry)}</td><td>{formatDate(entry.finishDate)}</td><td>{formatRemainingMillis(entry.remainingMillis)}</td></tr>)}</tbody></table></div> : <p className="detail-muted">The latest ESI snapshot reports an empty skill queue.</p> : <p className="unknown-box">The skill queue is {statusLabel(queueStatus).toLowerCase()}. Scope is {scopeStatusLabel(queueScopeStatus).toLowerCase()}. No training estimate is inferred from stale or missing data.</p>}</section>
     <p className="source-note">Queue finish times are ESI-provided expectations. They are displayed separately from trained skill levels and are not used to claim that a skill has completed.</p>
   </section>
 }

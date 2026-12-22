@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { calculateQueueSkillProgress } from '../packages/domain/character-queue.mjs'
+import { buildCharacterQueueRows } from '../packages/domain/character-queue-view.mjs'
 import { dateValueMillis } from '../packages/domain/date-value.mjs'
 import { addSkillToPersonalPlan, createPersonalSkillPlan, expandPersonalSkillPlan, normalizePersonalSkillPlans, personalPlanProgress, removeSkillFromPersonalPlan } from '../packages/domain/skill-plans.mjs'
 import { buildSkillPrerequisiteGraph } from '../packages/domain/skill-graph.mjs'
@@ -10,6 +10,7 @@ type SnapshotStatus = 'available' | 'unavailable' | 'denied-scope' | 'error' | '
 type ScopeStatus = 'granted' | 'not-granted' | 'unknown'
 type CharacterSkill = { skillId: number | string; activeLevel?: number; trainedLevel?: number; skillPoints?: number }
 type QueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
+type QueueRow = QueueEntry & { progress: { currentSp: number; levelStartSp: number; levelEndSp: number; percent: number } | null; finishMillis: number | null; remainingMillis: number | null }
 type SkillsSnapshot = { totalSp?: number; skillCount?: number; skillsStatus?: SnapshotStatus; skills?: CharacterSkill[]; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; queue?: QueueEntry[]; syncedAt?: DateValue }
 type CharacterSummary = { name: string; totalSp?: number; skillCount?: number }
 type SkillPrerequisite = { skillId: number; skillName: string; level: number }
@@ -48,12 +49,10 @@ function formatDate(value?: DateValue): string {
   return Number.isFinite(timestamp) ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(timestamp) : 'Unknown'
 }
 
-function formatRemaining(value?: DateValue, now = Date.now()): string {
-  if (!value) return 'ETA unknown'
-  const timestamp = dateValueMillis(value)
-  if (!Number.isFinite(timestamp)) return 'ETA unknown'
-  const minutes = Math.max(0, Math.floor((timestamp - now) / 60000))
-  if (minutes === 0) return 'Due or complete'
+function formatRemainingMillis(value: number | null): string {
+  if (value == null) return 'ETA unknown'
+  if (value <= 0) return 'Due or complete'
+  const minutes = Math.floor(value / 60000)
   const days = Math.floor(minutes / 1440)
   const hours = Math.floor((minutes % 1440) / 60)
   const rest = minutes % 60
@@ -86,11 +85,9 @@ function SkillPrerequisiteTree({ node, snapshot }: { node: SkillGraphNode; snaps
   return <li className={'skill-prerequisite-node ' + node.status}><div><strong>{node.skillName}</strong><span>{prerequisiteStatus(node, snapshot)}</span></div>{node.prerequisites.length > 0 && <ul>{node.prerequisites.map((child, index) => <SkillPrerequisiteTree key={`${child.skillId}-${child.requiredLevel ?? 'root'}-${index}`} node={child} snapshot={snapshot} />)}</ul>}</li>
 }
 
-function queueProgress(entry: QueueEntry, snapshot: SkillsSnapshot | null): string {
-  const currentSp = getSkillState(snapshot, Number(entry.skillId))?.skillPoints
-  const progress = calculateQueueSkillProgress(currentSp, entry.levelStartSp, entry.levelEndSp)
-  if (!progress) return entry.levelEndSp == null ? 'Unknown SP' : `Target ${formatSkillPoints(entry.levelEndSp)} SP`
-  return `${Math.round(progress.percent)}% · ${formatSkillPoints(progress.currentSp)} / ${formatSkillPoints(progress.levelEndSp)}`
+function queueProgress(entry: QueueRow): string {
+  if (!entry.progress) return entry.levelEndSp == null ? 'Unknown SP' : `Target ${formatSkillPoints(entry.levelEndSp)} SP`
+  return `${Math.round(entry.progress.percent)}% · ${formatSkillPoints(entry.progress.currentSp)} / ${formatSkillPoints(entry.progress.levelEndSp)}`
 }
 
 function LevelBoxes({ level }: { level?: number }) {
@@ -104,10 +101,10 @@ function scopeStatusLabel(status?: ScopeStatus): string {
 function TrainingQueueRail({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   const status = snapshot?.queueStatus ?? 'unknown'
   const scopeStatus = snapshot?.queueScopeStatus ?? 'unknown'
-  const queue = [...(snapshot?.queue ?? [])].sort((left, right) => left.queuePosition - right.queuePosition)
+  const queue = buildCharacterQueueRows(snapshot, Date.now()) as QueueRow[]
   return <aside className="skills-queue-rail" aria-label="Training Queue">
     <div className="skills-rail-heading"><div><p className="eyebrow">READ-ONLY ESI DATA</p><h2>Training Queue</h2></div><span className={'snapshot-status ' + status}>{status === 'available' ? queue.length : '—'}</span></div>
-    {status === 'available' ? queue.length > 0 ? <div className="skills-queue-list">{queue.map((entry) => <article className="skills-queue-item" key={entry.queuePosition}><div className="queue-item-top"><LevelBoxes level={entry.finishedLevel} /><span>#{entry.queuePosition + 1}</span></div><strong>{skillName(entry.skillId)}</strong><div className="queue-item-meta"><span>Target {entry.finishedLevel}/5</span><span>{formatRemaining(entry.finishDate)}</span></div><small>{queueProgress(entry, snapshot)}</small><time dateTime={typeof entry.finishDate === 'string' ? entry.finishDate : undefined}>{formatDate(entry.finishDate)}</time></article>)}</div> : <p className="skills-empty">The latest ESI snapshot reports an empty queue.</p> : <div className="skills-queue-unavailable"><strong>{scopeStatus === 'not-granted' ? 'Queue scope not granted' : status === 'denied-scope' ? 'Queue request denied' : status === 'unavailable' ? 'Queue unavailable' : status === 'error' ? 'Queue sync failed' : 'Queue status unknown'}</strong><p>No training order or ETA is inferred. The queue remains read-only and optional.</p><small>Scope status: {scopeStatusLabel(scopeStatus)}. {scopeStatus === 'not-granted' ? 'Reauthorize EVE, then sync again.' : scopeStatus === 'granted' ? 'The scope is granted; this snapshot did not return queue data.' : 'The app cannot determine the granted scope from this snapshot.'}</small></div>}
+    {status === 'available' ? queue.length > 0 ? <div className="skills-queue-list">{queue.map((entry) => <article className="skills-queue-item" key={entry.queuePosition}><div className="queue-item-top"><LevelBoxes level={entry.finishedLevel} /><span>#{entry.queuePosition + 1}</span></div><strong>{skillName(entry.skillId)}</strong><div className="queue-item-meta"><span>Target {entry.finishedLevel}/5</span><span>{formatRemainingMillis(entry.remainingMillis)}</span></div><small>{queueProgress(entry)}</small><time dateTime={typeof entry.finishDate === 'string' ? entry.finishDate : undefined}>{formatDate(entry.finishDate)}</time></article>)}</div> : <p className="skills-empty">The latest ESI snapshot reports an empty queue.</p> : <div className="skills-queue-unavailable"><strong>{scopeStatus === 'not-granted' ? 'Queue scope not granted' : status === 'denied-scope' ? 'Queue request denied' : status === 'unavailable' ? 'Queue unavailable' : status === 'error' ? 'Queue sync failed' : 'Queue status unknown'}</strong><p>No training order or ETA is inferred. The queue remains read-only and optional.</p><small>Scope status: {scopeStatusLabel(scopeStatus)}. {scopeStatus === 'not-granted' ? 'Reauthorize EVE, then sync again.' : scopeStatus === 'granted' ? 'The scope is granted; this snapshot did not return queue data.' : 'The app cannot determine the granted scope from this snapshot.'}</small></div>}
     <div className="skills-rail-footer"><span>Queue total</span><strong>{status === 'available' ? queue.length : 'Unknown'}</strong></div>
   </aside>
 }

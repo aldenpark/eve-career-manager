@@ -29,7 +29,7 @@
     "test:script": "node apps/script/Code.test.mjs",
     "test:sync": "node packages/domain/eve-sync.test.mjs",
     "test:date": "node packages/domain/date-value.test.mjs",
-    "test:queue": "node packages/domain/character-queue.test.mjs",
+    "test:queue": "node packages/domain/character-queue.test.mjs && node packages/domain/character-queue-view.test.mjs",
     "test:readiness": "node packages/domain/skill-readiness.test.mjs",
     "test:skill-plans": "node packages/domain/skill-plans.test.mjs",
     "test:skill-graph": "node packages/domain/skill-graph.test.mjs",

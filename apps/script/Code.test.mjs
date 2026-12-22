@@ -6,6 +6,7 @@ const source = await readFile(new URL('./Code.js', import.meta.url), 'utf8')
 const verifyCalls = []
 const revokeCalls = []
 const refreshCalls = []
+const firestoreCalls = []
 const scriptCacheValues = new Map()
 const scriptPropertyValues = {}
 let verifyStatus = 200
@@ -15,6 +16,10 @@ let refreshBody = { access_token: 'access-token', refresh_token: 'rotated-refres
 const context = {
   UrlFetchApp: {
     fetch(url, options) {
+      if (url.startsWith('https://firestore.googleapis.com/')) {
+        firestoreCalls.push({ url, options })
+        return { getResponseCode: () => 200, getContentText: () => '' }
+      }
       if (url === 'https://login.eveonline.com/v2/oauth/revoke') {
         revokeCalls.push({ url, options })
         return { getResponseCode: () => revokeStatus }
@@ -66,6 +71,7 @@ const context = {
   console: { log() {}, error() {} },
 }
 vm.runInNewContext(source, context)
+context.ScriptApp = { getOAuthToken: () => 'synthetic-google-token' }
 
 assert.equal(context.skillsAreValid_([{ skill_id: 3330, trained_skill_level: 4, active_skill_level: 3, skillpoints_in_skill: 123456 }]), true)
 assert.equal(context.skillsAreValid_([{ skill_id: 3330, trained_skill_level: 6, active_skill_level: 3, skillpoints_in_skill: 123456 }]), false)
@@ -107,6 +113,18 @@ assert.deepEqual(JSON.parse(JSON.stringify(context.syncMetadataFields_('failed',
   lastSyncAttemptAt: { timestampValue: '2026-12-21T20:00:00.000Z' },
   lastSyncStatus: { stringValue: 'failed' },
 })
+Object.assign(scriptPropertyValues, { FIREBASE_PROJECT_ID: 'eve-career-manager', OWNER_UID: 'owner-uid' })
+context.writeCharacterSyncFailure_('2115345306', '2026-12-21T20:00:00.000Z')
+const failureWrite = firestoreCalls.at(-1)
+assert.match(failureWrite.url, /owners\/owner-uid\/characters\/2115345306\?currentDocument\.exists=true/)
+assert.match(failureWrite.url, /updateMask\.fieldPaths=lastSyncAttemptAt&updateMask\.fieldPaths=lastSyncStatus/)
+assert.deepEqual(JSON.parse(failureWrite.options.payload), { fields: {
+  lastSyncAttemptAt: { timestampValue: '2026-12-21T20:00:00.000Z' },
+  lastSyncStatus: { stringValue: 'failed' },
+} })
+assert.equal(JSON.parse(failureWrite.options.payload).fields.latestRevision, undefined)
+delete scriptPropertyValues.FIREBASE_PROJECT_ID
+delete scriptPropertyValues.OWNER_UID
 assert.throws(() => context.syncMetadataFields_('partial', '2026-12-21T20:00:00.000Z'), /Invalid sync status/)
 assert.equal(context.normalizeCharacterId_('2115345306'), '2115345306')
 assert.equal(context.eveRefreshTokenKey_('2115345306'), 'EVE_REFRESH_TOKEN_2115345306')
