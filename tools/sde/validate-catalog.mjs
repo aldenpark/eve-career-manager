@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
+// Keep this validator offline and deterministic: the networked pinned-release
+// check is separate so ordinary unit tests never depend on SDE availability.
 const manifest = JSON.parse(await readFile('data/sde/manifest.json', 'utf8'))
 const catalog = JSON.parse(await readFile('data/generated/ship-catalog.json', 'utf8'))
 
