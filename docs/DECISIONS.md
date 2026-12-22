@@ -42,6 +42,7 @@ Status: Phase 0 research complete on 2026-12-20. Owner-approved Spark, Apps Scri
 | D33 | Keep Module Browser deep links public and character-independent | implemented 2026-12-22; `moduleQ`, `moduleGroup`, `moduleTech` and `moduleMeta` serialize only public SDE choices, while `onlyUsable` stays browser-local because it depends on private active ESI levels |
 | D34 | Keep Ship Tree faction deep links public and SDE-validated | implemented 2026-12-22; `treeFaction` restores only a numeric faction ID present in the pinned SDE Ship Tree layouts, preserves other URL state, and does not claim the exact in-game branch/order graph |
 | D38 | Make Docs/Sheets imports deterministic and source-safe before adding Google service calls | implemented locally 2026-12-22; schema version 1 defines stable keys and generated/editable tab boundaries, rejects unknown tabs/duplicate keys/unsafe URLs/private-looking fields, and produces a reorder-independent revision; Apps Script Drive/Sheets wiring and private-folder verification remain separate owner-session work |
+| D39 | Detect SDE drift without overwriting the pinned release | implemented locally 2026-12-22; the update check fetches the official latest manifest, compares selected release/table metadata, reports a machine-readable/text diff and exits with update status while leaving `data/sde/manifest.json` unchanged; import/release remains manual and reversible |
 
 ## Open research decisions (record ADRs and exact evidence)
 | Question | Options / test | Impact |
