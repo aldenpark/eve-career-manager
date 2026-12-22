@@ -28,9 +28,9 @@ This checklist is for the personal Firebase Spark deployment. It does not enable
 
 ## Recovery boundary on Spark
 
-Firebase managed Firestore backups, point-in-time recovery and managed export/restore are not part of this Spark plan. This repository therefore makes no claim of an automatic production database backup. The current recovery guarantee is limited to retaining the last successful per-character snapshot and versioning public generated releases in Git.
+Firebase managed Firestore backups, point-in-time recovery and managed export/restore are not part of this Spark plan. This repository therefore makes no claim of an automatic production database backup. The current recovery guarantee is limited to retaining the last successful per-character snapshot, versioning public generated releases in Git, and providing a bounded owner-only JSON backup for personal fits and skill plans.
 
-An owner-approved private Firestore export/import tool is still required before claiming full private-data disaster recovery. Any such tool must use an allowlisted owner path, keep exports private, avoid credentials in files or logs, and include a dry-run plus restore verification. It must not attach billing as a workaround.
+The Characters page's personal-library backup exports and restores only allowlisted fits and personal skill plans. Restore overwrites matching document IDs and retains records absent from the file; it never includes character snapshots, EVE tokens, queue data or official plans. This is not full private-data disaster recovery. Managed Firestore backups, PITR and full private export/import remain unavailable on Spark.
 
 ## Release evidence
 
