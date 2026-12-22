@@ -1,6 +1,6 @@
 # GitHub quality and security gate
 
-The repository now has one GitHub Actions workflow at `.github/workflows/quality-security.yml` and a Dependabot configuration at `.github/dependabot.yml`.
+The repository has GitHub Actions workflows for quality/security, production deployment, and a read-only weekly SDE update check, plus a Dependabot configuration at `.github/dependabot.yml`.
 
 ## What runs
 
@@ -10,6 +10,7 @@ The repository now has one GitHub Actions workflow at `.github/workflows/quality
 - CodeQL analyzes JavaScript/TypeScript and GitHub Actions workflow code for vulnerabilities and code-quality findings when the repository is public or has the applicable GitHub Code Security entitlement. It is gated by repository visibility so a private Free repository skips unsupported hosted analysis.
 - Pull requests run GitHub Dependency Review and fail when a changed dependency has a high or critical vulnerability.
 - Dependabot checks npm and GitHub Actions dependencies weekly. Minor and patch updates are grouped; major updates remain separate reviewable pull requests.
+- `.github/workflows/sde-update-check.yml` compares the pinned manifest with CCP's current SDE release on a weekly schedule or manual dispatch. A mismatch is an update signal only; it does not import data, commit changes, open a pull request, deploy, or attach billing.
 
 The workflow uses least-privilege permissions and pins GitHub Actions to full release commit SHAs. Dependabot updates the SHA and release comment together.
 
