@@ -1,0 +1,21 @@
+# Fitting import boundary
+
+The app accepts no live EVE fitting write. The first fitting-library primitive is a pure parser for the EFT clipboard format described by [CCP's Fitting Formats guide](https://developers.eveonline.com/docs/guides/fitting/).
+
+## Supported now
+
+- `[Ship name, fitting name]` headers;
+- low, medium, high, rig, subsystem and service blocks;
+- `/offline` as preserved source metadata;
+- quantity suffixes such as `Mining Drone I x2` and `Tritanium x42`;
+- explicit `[Empty <name> slot]` markers;
+- user-entered provenance and warnings for incomplete or ambiguous input.
+
+The parser does not put raw fit text into public generated data, Firestore, Apps Script logs or fixtures containing private characters. It returns structured local data that a later fitting-library UI can validate against the pinned public module and ship catalogues.
+
+## Deliberate limits
+
+The EFT format can omit empty slot sections, and a single quantity block does not identify whether its contents are drones or cargo. The parser reports those cases as `partial` and keeps the rows in `unclassifiedItems`; it never guesses. A later resolver may use public SDE type IDs/names to classify items, but localization and duplicate names must remain explicit.
+
+This is not fit legality. Module-to-ship restrictions, charges, subsystem/mode rules, clone/account restrictions, rig size, capacitor behavior and full Dogma simulation remain separate checks. The existing read-only resource/structure validator continues to report `unknown` when source evidence is missing.
+
