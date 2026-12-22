@@ -16,6 +16,11 @@ assert.equal(withinLimits.structure.status, 'within-limits')
 assert.equal(withinLimits.structure.slots.high.used, 1)
 assert.equal(withinLimits.structure.hardpoints.turret.used, 1)
 
+const quantityFit = validateFitResources(ship, [{ ...completeModules[0], quantity: 2 }])
+assert.equal(quantityFit.resources.cpu.used, 50)
+assert.equal(quantityFit.structure.slots.high.used, 2)
+assert.equal(quantityFit.structure.hardpoints.turret.used, 2)
+
 const exceeded = validateFitResources(ship, [{ fitting: { cpuUsage: 101, powergridUsage: 1, calibrationCost: 1 }, slot: 'high', requiresTurretHardpoint: true, requiresLauncherHardpoint: false }, { fitting: { cpuUsage: 0, powergridUsage: 1, calibrationCost: 1 }, slot: 'high', requiresTurretHardpoint: false, requiresLauncherHardpoint: false }, { fitting: { cpuUsage: 0, powergridUsage: 1, calibrationCost: 1 }, slot: 'high', requiresTurretHardpoint: false, requiresLauncherHardpoint: false }])
 assert.equal(exceeded.status, 'exceeded')
 assert.equal(exceeded.resources.cpu.status, 'exceeded')
