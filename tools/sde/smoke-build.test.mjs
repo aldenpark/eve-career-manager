@@ -62,6 +62,7 @@ assert.match(bundle, /Numeric per-level values use the simple linear SDE project
 assert.match(bundle, /Module catalogue/)
 assert.match(bundle, /Only modules I can use/)
 assert.match(bundle, /Module fitting status is prerequisite-only, not fit validity/)
+assert.match(bundle, /Public module filters are shareable/)
 assert.match(bundle, /Personal plans are stored in this browser only/)
 assert.doesNotMatch(bundle, /Refresh character access/)
 assert.match(bundle, /EVE University Wiki/)

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { parseModuleFilterState, serializeModuleFilterState } from '../packages/domain/module-filter-state.mjs'
 import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResult, type ShipPrerequisite } from './ship-eligibility'
 import { filterModules } from './module-filter'
 
@@ -29,9 +30,10 @@ function moduleStatus(result: EligibilityResult): string {
 export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null }) {
   const [catalog, setCatalog] = useState<ModuleCatalog | null>(null)
   const [loadError, setLoadError] = useState('')
-  const [search, setSearch] = useState('')
-  const [group, setGroup] = useState('all')
-  const [tech, setTech] = useState('all')
+  const [initialFilters] = useState(() => parseModuleFilterState(window.location.search))
+  const [search, setSearch] = useState(initialFilters.search)
+  const [group, setGroup] = useState(initialFilters.group)
+  const [tech, setTech] = useState(initialFilters.tech)
   const [onlyUsable, setOnlyUsable] = useState(false)
 
   useEffect(() => {
@@ -46,6 +48,15 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
     return () => { cancelled = true }
   }, [])
 
+  useEffect(() => {
+    // Keep only public module filter keys in the URL. The usability toggle is
+    // character-dependent and must stay local to the current browser state.
+    const url = new URL(window.location.href)
+    for (const key of ['moduleQ', 'moduleGroup', 'moduleTech']) url.searchParams.delete(key)
+    for (const [key, value] of serializeModuleFilterState({ search, group, tech })) url.searchParams.set(key, value)
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+  }, [group, search, tech])
+
   const groups = useMemo(() => [...new Map((catalog?.modules ?? []).map((module) => [module.groupId, module.group])).entries()].sort((left, right) => left[1].localeCompare(right[1])), [catalog])
   const visible = useMemo(() => {
     if (!catalog) return []
@@ -54,7 +65,7 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
 
   return <section className="panel module-browser" aria-label="Module browser">
     <div className="section-heading"><div><p className="eyebrow">PUBLIC SDE FITTING DATA</p><h2>Module catalogue</h2></div><span className="source-pill">{catalog?.coverage ?? 'Loading pinned SDE…'}</span></div>
-    <p className="source-note">Module fitting status compares direct SDE skill prerequisites with the character’s active ESI levels. CPU, powergrid and calibration values are base module requirements. Slot restrictions, charges, ship restrictions, clone rules and full fit validation are not inferred.</p>
+    <p className="source-note">Module fitting status compares direct SDE skill prerequisites with the character’s active ESI levels. CPU, powergrid and calibration values are base module requirements. Public module filters are shareable; the character-dependent usability toggle stays local. Slot restrictions, charges, ship restrictions, clone rules and full fit validation are not inferred.</p>
     {loadError ? <p className="unknown-box">{loadError}</p> : !catalog ? <p className="source-note">Loading the pinned SDE module catalogue…</p> : <>
       <div className="filter-grid module-filters"><label>Search modules<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Afterburner, railgun, cloak…" /></label><label>Inventory group (SDE)<select value={group} onChange={(event) => setGroup(event.target.value)}><option value="all">All module groups</option>{groups.map(([id, name]) => <option value={id} key={id}>{name}</option>)}</select></label><label>Technology (SDE)<select value={tech} onChange={(event) => setTech(event.target.value)}><option value="all">All technology levels</option><option value="1">Tech I</option><option value="2">Tech II</option><option value="3">Tech III</option></select></label></div>
       <div className="eligibility-row"><label className="disabled-control"><input type="checkbox" checked={onlyUsable} disabled={!snapshot?.skills || snapshot.skillsStatus !== 'available'} onChange={(event) => setOnlyUsable(event.target.checked)} /> Only modules I can use</label><span>{snapshot?.skillsStatus === 'available' ? 'Uses active skill levels from the latest snapshot.' : 'Connect a complete character snapshot to evaluate module prerequisites.'}</span><span>{visible.length} matching modules</span></div>
