@@ -38,6 +38,8 @@ The same generated catalogue includes 513 published types from the SDE `Skill` c
 
 P2.3 evidence: the pinned release contains 52 official `shipTreeGroups`; 366 of the 430 published Ship-category records have `shipTreeGroupID`. The remaining 64 published special, limited, or otherwise unassigned records are retained with a null Ship Tree group and their normal SDE inventory group. The generated catalogue preserves both signals separately. This is an official SDE grouping index, not a claim that the SDE alone reproduces every visual branch or ordering of the in-game Ship Tree.
 
+The importer also generates `data/generated/module-catalog.json` from the same pinned release. It includes the 4,043 published types in the SDE `Module` category, direct `requiredSkill1..3` pairs, compact Dogma attributes/effects and the explicit `cpuUsage`, `powergridUsage` and `calibrationCost` fields. `Structure Module` is excluded. This is a fitting-data foundation only; module slot restrictions, fit validity, clone rules and full Dogma simulation remain unimplemented.
+
 P2.4 provides `npm run sde:validate` for release metadata and `npm run sde:validate-catalog` for generated referential-integrity, unique-ID, prerequisite-range and bonus-source checks. The importer writes both the browser pointer and a release-addressed copy under `data/generated/releases/<release>/`, so a later import does not remove the prior generated release. Re-running `npm run sde:import` twice against the same manifest produced the same SHA-256 output (`24ee0c11e9d2e3f179e7057c130fb5841e62850ecead1780191ae71a7cb63086`). Updating requires an intentional new manifest run and review; there is no automatic deployment.
 
 ## Generated ship catalogue and review fixture

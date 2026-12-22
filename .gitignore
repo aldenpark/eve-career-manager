@@ -36,6 +36,7 @@ exports/private/
 data/raw/
 data/generated/*
 !data/generated/ship-catalog.json
+!data/generated/module-catalog.json
 data/generated/releases/
 *.zip
 *.log

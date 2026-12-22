@@ -3,6 +3,7 @@ import { normalizeBonus, normalizeDogmaAttribute, normalizeDogmaAttributeDefinit
 
 const manifestPath = 'data/sde/manifest.json'
 const outputPath = 'data/generated/ship-catalog.json'
+const moduleOutputPath = 'data/generated/module-catalog.json'
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
 
 const requiredTables = [
@@ -52,12 +53,15 @@ for (const name of requiredTables) tables[name] = await fetchJsonl(name)
 const categoriesById = new Map(tables.categories.map((record) => [record.categoryID, record]))
 const shipCategory = tables.categories.find((record) => record.name?.en === 'Ship')
 if (!shipCategory) throw new Error('SDE has no published Ship category')
+const moduleCategory = tables.categories.find((record) => record.name?.en === 'Module')
+if (!moduleCategory) throw new Error('SDE has no published Module category')
 const skillCategory = tables.categories.find((record) => record.name?.en === 'Skill')
 if (!skillCategory) throw new Error('SDE has no published Skill category')
 
 const groupsById = new Map(tables.groups.map((record) => [record.groupID, record]))
 const typesById = new Map(tables.types.map((record) => [record.typeID, record]))
 const skillGroupIds = new Set(tables.groups.filter((record) => record.categoryID === skillCategory.categoryID && record.published === true).map((record) => record.groupID))
+const moduleGroupIds = new Set(tables.groups.filter((record) => record.categoryID === moduleCategory.categoryID && record.published === true).map((record) => record.groupID))
 const skillTypes = tables.types
   .filter((type) => skillGroupIds.has(type.groupID) && type.published === true && Boolean(type.name?.en))
 const skillNamesById = new Map(skillTypes.map((skill) => [skill.typeID, skill.name.en]))
@@ -94,6 +98,21 @@ function prerequisitesFor(type) {
     if (skillId == null || level == null) throw new Error(`Ship ${type.typeID} has an incomplete prerequisite pair ${index + 1}`)
     const skillName = skillNamesById.get(Number(skillId))
     if (!skillName) throw new Error(`Type ${type.typeID} references unknown published skill ${skillId}`)
+    return [{ skillId: Number(skillId), skillName, level: Number(level) }]
+  })
+}
+
+function modulePrerequisitesFor(type) {
+  const dogma = dogmaByTypeId.get(type.typeID)
+  if (!dogma) throw new Error(`Module ${type.typeID} has no typeDogma record`)
+  const attributes = new Map((dogma.dogmaAttributes ?? []).map((attribute) => [attribute.attributeID, attribute.value]))
+  return [0, 1, 2].flatMap((index) => {
+    const skillId = attributes.get(182 + index)
+    const level = attributes.get(277 + index)
+    if (skillId == null && level == null) return []
+    if (skillId == null || level == null) throw new Error(`Module ${type.typeID} has an incomplete prerequisite pair ${index + 1}`)
+    const skillName = skillNamesById.get(Number(skillId))
+    if (!skillName) throw new Error(`Module ${type.typeID} references unknown published skill ${skillId}`)
     return [{ skillId: Number(skillId), skillName, level: Number(level) }]
   })
 }
@@ -225,6 +244,37 @@ const ships = tables.types
   })
   .sort((left, right) => left.name.localeCompare(right.name) || left.typeId - right.typeId)
 
+// Modules stay in a separate catalogue so the public ship bundle does not
+// grow by thousands of records before a fitting UI is ready to consume them.
+const modules = tables.types
+  .filter((type) => type.published === true && moduleGroupIds.has(type.groupID) && Boolean(type.name?.en))
+  .map((type) => {
+    const group = groupsById.get(type.groupID)
+    const metaGroup = type.metaGroupID == null ? null : metaGroupsById.get(type.metaGroupID)
+    const attributes = attributesFor(type)
+    const fitting = {
+      cpuUsage: attributes['50'] ?? null,
+      powergridUsage: attributes['30'] ?? null,
+      calibrationCost: attributes['1132'] ?? null,
+    }
+    return {
+      typeId: type.typeID,
+      name: type.name.en,
+      description: localized(type, 'description') ?? '',
+      group: localized(group, 'name') ?? 'Unknown group',
+      groupId: type.groupID,
+      techLevel: type.techLevel ?? null,
+      metaGroup: localized(metaGroup, 'name'),
+      metaGroupId: type.metaGroupID ?? null,
+      marketGroupId: type.marketGroupID ?? null,
+      prerequisites: modulePrerequisitesFor(type),
+      attributes,
+      effects: effectsFor(type),
+      fitting,
+    }
+  })
+  .sort((left, right) => left.name.localeCompare(right.name) || left.typeId - right.typeId)
+
 const usedAttributeIds = new Set(ships.flatMap((ship) => Object.keys(ship.attributes).map(Number)))
 const usedEffectIds = new Set(ships.flatMap((ship) => ship.effects.map((effect) => effect.effectId)))
 const dogmaAttributeDefinitions = [...usedAttributeIds].map((attributeId) => {
@@ -262,9 +312,22 @@ const output = {
   ships,
 }
 
+const moduleOutput = {
+  status: 'verified-sde-module-catalog',
+  sdeRelease: manifest.release,
+  sdeBuild: manifest.buildNumber,
+  sdeReleaseDate: manifest.releaseDate,
+  sourceBase: `${manifest.source}${manifest.release}`,
+  coverage: `All ${modules.length} published records in the SDE Module category. Structure Module records are intentionally excluded.`,
+  limitation: 'Direct prerequisites and compact Dogma records are preserved for future fitting validation. Slot restrictions, fit structure, clone rules and full Dogma simulation are not inferred.',
+  modules,
+}
+
 const versionedOutputPath = `data/generated/releases/${manifest.release}/ship-catalog.json`
 await mkdir('data/generated/releases', { recursive: true })
 await mkdir(`data/generated/releases/${manifest.release}`, { recursive: true })
 await writeFile(outputPath, `${JSON.stringify(output, null, 2)}\n`)
 await writeFile(versionedOutputPath, `${JSON.stringify(output, null, 2)}\n`)
-console.log(`Generated ${ships.length} ships from SDE release ${manifest.release} (build ${manifest.buildNumber})`)
+await writeFile(moduleOutputPath, `${JSON.stringify(moduleOutput, null, 2)}\n`)
+await writeFile(`data/generated/releases/${manifest.release}/module-catalog.json`, `${JSON.stringify(moduleOutput, null, 2)}\n`)
+console.log(`Generated ${ships.length} ships and ${modules.length} modules from SDE release ${manifest.release} (build ${manifest.buildNumber})`)
