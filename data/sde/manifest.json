@@ -54,6 +54,11 @@
       "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/metaGroups.jsonl",
       "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/metaGroups.schema.json"
     },
+    "cloneGrades": {
+      "version": "01a3d005567376bfa80cd78f445e84a4c550160823b8624c92664c6459fd11d7",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/cloneGrades.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/cloneGrades.schema.json"
+    },
     "shipTreeElements": {
       "version": "5b9fc24bd1d344b3d95f1cf669f3802d0e0ad9adbf3bc5bb29ea64476e834909",
       "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/shipTreeElements.jsonl",

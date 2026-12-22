@@ -15,6 +15,17 @@ assert.equal(new Set(catalog.skills.map((skill) => skill.skillId)).size, catalog
 assert.equal(new Set(catalog.ships.map((ship) => ship.typeId)).size, catalog.ships.length)
 assert.ok(catalog.shipTreeFactions.length > 0)
 assert.ok(catalog.shipTreeGroups.length > 0)
+assert.equal(catalog.cloneGrades.length, 4)
+const cloneSkillIds = new Set(catalog.skills.map((skill) => skill.skillId))
+for (const grade of catalog.cloneGrades) {
+  assert.ok(Number.isInteger(grade.cloneGradeId), 'Clone grade has no integer ID')
+  assert.ok(grade.name, `Clone grade ${grade.cloneGradeId} has no name`)
+  assert.ok(Array.isArray(grade.skills), `Clone grade ${grade.cloneGradeId} skills are not an array`)
+  for (const skill of grade.skills) {
+    assert.ok(cloneSkillIds.has(skill.skillId), `Clone grade ${grade.cloneGradeId} references an unknown skill`)
+    assert.ok(Number.isInteger(skill.maxLevel) && skill.maxLevel >= 1 && skill.maxLevel <= 5, `Clone grade ${grade.cloneGradeId} has an invalid skill ceiling`)
+  }
+}
 assert.equal(catalog.communityRoleSource.id, 'eve-university-ship-type-quick-reference')
 assert.match(catalog.communityRoleSource.url, /^https:\/\//)
 

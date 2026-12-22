@@ -16,6 +16,3534 @@
   },
   "communityRoleCoverage": "Community role evidence is derived from explicit class and notes text in the pinned source page. It is not an official EVE career or SDE field.",
   "communityRoleRetrievedAt": "2026-12-20",
+  "cloneGradeSource": "https://developers.eveonline.com/docs/guides/staticdata/",
+  "cloneGradeNote": "Alpha clone skill ceilings are copied from the pinned SDE cloneGrades table. Account subscription state and non-skill restrictions remain unknown.",
+  "cloneGrades": [
+    {
+      "cloneGradeId": 1,
+      "name": "Alpha Caldari",
+      "skills": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3301,
+          "skillName": "Small Hybrid Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3302,
+          "skillName": "Small Projectile Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3303,
+          "skillName": "Small Energy Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3304,
+          "skillName": "Medium Hybrid Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3305,
+          "skillName": "Medium Projectile Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3306,
+          "skillName": "Medium Energy Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3307,
+          "skillName": "Large Hybrid Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3308,
+          "skillName": "Large Projectile Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3309,
+          "skillName": "Large Energy Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3310,
+          "skillName": "Rapid Firing",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3315,
+          "skillName": "Surgical Strike",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3316,
+          "skillName": "Controlled Bursts",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3317,
+          "skillName": "Trajectory Analysis",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3318,
+          "skillName": "Weapon Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3320,
+          "skillName": "Rockets",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3321,
+          "skillName": "Light Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3324,
+          "skillName": "Heavy Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3325,
+          "skillName": "Torpedoes",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3326,
+          "skillName": "Cruise Missiles",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3328,
+          "skillName": "Gallente Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3329,
+          "skillName": "Minmatar Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3330,
+          "skillName": "Caldari Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3331,
+          "skillName": "Amarr Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3332,
+          "skillName": "Gallente Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3333,
+          "skillName": "Minmatar Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3334,
+          "skillName": "Caldari Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3335,
+          "skillName": "Amarr Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3336,
+          "skillName": "Gallente Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3337,
+          "skillName": "Minmatar Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3338,
+          "skillName": "Caldari Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3339,
+          "skillName": "Amarr Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3340,
+          "skillName": "Gallente Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3341,
+          "skillName": "Minmatar Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3342,
+          "skillName": "Caldari Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3343,
+          "skillName": "Amarr Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3356,
+          "skillName": "Negotiation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3357,
+          "skillName": "Diplomacy",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3359,
+          "skillName": "Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3361,
+          "skillName": "Criminal Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3363,
+          "skillName": "Corporation Management",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3385,
+          "skillName": "Reprocessing",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3387,
+          "skillName": "Mass Production",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3393,
+          "skillName": "Repair Systems",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3405,
+          "skillName": "Biology",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3411,
+          "skillName": "Cybernetics",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3412,
+          "skillName": "Astrometrics",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3417,
+          "skillName": "Capacitor Systems Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3418,
+          "skillName": "Capacitor Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3419,
+          "skillName": "Shield Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3420,
+          "skillName": "Tactical Shield Manipulation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3421,
+          "skillName": "Energy Pulse Weapons",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3422,
+          "skillName": "Shield Emission Systems",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3423,
+          "skillName": "Capacitor Emission Systems",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3424,
+          "skillName": "Energy Grid Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3425,
+          "skillName": "Shield Upgrades",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3427,
+          "skillName": "Electronic Warfare",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3428,
+          "skillName": "Long Range Targeting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3429,
+          "skillName": "Target Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3431,
+          "skillName": "Signature Analysis",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3432,
+          "skillName": "Electronics Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3433,
+          "skillName": "Sensor Linking",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3434,
+          "skillName": "Weapon Disruption",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3435,
+          "skillName": "Propulsion Jamming",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3437,
+          "skillName": "Drone Avionics",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3439,
+          "skillName": "Repair Drone Operation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3441,
+          "skillName": "Heavy Drone Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3446,
+          "skillName": "Broker Relations",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3450,
+          "skillName": "Afterburner",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3452,
+          "skillName": "Acceleration Control",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3453,
+          "skillName": "Evasive Maneuvering",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3454,
+          "skillName": "High Speed Maneuvering",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3455,
+          "skillName": "Warp Drive Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3551,
+          "skillName": "Survey",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3893,
+          "skillName": "Mining Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3894,
+          "skillName": "Distribution Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3895,
+          "skillName": "Security Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 11082,
+          "skillName": "Small Railgun Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11083,
+          "skillName": "Small Beam Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11084,
+          "skillName": "Small Autocannon Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11207,
+          "skillName": "Advanced Weapon Upgrades",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11566,
+          "skillName": "Thermal Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 12201,
+          "skillName": "Small Artillery Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12202,
+          "skillName": "Medium Artillery Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12204,
+          "skillName": "Medium Beam Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12206,
+          "skillName": "Medium Railgun Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12208,
+          "skillName": "Medium Autocannon Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12210,
+          "skillName": "Small Blaster Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12211,
+          "skillName": "Medium Blaster Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12213,
+          "skillName": "Small Pulse Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12214,
+          "skillName": "Medium Pulse Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12305,
+          "skillName": "Drone Navigation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 12365,
+          "skillName": "EM Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12366,
+          "skillName": "Kinetic Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12367,
+          "skillName": "Explosive Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12441,
+          "skillName": "Missile Bombardment",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 12442,
+          "skillName": "Missile Projection",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12484,
+          "skillName": "Amarr Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12485,
+          "skillName": "Minmatar Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12486,
+          "skillName": "Gallente Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12487,
+          "skillName": "Caldari Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 13278,
+          "skillName": "Archaeology",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 16069,
+          "skillName": "Remote Armor Repair Systems",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 16598,
+          "skillName": "Marketing",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 19921,
+          "skillName": "Target Painting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20209,
+          "skillName": "Rocket Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20210,
+          "skillName": "Light Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20211,
+          "skillName": "Heavy Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20312,
+          "skillName": "Guided Missile Precision",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20314,
+          "skillName": "Target Navigation Prediction",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20315,
+          "skillName": "Warhead Upgrades",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 21059,
+          "skillName": "Shield Compensation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 21071,
+          "skillName": "Rapid Launch",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 21718,
+          "skillName": "Hacking",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 22578,
+          "skillName": "Mining Upgrades",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 22806,
+          "skillName": "EM Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22807,
+          "skillName": "Explosive Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22808,
+          "skillName": "Kinetic Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22809,
+          "skillName": "Thermal Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 23606,
+          "skillName": "Drone Sharpshooting",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 23618,
+          "skillName": "Drone Durability",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 24241,
+          "skillName": "Light Drone Operation",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 24242,
+          "skillName": "Infomorph Psychology",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 25544,
+          "skillName": "Gas Cloud Harvesting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 25718,
+          "skillName": "Heavy Assault Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 25719,
+          "skillName": "Heavy Assault Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 25739,
+          "skillName": "Astrometric Rangefinding",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 25811,
+          "skillName": "Astrometric Acquisition",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 25863,
+          "skillName": "Salvaging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26253,
+          "skillName": "Armor Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26254,
+          "skillName": "Astronautics Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26255,
+          "skillName": "Drones Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26256,
+          "skillName": "Electronic Superiority Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26257,
+          "skillName": "Projectile Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26258,
+          "skillName": "Energy Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26259,
+          "skillName": "Hybrid Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26260,
+          "skillName": "Launcher Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26261,
+          "skillName": "Shield Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 27902,
+          "skillName": "Remote Hull Repair Systems",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 28164,
+          "skillName": "Thermodynamics",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 32918,
+          "skillName": "Mining Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33078,
+          "skillName": "Armor Layering",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 33091,
+          "skillName": "Amarr Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33092,
+          "skillName": "Caldari Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33093,
+          "skillName": "Gallente Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33094,
+          "skillName": "Minmatar Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33095,
+          "skillName": "Amarr Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33096,
+          "skillName": "Caldari Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33097,
+          "skillName": "Gallente Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33098,
+          "skillName": "Minmatar Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33699,
+          "skillName": "Medium Drone Operation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 45746,
+          "skillName": "Reactions",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 89241,
+          "skillName": "Mining Destroyer",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 90727,
+          "skillName": "Mining Precision",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 91017,
+          "skillName": "Freelancing",
+          "maxLevel": 2
+        }
+      ]
+    },
+    {
+      "cloneGradeId": 2,
+      "name": "Alpha Minmatar",
+      "skills": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3301,
+          "skillName": "Small Hybrid Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3302,
+          "skillName": "Small Projectile Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3303,
+          "skillName": "Small Energy Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3304,
+          "skillName": "Medium Hybrid Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3305,
+          "skillName": "Medium Projectile Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3306,
+          "skillName": "Medium Energy Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3307,
+          "skillName": "Large Hybrid Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3308,
+          "skillName": "Large Projectile Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3309,
+          "skillName": "Large Energy Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3310,
+          "skillName": "Rapid Firing",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3315,
+          "skillName": "Surgical Strike",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3316,
+          "skillName": "Controlled Bursts",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3317,
+          "skillName": "Trajectory Analysis",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3318,
+          "skillName": "Weapon Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3320,
+          "skillName": "Rockets",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3321,
+          "skillName": "Light Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3324,
+          "skillName": "Heavy Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3325,
+          "skillName": "Torpedoes",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3326,
+          "skillName": "Cruise Missiles",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3328,
+          "skillName": "Gallente Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3329,
+          "skillName": "Minmatar Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3330,
+          "skillName": "Caldari Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3331,
+          "skillName": "Amarr Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3332,
+          "skillName": "Gallente Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3333,
+          "skillName": "Minmatar Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3334,
+          "skillName": "Caldari Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3335,
+          "skillName": "Amarr Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3336,
+          "skillName": "Gallente Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3337,
+          "skillName": "Minmatar Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3338,
+          "skillName": "Caldari Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3339,
+          "skillName": "Amarr Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3340,
+          "skillName": "Gallente Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3341,
+          "skillName": "Minmatar Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3342,
+          "skillName": "Caldari Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3343,
+          "skillName": "Amarr Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3356,
+          "skillName": "Negotiation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3357,
+          "skillName": "Diplomacy",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3359,
+          "skillName": "Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3361,
+          "skillName": "Criminal Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3363,
+          "skillName": "Corporation Management",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3385,
+          "skillName": "Reprocessing",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3387,
+          "skillName": "Mass Production",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3393,
+          "skillName": "Repair Systems",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3405,
+          "skillName": "Biology",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3411,
+          "skillName": "Cybernetics",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3412,
+          "skillName": "Astrometrics",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3417,
+          "skillName": "Capacitor Systems Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3418,
+          "skillName": "Capacitor Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3419,
+          "skillName": "Shield Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3420,
+          "skillName": "Tactical Shield Manipulation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3421,
+          "skillName": "Energy Pulse Weapons",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3422,
+          "skillName": "Shield Emission Systems",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3423,
+          "skillName": "Capacitor Emission Systems",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3424,
+          "skillName": "Energy Grid Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3425,
+          "skillName": "Shield Upgrades",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3427,
+          "skillName": "Electronic Warfare",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3428,
+          "skillName": "Long Range Targeting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3429,
+          "skillName": "Target Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3431,
+          "skillName": "Signature Analysis",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3432,
+          "skillName": "Electronics Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3433,
+          "skillName": "Sensor Linking",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3434,
+          "skillName": "Weapon Disruption",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3435,
+          "skillName": "Propulsion Jamming",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3437,
+          "skillName": "Drone Avionics",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3439,
+          "skillName": "Repair Drone Operation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3441,
+          "skillName": "Heavy Drone Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3446,
+          "skillName": "Broker Relations",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3450,
+          "skillName": "Afterburner",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3452,
+          "skillName": "Acceleration Control",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3453,
+          "skillName": "Evasive Maneuvering",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3454,
+          "skillName": "High Speed Maneuvering",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3455,
+          "skillName": "Warp Drive Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3551,
+          "skillName": "Survey",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3893,
+          "skillName": "Mining Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3894,
+          "skillName": "Distribution Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3895,
+          "skillName": "Security Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 11082,
+          "skillName": "Small Railgun Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11083,
+          "skillName": "Small Beam Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11084,
+          "skillName": "Small Autocannon Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11207,
+          "skillName": "Advanced Weapon Upgrades",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11566,
+          "skillName": "Thermal Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 12201,
+          "skillName": "Small Artillery Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12202,
+          "skillName": "Medium Artillery Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12204,
+          "skillName": "Medium Beam Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12206,
+          "skillName": "Medium Railgun Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12208,
+          "skillName": "Medium Autocannon Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12210,
+          "skillName": "Small Blaster Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12211,
+          "skillName": "Medium Blaster Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12213,
+          "skillName": "Small Pulse Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12214,
+          "skillName": "Medium Pulse Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12305,
+          "skillName": "Drone Navigation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 12365,
+          "skillName": "EM Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12366,
+          "skillName": "Kinetic Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12367,
+          "skillName": "Explosive Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12441,
+          "skillName": "Missile Bombardment",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 12442,
+          "skillName": "Missile Projection",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12484,
+          "skillName": "Amarr Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12485,
+          "skillName": "Minmatar Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12486,
+          "skillName": "Gallente Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12487,
+          "skillName": "Caldari Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 13278,
+          "skillName": "Archaeology",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 16069,
+          "skillName": "Remote Armor Repair Systems",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 16598,
+          "skillName": "Marketing",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 19921,
+          "skillName": "Target Painting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20209,
+          "skillName": "Rocket Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20210,
+          "skillName": "Light Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20211,
+          "skillName": "Heavy Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20312,
+          "skillName": "Guided Missile Precision",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20314,
+          "skillName": "Target Navigation Prediction",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20315,
+          "skillName": "Warhead Upgrades",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 21059,
+          "skillName": "Shield Compensation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 21071,
+          "skillName": "Rapid Launch",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 21718,
+          "skillName": "Hacking",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 22578,
+          "skillName": "Mining Upgrades",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 22806,
+          "skillName": "EM Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22807,
+          "skillName": "Explosive Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22808,
+          "skillName": "Kinetic Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22809,
+          "skillName": "Thermal Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 23606,
+          "skillName": "Drone Sharpshooting",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 23618,
+          "skillName": "Drone Durability",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 24241,
+          "skillName": "Light Drone Operation",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 24242,
+          "skillName": "Infomorph Psychology",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 25544,
+          "skillName": "Gas Cloud Harvesting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 25718,
+          "skillName": "Heavy Assault Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 25719,
+          "skillName": "Heavy Assault Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 25739,
+          "skillName": "Astrometric Rangefinding",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 25811,
+          "skillName": "Astrometric Acquisition",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 25863,
+          "skillName": "Salvaging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26253,
+          "skillName": "Armor Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26254,
+          "skillName": "Astronautics Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26255,
+          "skillName": "Drones Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26256,
+          "skillName": "Electronic Superiority Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26257,
+          "skillName": "Projectile Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26258,
+          "skillName": "Energy Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26259,
+          "skillName": "Hybrid Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26260,
+          "skillName": "Launcher Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26261,
+          "skillName": "Shield Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 27902,
+          "skillName": "Remote Hull Repair Systems",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 28164,
+          "skillName": "Thermodynamics",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 32918,
+          "skillName": "Mining Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33078,
+          "skillName": "Armor Layering",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 33091,
+          "skillName": "Amarr Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33092,
+          "skillName": "Caldari Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33093,
+          "skillName": "Gallente Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33094,
+          "skillName": "Minmatar Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33095,
+          "skillName": "Amarr Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33096,
+          "skillName": "Caldari Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33097,
+          "skillName": "Gallente Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33098,
+          "skillName": "Minmatar Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33699,
+          "skillName": "Medium Drone Operation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 45746,
+          "skillName": "Reactions",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 89241,
+          "skillName": "Mining Destroyer",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 90727,
+          "skillName": "Mining Precision",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 91017,
+          "skillName": "Freelancing",
+          "maxLevel": 2
+        }
+      ]
+    },
+    {
+      "cloneGradeId": 4,
+      "name": "Alpha Amarr",
+      "skills": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3301,
+          "skillName": "Small Hybrid Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3302,
+          "skillName": "Small Projectile Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3303,
+          "skillName": "Small Energy Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3304,
+          "skillName": "Medium Hybrid Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3305,
+          "skillName": "Medium Projectile Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3306,
+          "skillName": "Medium Energy Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3307,
+          "skillName": "Large Hybrid Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3308,
+          "skillName": "Large Projectile Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3309,
+          "skillName": "Large Energy Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3310,
+          "skillName": "Rapid Firing",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3315,
+          "skillName": "Surgical Strike",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3316,
+          "skillName": "Controlled Bursts",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3317,
+          "skillName": "Trajectory Analysis",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3318,
+          "skillName": "Weapon Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3320,
+          "skillName": "Rockets",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3321,
+          "skillName": "Light Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3324,
+          "skillName": "Heavy Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3325,
+          "skillName": "Torpedoes",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3326,
+          "skillName": "Cruise Missiles",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3328,
+          "skillName": "Gallente Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3329,
+          "skillName": "Minmatar Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3330,
+          "skillName": "Caldari Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3331,
+          "skillName": "Amarr Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3332,
+          "skillName": "Gallente Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3333,
+          "skillName": "Minmatar Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3334,
+          "skillName": "Caldari Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3335,
+          "skillName": "Amarr Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3336,
+          "skillName": "Gallente Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3337,
+          "skillName": "Minmatar Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3338,
+          "skillName": "Caldari Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3339,
+          "skillName": "Amarr Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3340,
+          "skillName": "Gallente Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3341,
+          "skillName": "Minmatar Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3342,
+          "skillName": "Caldari Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3343,
+          "skillName": "Amarr Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3356,
+          "skillName": "Negotiation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3357,
+          "skillName": "Diplomacy",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3359,
+          "skillName": "Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3361,
+          "skillName": "Criminal Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3363,
+          "skillName": "Corporation Management",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3385,
+          "skillName": "Reprocessing",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3387,
+          "skillName": "Mass Production",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3393,
+          "skillName": "Repair Systems",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3405,
+          "skillName": "Biology",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3411,
+          "skillName": "Cybernetics",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3412,
+          "skillName": "Astrometrics",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3417,
+          "skillName": "Capacitor Systems Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3418,
+          "skillName": "Capacitor Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3419,
+          "skillName": "Shield Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3420,
+          "skillName": "Tactical Shield Manipulation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3421,
+          "skillName": "Energy Pulse Weapons",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3422,
+          "skillName": "Shield Emission Systems",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3423,
+          "skillName": "Capacitor Emission Systems",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3424,
+          "skillName": "Energy Grid Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3425,
+          "skillName": "Shield Upgrades",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3427,
+          "skillName": "Electronic Warfare",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3428,
+          "skillName": "Long Range Targeting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3429,
+          "skillName": "Target Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3431,
+          "skillName": "Signature Analysis",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3432,
+          "skillName": "Electronics Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3433,
+          "skillName": "Sensor Linking",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3434,
+          "skillName": "Weapon Disruption",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3435,
+          "skillName": "Propulsion Jamming",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3437,
+          "skillName": "Drone Avionics",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3439,
+          "skillName": "Repair Drone Operation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3441,
+          "skillName": "Heavy Drone Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3446,
+          "skillName": "Broker Relations",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3450,
+          "skillName": "Afterburner",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3452,
+          "skillName": "Acceleration Control",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3453,
+          "skillName": "Evasive Maneuvering",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3454,
+          "skillName": "High Speed Maneuvering",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3455,
+          "skillName": "Warp Drive Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3551,
+          "skillName": "Survey",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3893,
+          "skillName": "Mining Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3894,
+          "skillName": "Distribution Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3895,
+          "skillName": "Security Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 11082,
+          "skillName": "Small Railgun Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11083,
+          "skillName": "Small Beam Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11084,
+          "skillName": "Small Autocannon Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11207,
+          "skillName": "Advanced Weapon Upgrades",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11566,
+          "skillName": "Thermal Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 12201,
+          "skillName": "Small Artillery Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12202,
+          "skillName": "Medium Artillery Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12204,
+          "skillName": "Medium Beam Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12206,
+          "skillName": "Medium Railgun Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12208,
+          "skillName": "Medium Autocannon Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12210,
+          "skillName": "Small Blaster Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12211,
+          "skillName": "Medium Blaster Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12213,
+          "skillName": "Small Pulse Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12214,
+          "skillName": "Medium Pulse Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12305,
+          "skillName": "Drone Navigation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 12365,
+          "skillName": "EM Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12366,
+          "skillName": "Kinetic Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12367,
+          "skillName": "Explosive Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12441,
+          "skillName": "Missile Bombardment",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 12442,
+          "skillName": "Missile Projection",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12484,
+          "skillName": "Amarr Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12485,
+          "skillName": "Minmatar Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12486,
+          "skillName": "Gallente Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12487,
+          "skillName": "Caldari Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 13278,
+          "skillName": "Archaeology",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 16069,
+          "skillName": "Remote Armor Repair Systems",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 16598,
+          "skillName": "Marketing",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 19921,
+          "skillName": "Target Painting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20209,
+          "skillName": "Rocket Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20210,
+          "skillName": "Light Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20211,
+          "skillName": "Heavy Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20312,
+          "skillName": "Guided Missile Precision",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20314,
+          "skillName": "Target Navigation Prediction",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20315,
+          "skillName": "Warhead Upgrades",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 21059,
+          "skillName": "Shield Compensation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 21071,
+          "skillName": "Rapid Launch",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 21718,
+          "skillName": "Hacking",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 22578,
+          "skillName": "Mining Upgrades",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 22806,
+          "skillName": "EM Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22807,
+          "skillName": "Explosive Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22808,
+          "skillName": "Kinetic Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22809,
+          "skillName": "Thermal Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 23606,
+          "skillName": "Drone Sharpshooting",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 23618,
+          "skillName": "Drone Durability",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 24241,
+          "skillName": "Light Drone Operation",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 24242,
+          "skillName": "Infomorph Psychology",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 25544,
+          "skillName": "Gas Cloud Harvesting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 25718,
+          "skillName": "Heavy Assault Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 25719,
+          "skillName": "Heavy Assault Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 25739,
+          "skillName": "Astrometric Rangefinding",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 25811,
+          "skillName": "Astrometric Acquisition",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 25863,
+          "skillName": "Salvaging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26253,
+          "skillName": "Armor Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26254,
+          "skillName": "Astronautics Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26255,
+          "skillName": "Drones Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26256,
+          "skillName": "Electronic Superiority Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26257,
+          "skillName": "Projectile Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26258,
+          "skillName": "Energy Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26259,
+          "skillName": "Hybrid Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26260,
+          "skillName": "Launcher Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26261,
+          "skillName": "Shield Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 27902,
+          "skillName": "Remote Hull Repair Systems",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 28164,
+          "skillName": "Thermodynamics",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 32918,
+          "skillName": "Mining Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33078,
+          "skillName": "Armor Layering",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 33091,
+          "skillName": "Amarr Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33092,
+          "skillName": "Caldari Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33093,
+          "skillName": "Gallente Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33094,
+          "skillName": "Minmatar Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33095,
+          "skillName": "Amarr Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33096,
+          "skillName": "Caldari Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33097,
+          "skillName": "Gallente Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33098,
+          "skillName": "Minmatar Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33699,
+          "skillName": "Medium Drone Operation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 45746,
+          "skillName": "Reactions",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 89241,
+          "skillName": "Mining Destroyer",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 90727,
+          "skillName": "Mining Precision",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 91017,
+          "skillName": "Freelancing",
+          "maxLevel": 2
+        }
+      ]
+    },
+    {
+      "cloneGradeId": 8,
+      "name": "Alpha Gallente",
+      "skills": [
+        {
+          "skillId": 3300,
+          "skillName": "Gunnery",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3301,
+          "skillName": "Small Hybrid Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3302,
+          "skillName": "Small Projectile Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3303,
+          "skillName": "Small Energy Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3304,
+          "skillName": "Medium Hybrid Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3305,
+          "skillName": "Medium Projectile Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3306,
+          "skillName": "Medium Energy Turret",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3307,
+          "skillName": "Large Hybrid Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3308,
+          "skillName": "Large Projectile Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3309,
+          "skillName": "Large Energy Turret",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3310,
+          "skillName": "Rapid Firing",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3311,
+          "skillName": "Sharpshooter",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3312,
+          "skillName": "Motion Prediction",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3315,
+          "skillName": "Surgical Strike",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3316,
+          "skillName": "Controlled Bursts",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3317,
+          "skillName": "Trajectory Analysis",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3318,
+          "skillName": "Weapon Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3319,
+          "skillName": "Missile Launcher Operation",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3320,
+          "skillName": "Rockets",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3321,
+          "skillName": "Light Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3324,
+          "skillName": "Heavy Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3325,
+          "skillName": "Torpedoes",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3326,
+          "skillName": "Cruise Missiles",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3327,
+          "skillName": "Spaceship Command",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3328,
+          "skillName": "Gallente Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3329,
+          "skillName": "Minmatar Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3330,
+          "skillName": "Caldari Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3331,
+          "skillName": "Amarr Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3332,
+          "skillName": "Gallente Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3333,
+          "skillName": "Minmatar Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3334,
+          "skillName": "Caldari Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3335,
+          "skillName": "Amarr Cruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3336,
+          "skillName": "Gallente Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3337,
+          "skillName": "Minmatar Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3338,
+          "skillName": "Caldari Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3339,
+          "skillName": "Amarr Battleship",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3340,
+          "skillName": "Gallente Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3341,
+          "skillName": "Minmatar Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3342,
+          "skillName": "Caldari Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3343,
+          "skillName": "Amarr Hauler",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3348,
+          "skillName": "Leadership",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3355,
+          "skillName": "Social",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3356,
+          "skillName": "Negotiation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3357,
+          "skillName": "Diplomacy",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3359,
+          "skillName": "Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3361,
+          "skillName": "Criminal Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3363,
+          "skillName": "Corporation Management",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 3380,
+          "skillName": "Industry",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3385,
+          "skillName": "Reprocessing",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3386,
+          "skillName": "Mining",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3387,
+          "skillName": "Mass Production",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3392,
+          "skillName": "Mechanics",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3393,
+          "skillName": "Repair Systems",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3394,
+          "skillName": "Hull Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3402,
+          "skillName": "Science",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3405,
+          "skillName": "Biology",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3411,
+          "skillName": "Cybernetics",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3412,
+          "skillName": "Astrometrics",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3413,
+          "skillName": "Power Grid Management",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3416,
+          "skillName": "Shield Operation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3417,
+          "skillName": "Capacitor Systems Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3418,
+          "skillName": "Capacitor Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3419,
+          "skillName": "Shield Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3420,
+          "skillName": "Tactical Shield Manipulation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3421,
+          "skillName": "Energy Pulse Weapons",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3422,
+          "skillName": "Shield Emission Systems",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3423,
+          "skillName": "Capacitor Emission Systems",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3424,
+          "skillName": "Energy Grid Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3425,
+          "skillName": "Shield Upgrades",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3426,
+          "skillName": "CPU Management",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3427,
+          "skillName": "Electronic Warfare",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3428,
+          "skillName": "Long Range Targeting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3429,
+          "skillName": "Target Management",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3431,
+          "skillName": "Signature Analysis",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3432,
+          "skillName": "Electronics Upgrades",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3433,
+          "skillName": "Sensor Linking",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3434,
+          "skillName": "Weapon Disruption",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3435,
+          "skillName": "Propulsion Jamming",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3436,
+          "skillName": "Drones",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 3437,
+          "skillName": "Drone Avionics",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3439,
+          "skillName": "Repair Drone Operation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3441,
+          "skillName": "Heavy Drone Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3442,
+          "skillName": "Drone Interfacing",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3443,
+          "skillName": "Trade",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3446,
+          "skillName": "Broker Relations",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3449,
+          "skillName": "Navigation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 3450,
+          "skillName": "Afterburner",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3452,
+          "skillName": "Acceleration Control",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3453,
+          "skillName": "Evasive Maneuvering",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3454,
+          "skillName": "High Speed Maneuvering",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3455,
+          "skillName": "Warp Drive Operation",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3551,
+          "skillName": "Survey",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 3893,
+          "skillName": "Mining Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3894,
+          "skillName": "Distribution Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 3895,
+          "skillName": "Security Connections",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 11082,
+          "skillName": "Small Railgun Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11083,
+          "skillName": "Small Beam Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11084,
+          "skillName": "Small Autocannon Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11207,
+          "skillName": "Advanced Weapon Upgrades",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 11566,
+          "skillName": "Thermal Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 11584,
+          "skillName": "Anchoring",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 12201,
+          "skillName": "Small Artillery Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12202,
+          "skillName": "Medium Artillery Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12204,
+          "skillName": "Medium Beam Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12206,
+          "skillName": "Medium Railgun Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12208,
+          "skillName": "Medium Autocannon Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12210,
+          "skillName": "Small Blaster Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12211,
+          "skillName": "Medium Blaster Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12213,
+          "skillName": "Small Pulse Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12214,
+          "skillName": "Medium Pulse Laser Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 12305,
+          "skillName": "Drone Navigation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 12365,
+          "skillName": "EM Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12366,
+          "skillName": "Kinetic Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12367,
+          "skillName": "Explosive Shield Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12441,
+          "skillName": "Missile Bombardment",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 12442,
+          "skillName": "Missile Projection",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12484,
+          "skillName": "Amarr Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12485,
+          "skillName": "Minmatar Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12486,
+          "skillName": "Gallente Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 12487,
+          "skillName": "Caldari Drone Specialization",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 13278,
+          "skillName": "Archaeology",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 16069,
+          "skillName": "Remote Armor Repair Systems",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 16598,
+          "skillName": "Marketing",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 19921,
+          "skillName": "Target Painting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20209,
+          "skillName": "Rocket Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20210,
+          "skillName": "Light Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20211,
+          "skillName": "Heavy Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20312,
+          "skillName": "Guided Missile Precision",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20314,
+          "skillName": "Target Navigation Prediction",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 20315,
+          "skillName": "Warhead Upgrades",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 21059,
+          "skillName": "Shield Compensation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 21071,
+          "skillName": "Rapid Launch",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 21718,
+          "skillName": "Hacking",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 22578,
+          "skillName": "Mining Upgrades",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 22806,
+          "skillName": "EM Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22807,
+          "skillName": "Explosive Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22808,
+          "skillName": "Kinetic Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 22809,
+          "skillName": "Thermal Armor Compensation",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 23606,
+          "skillName": "Drone Sharpshooting",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 23618,
+          "skillName": "Drone Durability",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 24241,
+          "skillName": "Light Drone Operation",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 24242,
+          "skillName": "Infomorph Psychology",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 25544,
+          "skillName": "Gas Cloud Harvesting",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 25718,
+          "skillName": "Heavy Assault Missile Specialization",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 25719,
+          "skillName": "Heavy Assault Missiles",
+          "maxLevel": 5
+        },
+        {
+          "skillId": 25739,
+          "skillName": "Astrometric Rangefinding",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 25811,
+          "skillName": "Astrometric Acquisition",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 25863,
+          "skillName": "Salvaging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26252,
+          "skillName": "Jury Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26253,
+          "skillName": "Armor Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26254,
+          "skillName": "Astronautics Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26255,
+          "skillName": "Drones Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26256,
+          "skillName": "Electronic Superiority Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26257,
+          "skillName": "Projectile Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26258,
+          "skillName": "Energy Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26259,
+          "skillName": "Hybrid Weapon Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26260,
+          "skillName": "Launcher Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 26261,
+          "skillName": "Shield Rigging",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 27902,
+          "skillName": "Remote Hull Repair Systems",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 28164,
+          "skillName": "Thermodynamics",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 32918,
+          "skillName": "Mining Frigate",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33078,
+          "skillName": "Armor Layering",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 33091,
+          "skillName": "Amarr Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33092,
+          "skillName": "Caldari Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33093,
+          "skillName": "Gallente Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33094,
+          "skillName": "Minmatar Destroyer",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33095,
+          "skillName": "Amarr Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33096,
+          "skillName": "Caldari Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33097,
+          "skillName": "Gallente Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33098,
+          "skillName": "Minmatar Battlecruiser",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 33699,
+          "skillName": "Medium Drone Operation",
+          "maxLevel": 4
+        },
+        {
+          "skillId": 45746,
+          "skillName": "Reactions",
+          "maxLevel": 1
+        },
+        {
+          "skillId": 89241,
+          "skillName": "Mining Destroyer",
+          "maxLevel": 2
+        },
+        {
+          "skillId": 90727,
+          "skillName": "Mining Precision",
+          "maxLevel": 3
+        },
+        {
+          "skillId": 91017,
+          "skillName": "Freelancing",
+          "maxLevel": 2
+        }
+      ]
+    }
+  ],
   "skills": [
     {
       "skillId": 60381,
