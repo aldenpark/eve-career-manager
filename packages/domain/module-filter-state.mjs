@@ -3,6 +3,7 @@ export const defaultModuleFilterState = {
   group: 'all',
   tech: 'all',
   meta: 'all',
+  cloneGrade: 'all',
 }
 
 /**
@@ -16,6 +17,7 @@ export function parseModuleFilterState(search = '') {
     group: params.get('moduleGroup') ?? defaultModuleFilterState.group,
     tech: params.get('moduleTech') ?? defaultModuleFilterState.tech,
     meta: params.get('moduleMeta') ?? defaultModuleFilterState.meta,
+    cloneGrade: params.get('moduleClone') ?? defaultModuleFilterState.cloneGrade,
   }
 }
 
@@ -25,5 +27,6 @@ export function serializeModuleFilterState(state) {
   if (state.group !== defaultModuleFilterState.group) params.set('moduleGroup', state.group)
   if (state.tech !== defaultModuleFilterState.tech) params.set('moduleTech', state.tech)
   if (state.meta !== defaultModuleFilterState.meta) params.set('moduleMeta', state.meta)
+  if (state.cloneGrade !== defaultModuleFilterState.cloneGrade) params.set('moduleClone', state.cloneGrade)
   return params
 }
