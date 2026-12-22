@@ -12,6 +12,7 @@ import { toggleShipComparisonSelection } from '../packages/domain/ship-compariso
 import { parseShipComparisonState, serializeShipComparisonState } from '../packages/domain/ship-comparison-state.mjs'
 import { projectShipBonus } from '../packages/domain/ship-bonus-projection.mjs'
 import { parseShipFilterState, serializeShipFilterState } from '../packages/domain/ship-filter-state.mjs'
+import { parseShipTreeState, serializeShipTreeState } from '../packages/domain/ship-tree-state.mjs'
 import { buildSkillReadiness } from '../packages/domain/skill-readiness.mjs'
 import { allShipTraits, buildSdeBonusRecords, getShipCharacteristicOptions, getShipCharacteristicValue, getShipFilterOptions, shipCharacteristicSpecs, shipHasCharacteristic, shipMatchesFilters } from '../packages/domain/ship-catalog'
 import { ModuleBrowser } from './module-browser'
@@ -445,8 +446,20 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
 }
 
 function ShipTree({ snapshot, onOpenShip }: { snapshot: CharacterSnapshot | null; onOpenShip: (shipId: number) => void }) {
-  const [factionId, setFactionId] = useState(() => shipTreeFactions[0]?.factionId ?? 0)
+  const [initialTreeState] = useState(() => parseShipTreeState(window.location.search))
+  const [factionId, setFactionId] = useState(() => {
+    const requestedFactionId = Number(initialTreeState.factionId)
+    return shipTreeFactions.some((entry) => entry.factionId === requestedFactionId) ? requestedFactionId : (shipTreeFactions[0]?.factionId ?? 0)
+  })
   const [selectedShipId, setSelectedShipId] = useState<number | null>(null)
+  useEffect(() => {
+    // Only the public SDE faction choice is shareable; character eligibility
+    // remains in the private snapshot and is never written to the URL.
+    const url = new URL(window.location.href)
+    url.searchParams.delete('treeFaction')
+    for (const [key, value] of serializeShipTreeState({ factionId: factionId > 0 ? String(factionId) : '' })) url.searchParams.set(key, value)
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+  }, [factionId])
   const faction = shipTreeFactions.find((entry) => entry.factionId === factionId) ?? shipTreeFactions[0]
   const factionShips = ships.filter((ship) => ship.factionId === faction?.factionId)
   const groupedShips = new Map<number | null, Ship[]>()
@@ -460,7 +473,7 @@ function ShipTree({ snapshot, onOpenShip }: { snapshot: CharacterSnapshot | null
   return <section className="panel ship-tree" aria-label="Ship Tree">
     <div className="section-heading"><div><p className="eyebrow">OFFICIAL SDE SHIP TREE DATA</p><h2>Ship Tree</h2></div><span className="source-pill">{shipTreeFactions.length} faction layouts · {shipTreeGroups.length} classes</span></div>
     <div className="tree-toolbar"><label>Faction (SDE)<select value={String(faction?.factionId ?? '')} onChange={(event) => { setFactionId(Number(event.target.value)); setSelectedShipId(null) }}>{shipTreeFactions.map((entry) => <option value={entry.factionId} key={entry.factionId}>{entry.name} ({ships.filter((ship) => ship.factionId === entry.factionId).length})</option>)}</select></label><div><span className="tree-toolbar-label">Faction characteristics</span><div className="tree-elements">{[...(faction?.elements ?? [])].sort((left, right) => left.position - right.position).map((element) => <span className="filter-chip" key={element.elementId}>{element.name}</span>)}</div></div></div>
-    <p className="source-note">{faction?.description || 'No SDE faction description is available.'} The lanes below group published Ship-category records by their SDE Ship Tree class. The SDE does not publish the complete in-game visual branch/order graph, so this view does not claim to reproduce that exact layout.</p>
+    <p className="source-note">{faction?.description || 'No SDE faction description is available.'} The lanes below group published Ship-category records by their SDE Ship Tree class. The selected faction is a public SDE choice; character eligibility remains private. The SDE does not publish the complete in-game visual branch/order graph, so this view does not claim to reproduce that exact layout.</p>
     <div className="tree-grid">{groups.map(([groupId, groupShips]) => { const group = groupId == null ? undefined : shipTreeGroups.find((entry) => entry.id === groupId); return <section className="tree-lane" key={String(groupId)}><div className="tree-lane-heading"><div><h3>{group?.name ?? 'Unassigned in SDE'}</h3><span>{group?.elements.map((element) => element.name).join(' · ') || 'No Ship Tree class join'}</span></div><b>{groupShips.length}</b></div><div className="tree-node-grid">{groupShips.sort((left, right) => left.name.localeCompare(right.name)).map((ship) => { const eligibility = evaluateShipEligibility(ship.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available'); return <button className={'tree-node ' + (selectedShipId === ship.typeId ? 'selected' : '')} type="button" key={ship.typeId} onClick={() => setSelectedShipId(ship.typeId)}><strong>{ship.name}</strong><span>{ship.group} · Tech {formatTechLevel(ship.techLevel)}</span><small>{allShipTraits(ship).slice(0, 2).map((trait) => formatTrait(trait)).join(' · ') || 'No SDE trait records'}</small><em className={eligibility.status}>{eligibility.status === 'eligible' ? 'Can fly' : eligibility.status === 'ineligible' ? 'Missing skills' : 'Eligibility unknown'}</em></button> })}</div></section> })}</div>
     {selectedShip && <aside className="tree-selection"><div><p className="eyebrow">SELECTED HULL</p><h3>{selectedShip.name}</h3><p>{selectedShip.faction} · {selectedShip.shipTreeGroup ?? selectedShip.group} · Tech {formatTechLevel(selectedShip.techLevel)}</p></div><button type="button" onClick={() => onOpenShip(selectedShip.typeId)}>Open ship details</button></aside>}
   </section>
