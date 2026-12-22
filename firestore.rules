@@ -33,6 +33,21 @@ service cloud.firestore {
         && request.resource.data.updatedAt is string;
     }
 
+    function validPersonalSkillPlan() {
+      return request.resource.data.keys().hasOnly([
+          'schemaVersion', 'name', 'createdAt', 'skills', 'source', 'sourceFormat'
+        ])
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && (request.resource.data.createdAt is string || request.resource.data.createdAt == null)
+        && request.resource.data.skills is list
+        && request.resource.data.skills.size() <= 200
+        && request.resource.data.source == 'user-entered'
+        && request.resource.data.sourceFormat == 'sde-skill-plan';
+    }
+
     match /owners/{uid} {
       allow read: if ownPath(uid);
       allow create, update: if ownPath(uid)
@@ -55,11 +70,17 @@ service cloud.firestore {
         allow delete: if ownPath(uid);
       }
 
+      match /plans/{planId} {
+        allow read: if ownPath(uid);
+        allow create, update: if ownPath(uid) && validPersonalSkillPlan();
+        allow delete: if ownPath(uid);
+      }
+
       match /{collection}/{documentId} {
         allow read: if ownPath(uid);
         allow create, update: if ownPath(uid)
-          && collection in ['plans', 'favorites'];
-        allow delete: if ownPath(uid) && collection in ['plans', 'favorites'];
+          && collection in ['favorites'];
+        allow delete: if ownPath(uid) && collection in ['favorites'];
       }
 
       match /{path=**} {
