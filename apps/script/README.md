@@ -19,7 +19,9 @@ Required proof before deployment:
 
 Status: the owner manually ran `writeSyntheticSnapshot()` and `deleteSyntheticSnapshot()` successfully on 2026-12-20 after reauthorizing the script. Browser readback through the deployed Rules also succeeded for `synthetic-test` on 2026-12-20. The owner-only web deployment was verified online: `?action=sync` refreshed EVE skills, wrote a versioned Firestore snapshot, and returned only aggregate sync metadata. The anonymous callback deployment remains separate.
 
-`doGet()` accepts only the one-time state/code callback, exchanges the code server-side, and returns a fixed completion message. It never returns tokens. The web-app executes as the owner and is anonymous only so EVE can redirect to it; invalid or expired state is rejected.
+`doGet()` accepts the one-time state/code callback and the owner-only management page, exchanges the code server-side, and returns fixed completion messages. It never returns tokens. The web-app executes as the owner and is anonymous only so EVE can redirect to it; invalid or expired state is rejected.
+
+The owner-only `doGet?action=manage` page renders a character-scoped disconnect form. The form uses a five-minute, one-use state stored in Script Cache and submits to `doPost()`; the POST revokes the selected refresh token through EVE's current revocation endpoint, deletes that token and its ESI cache/ETag state, and retains Firestore history for separate explicit deletion. `disconnectEveCharacter(characterId)` and `disconnectLegacyEveAuthorization()` are also available as private editor functions. The route and revoke call are synthetic-tested locally but not deployed or live-tested.
 
 `getEveAuthorizationStatus()` reports only configuration/authorization booleans. It never returns secrets or character data.
 

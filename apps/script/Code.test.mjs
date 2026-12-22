@@ -4,18 +4,58 @@ import vm from 'node:vm'
 
 const source = await readFile(new URL('./Code.js', import.meta.url), 'utf8')
 const verifyCalls = []
+const revokeCalls = []
+const scriptCacheValues = new Map()
+const scriptPropertyValues = {}
 let verifyStatus = 200
+let revokeStatus = 200
 const context = {
   UrlFetchApp: {
     fetch(url, options) {
+      if (url === 'https://login.eveonline.com/v2/oauth/revoke') {
+        revokeCalls.push({ url, options })
+        return { getResponseCode: () => revokeStatus }
+      }
       verifyCalls.push({ url, options })
       return { getResponseCode: () => verifyStatus }
     },
   },
+  CacheService: {
+    getScriptCache() {
+      return {
+        get(key) { return scriptCacheValues.get(key) ?? null },
+        put(key, value) { scriptCacheValues.set(key, value) },
+        remove(key) { scriptCacheValues.delete(key) },
+      }
+    },
+  },
+  LockService: {
+    getScriptLock() { return { waitLock() {}, releaseLock() {} } },
+  },
+  PropertiesService: {
+    getScriptProperties() {
+      return {
+        getProperty(key) { return scriptPropertyValues[key] || null },
+        getProperties() { return { ...scriptPropertyValues } },
+        setProperty(key, value) { scriptPropertyValues[key] = value },
+        deleteProperty(key) { delete scriptPropertyValues[key] },
+      }
+    },
+  },
+  HtmlService: {
+    createHtmlOutput(content) { return { content } },
+  },
+  ContentService: {
+    MimeType: { TEXT: 'text/plain' },
+    createTextOutput(content) { return { content, setMimeType() { return this } } },
+  },
   Utilities: {
     base64DecodeWebSafe(value) { return Buffer.from(value, 'base64url') },
     newBlob(value) { return { getDataAsString: () => Buffer.from(value).toString('utf8') } },
+    base64Encode(value) { return Buffer.from(value).toString('base64') },
+    getUuid() { return 'manage-state' },
   },
+  console: { log() {}, error() {} },
 }
 vm.runInNewContext(source, context)
 
@@ -121,5 +161,50 @@ const ambiguousLegacyProperties = mutableProperties({ EVE_REFRESH_TOKEN: 'legacy
 context.migrateLegacyRefreshToken_(ambiguousLegacyProperties, '2115345306')
 assert.equal(ambiguousLegacyProperties.values.EVE_REFRESH_TOKEN, 'legacy')
 assert.equal(ambiguousLegacyProperties.values.EVE_REFRESH_TOKEN_2115345306, 'scoped')
+
+Object.assign(scriptPropertyValues, {
+  EVE_CLIENT_ID: 'client-id',
+  EVE_CLIENT_SECRET: 'client-secret',
+  EVE_REFRESH_TOKEN_2115345306: 'refresh-token',
+  EVE_ACTIVE_CHARACTER_ID: '2115345306',
+  EVE_LAST_GRANTED_SCOPES: 'esi-skills.read_skills.v1',
+})
+const managementPage = context.renderEveManagement_()
+assert.match(managementPage.content, /Character 2115345306/)
+const managedSyncCacheKey = context.esiCacheKey_('/characters/2115345306/skills/')
+scriptPropertyValues[context.esiEtagPropertyKey_(managedSyncCacheKey)] = 'etag'
+scriptCacheValues.set(managedSyncCacheKey, 'private body')
+const disconnectResponse = context.doPost({ parameter: { action: 'disconnect', state: 'manage-state', characterId: '2115345306' } })
+assert.match(disconnectResponse.content, /authorization revoked for character 2115345306/)
+assert.equal(scriptPropertyValues.EVE_REFRESH_TOKEN_2115345306, undefined)
+assert.equal(scriptPropertyValues.EVE_ACTIVE_CHARACTER_ID, undefined)
+assert.equal(scriptPropertyValues.EVE_LAST_GRANTED_SCOPES, undefined)
+assert.equal(scriptPropertyValues[context.esiEtagPropertyKey_(managedSyncCacheKey)], undefined)
+assert.equal(scriptCacheValues.has(managedSyncCacheKey), false)
+assert.equal(revokeCalls.at(-1).options.payload.token, 'refresh-token')
+assert.equal(revokeCalls.at(-1).options.payload.token_type_hint, 'refresh_token')
+assert.match(revokeCalls.at(-1).options.headers.Authorization, /^Basic /)
+const replayResponse = context.doPost({ parameter: { action: 'disconnect', state: 'manage-state', characterId: '2115345306' } })
+assert.match(replayResponse.content, /disconnect failed/)
+
+scriptPropertyValues.EVE_REFRESH_TOKEN_2115345306 = 'refresh-token'
+revokeStatus = 503
+assert.throws(() => context.disconnectEveCharacter('2115345306'), /revocation failed with status 503/)
+assert.equal(scriptPropertyValues.EVE_REFRESH_TOKEN_2115345306, 'refresh-token')
+revokeStatus = 200
+
+for (const key of Object.keys(scriptPropertyValues)) delete scriptPropertyValues[key]
+Object.assign(scriptPropertyValues, {
+  EVE_CLIENT_ID: 'client-id',
+  EVE_CLIENT_SECRET: 'client-secret',
+  EVE_REFRESH_TOKEN: 'legacy-refresh-token',
+  EVE_ACTIVE_CHARACTER_ID: '2115345306',
+})
+const legacyCacheKey = context.esiCacheKey_('/characters/2115345306/attributes/')
+scriptCacheValues.set(legacyCacheKey, 'private attributes')
+context.disconnectLegacyEveAuthorization()
+assert.equal(scriptPropertyValues.EVE_REFRESH_TOKEN, undefined)
+assert.equal(scriptPropertyValues.EVE_ACTIVE_CHARACTER_ID, undefined)
+assert.equal(scriptCacheValues.has(legacyCacheKey), false)
 
 console.log('Apps Script serialization and queue diagnostics fixtures passed')

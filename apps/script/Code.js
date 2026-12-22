@@ -14,6 +14,8 @@ const ESI_CACHE_KEY_PREFIX = 'eve-esi-v1';
 const ESI_CACHE_BODY_MAX_BYTES = 90 * 1024;
 const ESI_CACHE_DEFAULT_TTL_SECONDS = 600;
 const ESI_CACHE_MAX_TTL_SECONDS = 21600;
+const EVE_SSO_REVOKE_URL = 'https://login.eveonline.com/v2/oauth/revoke';
+const EVE_MANAGE_STATE_PREFIX = 'eve-manage-state-';
 
 function doGet(event) {
   if (event?.parameter?.action === 'sync') {
@@ -33,6 +35,7 @@ function doGet(event) {
       return ContentService.createTextOutput('EVE sync failed. Check the Apps Script execution log.').setMimeType(ContentService.MimeType.TEXT);
     }
   }
+  if (event?.parameter?.action === 'manage') return renderEveManagement_();
   if (event?.parameter?.code || event?.parameter?.state) {
     try {
       return handleEveCallback_(event);
@@ -45,6 +48,40 @@ function doGet(event) {
   return ContentService
     .createTextOutput('EVE Career Manager callback is configured.')
     .setMimeType(ContentService.MimeType.TEXT);
+}
+
+function doPost(event) {
+  if (event?.parameter?.action !== 'disconnect') {
+    return ContentService.createTextOutput('EVE Career Manager callback is configured.').setMimeType(ContentService.MimeType.TEXT);
+  }
+  try {
+    const state = event?.parameter?.state;
+    const cache = CacheService.getScriptCache();
+    if (!state || cache.get(`${EVE_MANAGE_STATE_PREFIX}${state}`) !== 'pending') throw new Error('Invalid or expired disconnect form');
+    // Consume the form token before the upstream revoke so a retry or replay
+    // cannot revoke a different character after the page has been reused.
+    cache.remove(`${EVE_MANAGE_STATE_PREFIX}${state}`);
+    const characterId = normalizeCharacterId_(event?.parameter?.characterId);
+    const result = disconnectEveCharacter(characterId);
+    return HtmlService.createHtmlOutput(`<p>EVE authorization revoked for character ${htmlEscape_(result.characterId)}.</p><p>Local token and ESI cache state were removed. Firestore history was retained.</p><p><a href="https://eve-career-manager.web.app" target="_top">Return to EVE Career Manager</a></p>`);
+  } catch (error) {
+    console.error(`EVE disconnect failed: ${error.message}`);
+    return ContentService.createTextOutput('EVE disconnect failed. Reopen the management page and try again.').setMimeType(ContentService.MimeType.TEXT);
+  }
+}
+
+function renderEveManagement_() {
+  const properties = PropertiesService.getScriptProperties();
+  const characterIds = authorizedCharacterTokenIds_(properties);
+  const state = Utilities.getUuid();
+  CacheService.getScriptCache().put(`${EVE_MANAGE_STATE_PREFIX}${state}`, 'pending', 300);
+  const options = characterIds.length > 0
+    ? characterIds.map((characterId) => `<option value="${htmlEscape_(characterId)}">Character ${htmlEscape_(characterId)}</option>`).join('')
+    : '<option value="" disabled selected>No character-scoped tokens</option>';
+  const legacyMessage = properties.getProperty('EVE_REFRESH_TOKEN')
+    ? '<p>A legacy single-character token is present. Run one owner sync to migrate it before using this page, or run the private Apps Script function <code>disconnectLegacyEveAuthorization()</code>.</p>'
+    : '';
+  return HtmlService.createHtmlOutput(`<h1>EVE Career Manager authorization</h1>${legacyMessage}<form method="post"><input type="hidden" name="action" value="disconnect"><input type="hidden" name="state" value="${htmlEscape_(state)}"><label>Character <select name="characterId" required>${options}</select></label><button type="submit"${characterIds.length > 0 ? '' : ' disabled'}>Revoke and disconnect</button></form>`);
 }
 
 function startEveAuthorization() {
@@ -545,6 +582,84 @@ function refreshEveAccessToken_(properties, requestedCharacterId) {
   if (token.refresh_token) properties.setProperty(tokenKey, token.refresh_token);
   if (typeof token.scope === 'string') properties.setProperty('EVE_LAST_GRANTED_SCOPES', token.scope);
   return token.access_token;
+}
+
+function disconnectEveCharacter(characterId) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const normalizedCharacterId = normalizeCharacterId_(characterId);
+    if (!normalizedCharacterId) throw new Error('Missing EVE character ID');
+    const properties = PropertiesService.getScriptProperties();
+    const tokenKey = eveRefreshTokenKey_(normalizedCharacterId);
+    const refreshToken = properties.getProperty(tokenKey);
+    if (!refreshToken) throw new Error('No EVE refresh token is stored for this character');
+    revokeEveRefreshToken_(refreshToken, properties);
+    properties.deleteProperty(tokenKey);
+    clearEsiCacheForCharacter_(normalizedCharacterId, properties);
+    if (properties.getProperty('EVE_ACTIVE_CHARACTER_ID') === normalizedCharacterId) {
+      const remainingCharacterId = authorizedCharacterTokenIds_(properties)[0];
+      if (remainingCharacterId) properties.setProperty('EVE_ACTIVE_CHARACTER_ID', remainingCharacterId);
+      else properties.deleteProperty('EVE_ACTIVE_CHARACTER_ID');
+    }
+    properties.deleteProperty('EVE_LAST_GRANTED_SCOPES');
+    return { revoked: true, characterId: normalizedCharacterId };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function disconnectLegacyEveAuthorization() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const properties = PropertiesService.getScriptProperties();
+    const refreshToken = properties.getProperty('EVE_REFRESH_TOKEN');
+    if (!refreshToken) throw new Error('No legacy EVE refresh token is stored');
+    const activeCharacterId = normalizeCharacterId_(properties.getProperty('EVE_ACTIVE_CHARACTER_ID'));
+    const activeScopedToken = activeCharacterId && properties.getProperty(eveRefreshTokenKey_(activeCharacterId));
+    revokeEveRefreshToken_(refreshToken, properties);
+    properties.deleteProperty('EVE_REFRESH_TOKEN');
+    if (activeCharacterId && !activeScopedToken) clearEsiCacheForCharacter_(activeCharacterId, properties);
+    const remainingCharacterIds = authorizedCharacterTokenIds_(properties);
+    if (!activeScopedToken) {
+      if (remainingCharacterIds.length > 0) properties.setProperty('EVE_ACTIVE_CHARACTER_ID', remainingCharacterIds[0]);
+      else properties.deleteProperty('EVE_ACTIVE_CHARACTER_ID');
+    }
+    properties.deleteProperty('EVE_LAST_GRANTED_SCOPES');
+    return { revoked: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function revokeEveRefreshToken_(refreshToken, properties) {
+  const clientId = properties.getProperty('EVE_CLIENT_ID');
+  const clientSecret = properties.getProperty('EVE_CLIENT_SECRET');
+  if (!clientId || !clientSecret) throw new Error('Missing EVE OAuth configuration');
+  const response = UrlFetchApp.fetch(EVE_SSO_REVOKE_URL, {
+    method: 'post',
+    contentType: 'application/x-www-form-urlencoded',
+    headers: { Authorization: `Basic ${Utilities.base64Encode(`${clientId}:${clientSecret}`)}` },
+    payload: { token: refreshToken, token_type_hint: 'refresh_token' },
+    muteHttpExceptions: true,
+  });
+  if (response.getResponseCode() < 200 || response.getResponseCode() >= 300) {
+    throw new Error(`EVE token revocation failed with status ${response.getResponseCode()}`);
+  }
+}
+
+function clearEsiCacheForCharacter_(characterId, properties) {
+  const cache = CacheService.getScriptCache();
+  ['/skills/', '/skillqueue/', '/attributes/'].forEach((suffix) => {
+    const cacheKey = esiCacheKey_(`/characters/${characterId}${suffix}`);
+    cache.remove(cacheKey);
+    properties.deleteProperty(esiEtagPropertyKey_(cacheKey));
+  });
+}
+
+function htmlEscape_(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 }
 
 function normalizeCharacterId_(value) {
