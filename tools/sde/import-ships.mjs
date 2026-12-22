@@ -17,6 +17,7 @@ const requiredTables = [
   'dogmaUnits',
   'factions',
   'metaGroups',
+  'cloneGrades',
   'shipTreeElements',
   'shipTreeFactions',
   'shipTreeGroups',
@@ -121,6 +122,18 @@ const skills = skillTypes
   .map((type) => normalizeSkill(type, prerequisitesFor(type)))
   .sort((left, right) => left.name.localeCompare(right.name) || left.skillId - right.skillId)
 const skillsById = new Map(skills.map((skill) => [skill.skillId, skill]))
+
+function cloneGradesForSde() {
+  return tables.cloneGrades.map((grade) => ({
+    cloneGradeId: grade.cloneGradeID,
+    name: grade.name ?? null,
+    skills: (grade.skills ?? []).map((entry) => {
+      const skill = skillsById.get(entry.typeID)
+      if (!skill?.name) throw new Error(`Clone grade ${grade.cloneGradeID} references unknown published skill ${entry.typeID}`)
+      return { skillId: entry.typeID, skillName: skill.name, maxLevel: entry.level }
+    }),
+  })).sort((left, right) => left.cloneGradeId - right.cloneGradeId)
+}
 
 function bonusesFor(type) {
   const source = bonusesByShipId.get(type.typeID)
@@ -304,6 +317,9 @@ const output = {
   communityRoleSource: communityRoles.source,
   communityRoleCoverage: communityRoles.coverage,
   communityRoleRetrievedAt: communityRoles.retrievedAt,
+  cloneGradeSource: 'https://developers.eveonline.com/docs/guides/staticdata/',
+  cloneGradeNote: 'Alpha clone skill ceilings are copied from the pinned SDE cloneGrades table. Account subscription state and non-skill restrictions remain unknown.',
+  cloneGrades: cloneGradesForSde(),
   skills,
   dogmaAttributes: dogmaAttributeDefinitions,
   dogmaEffects: dogmaEffectDefinitions,
