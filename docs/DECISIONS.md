@@ -33,6 +33,7 @@ Status: Phase 0 research complete on 2026-12-20. Owner-approved Spark, Apps Scri
 | D27 | Serialize only public SDE hull IDs for read-only comparison deep links | implemented 2026-12-22; comparison URLs normalize duplicate/invalid IDs, cap selections at four, discard IDs absent from the pinned catalogue during browser initialization, and never serialize character state or credentials |
 | D28 | Expand personal plans with a read-only prerequisite-first order | implemented 2026-12-22; direct SDE prerequisites are recursively expanded, shared targets use the maximum required level, and missing/cyclic records remain explicit; no training duration, clone eligibility or EVE queue write is inferred |
 | D29 | Centralize the existing simple linear projection for numeric per-level ship bonuses | implemented 2026-12-22; active level, maximum V, next level, missing-level and text-only states are tested in a pure helper and used by detail/comparison views; this is not a full Dogma simulation |
+| D30 | Run the offline generated-catalogue validator in the unit gate | implemented 2026-12-22; `test:catalog-validate` checks manifest/catalog identity, uniqueness, SDE joins, bonus kinds, prerequisite references and community evidence without network access; the pinned-release network check remains separate |
 
 ## Open research decisions (record ADRs and exact evidence)
 | Question | Options / test | Impact |
