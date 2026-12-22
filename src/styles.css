@@ -22,6 +22,7 @@ button { cursor: pointer; }
 .character-button span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-mark { border: 1px solid #b3c0d0; border-radius: 50%; font-size: .75rem; height: 1.3rem; line-height: 1.2rem; text-align: center; width: 1.3rem; }
 .character-toolbar { align-items: end; display: grid; gap: 1rem; grid-template-columns: minmax(14rem, 1fr) auto; margin-top: 1rem; }
+.character-toolbar-actions { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; }
 .character-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .character-action { background: #294e6b; border: 1px solid #4d85aa; border-radius: .35rem; color: #e7f5ff; padding: .58rem .75rem; }
 .character-summary, .status-grid { display: grid; gap: .6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1rem; }
@@ -36,6 +37,8 @@ button { cursor: pointer; }
 .sync-freshness.unknown { border-color: #536273; }
 .sync-freshness.failed { background: #33221e; border-color: #8c5c4d; }
 .sync-freshness.failed strong { color: #f1c7b6; }
+.sync-freshness.disconnected { background: #2b241a; border-color: #9a7b4e; }
+.sync-freshness.disconnected strong { color: #f0c98e; }
 .status-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .snapshot-status.available { color: #4bd394; }
 .snapshot-status.unavailable, .snapshot-status.denied-scope, .snapshot-status.error { color: #e8c18e; }
