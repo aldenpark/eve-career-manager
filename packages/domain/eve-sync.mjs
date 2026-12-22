@@ -1,4 +1,5 @@
 const APPS_SCRIPT_HOST = 'script.google.com'
+const SYNC_REQUEST_ID_PATTERN = /^[A-Za-z0-9-]{1,128}$/
 
 // Build the browser handoff only. Apps Script owns OAuth, token storage, ESI
 // calls, and Firestore writes; this URL must never carry a credential.
@@ -19,7 +20,7 @@ function parseAppsScriptUrl(configuredUrl) {
   return url
 }
 
-export function buildEveSyncUrl(configuredUrl, characterId) {
+export function buildEveSyncUrl(configuredUrl, characterId, requestId) {
   const url = parseAppsScriptUrl(configuredUrl)
 
   url.searchParams.set('action', 'sync')
@@ -27,7 +28,24 @@ export function buildEveSyncUrl(configuredUrl, characterId) {
     if (!/^\d+$/.test(String(characterId))) throw new Error('EVE character ID must be numeric.')
     url.searchParams.set('characterId', String(characterId))
   }
+  if (requestId != null) {
+    if (!SYNC_REQUEST_ID_PATTERN.test(String(requestId))) throw new Error('EVE sync request ID is invalid.')
+    url.searchParams.set('requestId', String(requestId))
+  }
   return url.toString()
+}
+
+export function parseEveSyncMessage(value) {
+  if (value == null || typeof value !== 'object') return null
+  const message = value
+  if (message.type !== 'eve-sync-result' || !['success', 'failed'].includes(message.status)) return null
+  if (typeof message.requestId !== 'string' || !SYNC_REQUEST_ID_PATTERN.test(message.requestId)) return null
+  if (message.characterId != null && !/^\d+$/.test(String(message.characterId))) return null
+  return {
+    status: message.status,
+    requestId: message.requestId,
+    characterId: message.characterId == null ? null : String(message.characterId),
+  }
 }
 
 export function buildEveManagementUrl(configuredUrl) {
