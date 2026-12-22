@@ -305,6 +305,23 @@ td strong { color: #edf3f9; display: block; }
 .personal-plan-order li strong, .personal-plan-order li small { display: block; }
 .personal-plan-order li strong { color: #e8f0f7; font-size: .75rem; }
 .personal-plan-order li small { color: #91a7b9; font-size: .66rem; margin-top: .15rem; }
+.module-browser { min-width: 0; }
+.module-filters { margin-top: 1rem; }
+.module-list { display: grid; gap: .65rem; margin-top: 1rem; }
+.module-card { background: #101b27; border: 1px solid #2d465a; border-radius: .45rem; padding: .8rem; }
+.module-card-heading { align-items: start; display: flex; gap: 1rem; justify-content: space-between; }
+.module-card h3 { color: #edf4fa; font-size: .9rem; margin: 0; }
+.module-card-heading span, .module-card p, .module-card-grid span, .module-prerequisites span, .module-prerequisites small { color: #91a7b9; font-size: .68rem; line-height: 1.45; }
+.module-card-heading span { display: block; margin-top: .2rem; }
+.module-card p { margin: .65rem 0; white-space: pre-line; }
+.module-card-grid { display: grid; gap: .5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.module-card-grid div { background: #172736; border: 1px solid #2c475b; border-radius: .3rem; display: grid; gap: .2rem; padding: .5rem; }
+.module-card-grid span, .module-prerequisites strong { text-transform: uppercase; }
+.module-card-grid b { color: #e8f0f7; font-size: .78rem; }
+.module-prerequisites { border-top: 1px solid #2c475b; display: flex; flex-wrap: wrap; gap: .35rem .7rem; margin-top: .65rem; padding-top: .6rem; }
+.module-prerequisites strong { color: #8193a7; font-size: .65rem; width: 100%; }
+.module-prerequisites span { background: #172736; border-radius: .25rem; padding: .2rem .35rem; }
+.module-prerequisites small { color: #e8c18e; width: 100%; }
 @media (max-width: 1050px) { .skills-workspace-grid { grid-template-columns: 1fr; } .skills-queue-rail { position: static; } .skills-queue-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: none; } }
 @media (max-width: 900px) { .sidebar { flex-basis: 190px; } .workspace { padding: 1rem; } .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .activity-catalog { grid-template-columns: repeat(2, 1fr); } .tree-node-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fitting-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) { .app-shell { display: block; } .sidebar { min-height: auto; padding: .7rem; } .brand { padding-bottom: .7rem; } .sidebar nav { display: flex; flex-wrap: wrap; } .nav-label, .sidebar-foot { display: none; } .nav-item { width: auto; } .nav-item span { display: none; } .workspace { padding: .8rem; } .topbar { align-items: start; flex-direction: column; } .character-button { max-width: 100%; } .panel { padding: 1rem; } .two-columns, .filter-grid, .activity-catalog, .characteristic-filter-controls, .tree-toolbar, .attribute-grid, .fitting-grid, .character-toolbar, .character-summary, .status-grid, .skills-summary, .skills-catalogue-toolbar, .skills-plan-filters, .personal-plan-create, .personal-plan-add { grid-template-columns: 1fr; } .skills-header-actions { align-items: start; flex-direction: column; } .skills-catalogue-layout, .personal-plan-layout { grid-template-columns: 1fr; } .skills-group-list { border-bottom: 1px solid #263949; border-right: 0; display: flex; gap: .35rem; overflow-x: auto; } .skills-group-heading { display: none; } .skills-group-list button { flex: 0 0 auto; width: auto; } .catalogue-skill { grid-template-columns: minmax(9rem, 1fr) repeat(2, 6rem) 6.5rem; } .catalogue-skill-sp { display: none; } .skills-queue-list { grid-template-columns: 1fr; } .skills-workspace-tabs button, .skills-tabs button { flex: 1; } .eligibility-row, .bonus-filter-row, .record-footer, .tree-selection { align-items: start; flex-direction: column; } .text-button { margin-left: 0; } .ship-card-meta, .activity-grid, .bonus-row { grid-template-columns: 1fr; } .bonus-values { grid-template-columns: repeat(3, 1fr); } .ship-card-actions { align-items: start; flex-direction: column; } .tree-node-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
