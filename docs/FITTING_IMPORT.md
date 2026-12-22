@@ -10,6 +10,7 @@ The app accepts no live EVE fitting write. The first fitting-library primitive i
 - quantity suffixes such as `Mining Drone I x2` and `Tritanium x42`;
 - explicit `[Empty <name> slot]` markers;
 - user-entered provenance and warnings for incomplete or ambiguous input.
+- an optional exact-name resolution pass against the pinned public ship/module catalogues.
 
 The parser does not put raw fit text into public generated data, Firestore, Apps Script logs or fixtures containing private characters. It returns structured local data that a later fitting-library UI can validate against the pinned public module and ship catalogues.
 
@@ -17,5 +18,5 @@ The parser does not put raw fit text into public generated data, Firestore, Apps
 
 The EFT format can omit empty slot sections, and a single quantity block does not identify whether its contents are drones or cargo. The parser reports those cases as `partial` and keeps the rows in `unclassifiedItems`; it never guesses. A later resolver may use public SDE type IDs/names to classify items, but localization and duplicate names must remain explicit.
 
-This is not fit legality. Module-to-ship restrictions, charges, subsystem/mode rules, clone/account restrictions, rig size, capacitor behavior and full Dogma simulation remain separate checks. The existing read-only resource/structure validator continues to report `unknown` when source evidence is missing.
+Resolution is intentionally exact after Unicode/whitespace normalization. Unknown or duplicate names remain unresolved, and inventory rows are not treated as modules. This is not fit legality: module-to-ship restrictions, charges, subsystem/mode rules, clone/account restrictions, rig size, capacitor behavior and full Dogma simulation remain separate checks. The existing read-only resource/structure validator continues to report `unknown` when source evidence is missing.
 
