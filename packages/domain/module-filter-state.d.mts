@@ -2,6 +2,7 @@ export type ModuleFilterState = {
   search: string
   group: string
   tech: string
+  meta: string
 }
 
 export const defaultModuleFilterState: ModuleFilterState
