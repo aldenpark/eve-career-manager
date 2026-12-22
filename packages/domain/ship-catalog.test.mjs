@@ -63,6 +63,14 @@ assert.equal(ships.filter((ship) => shipMatchesFilters(ship, { characteristics: 
 assert.equal(ships.filter((ship) => shipMatchesFilters(ship, { search: 'exploration' })).length, 27)
 assert.equal(ships.filter((ship) => shipMatchesFilters(ship, { onlyFly: true }, 'eligible')).length, 430)
 assert.equal(ships.filter((ship) => shipMatchesFilters(ship, { onlyFly: true }, 'unknown')).length, 0)
+const alphaCaldari = catalog.cloneGrades.find((grade) => grade.name === 'Alpha Caldari')
+assert.ok(alphaCaldari)
+const alphaCaldariCount = ships.filter((ship) => {
+  const maximums = new Map(alphaCaldari.skills.map((skill) => [skill.skillId, skill.maxLevel]))
+  const status = ship.prerequisites.every((requirement) => (maximums.get(requirement.skillId) ?? 0) >= requirement.level) ? 'eligible' : 'ineligible'
+  return shipMatchesFilters(ship, { cloneGrade: String(alphaCaldari.cloneGradeId) }, 'unknown', status)
+}).length
+assert.ok(alphaCaldariCount > 0 && alphaCaldariCount < ships.length)
 
 const syntheticCuratedFields = { ...ships[0], careers: ['Test-only career'], activities: ['Test-only activity'] }
 assert.equal(shipMatchesFilters(syntheticCuratedFields, { search: 'test-only activity' }), false)

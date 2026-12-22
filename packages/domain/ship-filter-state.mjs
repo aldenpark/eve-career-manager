@@ -6,6 +6,7 @@ export const defaultShipFilterState = {
   tech: 'all',
   faction: 'all',
   communityRole: 'all',
+  cloneGrade: 'all',
   characteristics: [],
   characteristicMode: 'and',
   onlyFly: false,
@@ -26,6 +27,7 @@ export function parseShipFilterState(search = '') {
     tech: params.get('tech') ?? defaultShipFilterState.tech,
     faction: params.get('faction') ?? defaultShipFilterState.faction,
     communityRole: params.get('role') ?? defaultShipFilterState.communityRole,
+    cloneGrade: params.get('clone') ?? defaultShipFilterState.cloneGrade,
     characteristics: [...new Set(characteristics)],
     characteristicMode: characteristics.length > 0 && params.get('mode') === 'or' ? 'or' : defaultShipFilterState.characteristicMode,
     onlyFly: params.get('onlyFly') === 'true',
@@ -41,6 +43,7 @@ export function serializeShipFilterState(state) {
   if (state.tech !== defaultShipFilterState.tech) params.set('tech', state.tech)
   if (state.faction !== defaultShipFilterState.faction) params.set('faction', state.faction)
   if (state.communityRole !== defaultShipFilterState.communityRole) params.set('role', state.communityRole)
+  if (state.cloneGrade !== defaultShipFilterState.cloneGrade) params.set('clone', state.cloneGrade)
   const characteristics = [...new Set(state.characteristics)].filter(Boolean)
   if (characteristics.length > 0) params.set('characteristics', characteristics.join(','))
   if (characteristics.length > 0 && state.characteristicMode === 'or') params.set('mode', 'or')

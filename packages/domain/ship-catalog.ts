@@ -66,6 +66,7 @@ export type ShipFilters = {
   tech?: string
   faction?: string
   communityRole?: string
+  cloneGrade?: string
   characteristics?: string[]
   characteristicMode?: 'and' | 'or'
   onlyFly?: boolean
@@ -180,7 +181,7 @@ export function getShipFilterOptions(ships: ShipRecord[]): ShipFilterOptions {
   }
 }
 
-export function shipMatchesFilters(ship: ShipRecord, filters: ShipFilters, eligibilityStatus: string = 'unknown'): boolean {
+export function shipMatchesFilters(ship: ShipRecord, filters: ShipFilters, eligibilityStatus: string = 'unknown', cloneEligibilityStatus: string = 'unknown'): boolean {
   // AND/OR applies to the selected characteristics only. Other filters remain
   // conjunctive so a result always satisfies every selected dimension.
   const search = filters.search?.trim().toLowerCase() ?? ''
@@ -194,6 +195,7 @@ export function shipMatchesFilters(ship: ShipRecord, filters: ShipFilters, eligi
   if (filters.tech && filters.tech !== 'all' && String(ship.techLevel) !== filters.tech) return false
   if (filters.faction && filters.faction !== 'all' && String(ship.factionId ?? 'unknown') !== filters.faction) return false
   if (filters.communityRole && filters.communityRole !== 'all' && !ship.communityRoles.includes(filters.communityRole)) return false
+  if (filters.cloneGrade && filters.cloneGrade !== 'all' && cloneEligibilityStatus !== 'eligible') return false
   const characteristics = filters.characteristics ?? []
   if (characteristics.length > 0) {
     const matches = characteristics.map((characteristic) => shipHasCharacteristic(ship, characteristic))

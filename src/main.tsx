@@ -14,6 +14,7 @@ import { projectShipBonus } from '../packages/domain/ship-bonus-projection.mjs'
 import { parseShipFilterState, serializeShipFilterState } from '../packages/domain/ship-filter-state.mjs'
 import { parseShipTreeState, serializeShipTreeState } from '../packages/domain/ship-tree-state.mjs'
 import { buildSkillReadiness } from '../packages/domain/skill-readiness.mjs'
+import { evaluateCloneSkillEligibility } from '../packages/domain/clone-eligibility.mjs'
 import { allShipTraits, buildSdeBonusRecords, getShipCharacteristicOptions, getShipCharacteristicValue, getShipFilterOptions, shipCharacteristicSpecs, shipHasCharacteristic, shipMatchesFilters } from '../packages/domain/ship-catalog'
 import { ModuleBrowser } from './module-browser'
 import { SkillsWorkspace } from './skills-workspace'
@@ -33,6 +34,7 @@ type ShipTreeFaction = { factionId: number; name: string; description: string; i
 type ShipTreeGroup = { id: number; name: string; description: string; elements: ShipTreeElement[] }
 type DogmaAttributeDefinition = { attributeId: number; displayName: string; unitDisplayName?: string | null }
 type SdeSkill = { skillId: number; groupId: number; name: string }
+type CloneGrade = { cloneGradeId: number; name: string; skills: Array<{ skillId: number; skillName: string; maxLevel: number }> }
 type Ship = {
   typeId: number
   name: string
@@ -96,6 +98,7 @@ const characteristicOptions = getShipCharacteristicOptions(ships)
 const shipsByName = new Map(ships.map((ship) => [ship.name, ship]))
 const shipTreeFactions = shipCatalog.shipTreeFactions as ShipTreeFaction[]
 const shipTreeGroups = shipCatalog.shipTreeGroups as ShipTreeGroup[]
+const cloneGrades = shipCatalog.cloneGrades as CloneGrade[]
 const skillsById = new Map((shipCatalog.skills as SdeSkill[]).map((skill) => [skill.skillId, skill]))
 const dogmaAttributeDefinitions = new Map((shipCatalog.dogmaAttributes as DogmaAttributeDefinition[]).map((attribute) => [String(attribute.attributeId), attribute]))
 const fittingFields: Array<{ key: keyof ShipFitting; label: string }> = [
@@ -396,6 +399,7 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
   const [tech, setTech] = useState(initialFilters.tech)
   const [faction, setFaction] = useState(initialFilters.faction)
   const [communityRole, setCommunityRole] = useState(initialFilters.communityRole)
+  const [cloneGrade, setCloneGrade] = useState(initialFilters.cloneGrade)
   const [characteristics, setCharacteristics] = useState<string[]>(initialFilters.characteristics)
   const [characteristicMode, setCharacteristicMode] = useState<'and' | 'or'>(initialFilters.characteristicMode)
   const [selectedShipId, setSelectedShipId] = useState<number | null>(initialShipId ?? null)
@@ -408,28 +412,30 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
   const factionCounts = new Map(factionOptions.map(({ id }) => [id, ships.filter((ship) => String(ship.factionId ?? 'unknown') === id).length]))
   const communityRoleCounts = new Map(communityRoleOptions.map(({ id }) => [id, ships.filter((ship) => ship.communityRoles.includes(id)).length]))
   const unclassifiedCareerCount = ships.filter((ship) => ship.careers.length === 0).length
+  const selectedCloneGrade = cloneGrades.find((grade) => String(grade.cloneGradeId) === cloneGrade)
   const matchingShips = useMemo(() => ships.filter((ship) => {
     const eligibility = evaluateShipEligibility(ship.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available')
-    return shipMatchesFilters(ship, { search, career, group, treeGroup, tech, faction, communityRole, characteristics, characteristicMode, onlyFly }, eligibility.status)
-  }), [career, characteristicMode, characteristics, communityRole, faction, group, onlyFly, search, snapshot, tech, treeGroup])
+    const cloneEligibility = evaluateCloneSkillEligibility(ship.prerequisites, selectedCloneGrade)
+    return shipMatchesFilters(ship, { search, career, group, treeGroup, tech, faction, communityRole, cloneGrade, characteristics, characteristicMode, onlyFly }, eligibility.status, cloneEligibility.status)
+  }), [career, characteristicMode, characteristics, cloneGrade, communityRole, faction, group, onlyFly, search, selectedCloneGrade, snapshot, tech, treeGroup])
   const selectedShip = ships.find((ship) => ship.typeId === selectedShipId)
   const comparisonShips = comparisonIds.map((shipId) => ships.find((ship) => ship.typeId === shipId)).filter((ship): ship is Ship => Boolean(ship))
   const toggleComparison = (shipId: number) => setComparisonIds((current) => toggleShipComparisonSelection(current, shipId))
-  const resetFilters = () => { setSearch(''); setCareer('all'); setGroup('all'); setTreeGroup('all'); setTech('all'); setFaction('all'); setCommunityRole('all'); setCharacteristics([]); setCharacteristicMode('and'); setOnlyFly(false) }
+  const resetFilters = () => { setSearch(''); setCareer('all'); setGroup('all'); setTreeGroup('all'); setTech('all'); setFaction('all'); setCommunityRole('all'); setCloneGrade('all'); setCharacteristics([]); setCharacteristicMode('and'); setOnlyFly(false) }
   useEffect(() => {
     // Replace only the public filter keys. This preserves view/hash state and
     // prevents private character identity or snapshot data from entering URLs.
     const url = new URL(window.location.href)
-    for (const key of ['q', 'career', 'group', 'tree', 'tech', 'faction', 'role', 'characteristics', 'mode', 'onlyFly', 'compare']) url.searchParams.delete(key)
-    for (const [key, value] of serializeShipFilterState({ search, career, group, treeGroup, tech, faction, communityRole, characteristics, characteristicMode, onlyFly })) url.searchParams.set(key, value)
+    for (const key of ['q', 'career', 'group', 'tree', 'tech', 'faction', 'role', 'clone', 'characteristics', 'mode', 'onlyFly', 'compare']) url.searchParams.delete(key)
+    for (const [key, value] of serializeShipFilterState({ search, career, group, treeGroup, tech, faction, communityRole, cloneGrade, characteristics, characteristicMode, onlyFly })) url.searchParams.set(key, value)
     for (const [key, value] of serializeShipComparisonState(comparisonIds)) url.searchParams.set(key, value)
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
-  }, [career, characteristicMode, characteristics, comparisonIds, communityRole, faction, group, onlyFly, search, tech, treeGroup])
+  }, [career, characteristicMode, characteristics, cloneGrade, comparisonIds, communityRole, faction, group, onlyFly, search, tech, treeGroup])
   if (selectedShip) return <ShipDetail ship={selectedShip} snapshot={snapshot} onBack={() => setSelectedShipId(null)} />
   return <section className="panel ship-browser" aria-label="Ship browser">
     <div className="section-heading"><div><p className="eyebrow">SHIP-FIRST REFERENCE</p><h2>Ship browser</h2></div><span className="source-pill">{shipCatalog.coverage}</span></div>
     <label className="search-field">Search SDE ship records and community role evidence<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Heron, exploration, probe strength…" /></label>
-    <p className="source-note">SDE-backed filters remain separate from the curated Career filter. Community role evidence is an additional source-linked filter from the pinned EVE University Wiki snapshot; it is not an official career field. Ship characteristics match exact positive SDE attributes or the importer’s explicit base fitting projection. “Only ships I can fly” combines SDE hull prerequisites with the character skill snapshot. URL filter state restores public choices; character identity stays private.</p>
+    <p className="source-note">SDE-backed filters remain separate from the curated Career filter. Community role evidence is an additional source-linked filter from the pinned EVE University Wiki snapshot; it is not an official career field. The account restriction filter is an Alpha skill-ceiling what-if from the pinned SDE; it does not identify this character’s account state. Ship characteristics match exact positive SDE attributes or the importer’s explicit base fitting projection. “Only ships I can fly” combines SDE hull prerequisites with the character skill snapshot. URL filter state restores public choices; character identity stays private.</p>
     <div className="filter-grid">
       <label>Career (curated)<select value={career} onChange={(event) => setCareer(event.target.value)}><option value="all">All ships</option>{careerLabels.map((entry) => <option key={entry} value={entry}>{entry} ({careerCounts.get(entry)})</option>)}<option value="unclassified">Unclassified ({unclassifiedCareerCount})</option></select></label>
       <label>Community role (wiki evidence)<select value={communityRole} onChange={(event) => setCommunityRole(event.target.value)}><option value="all">All community roles</option>{communityRoleOptions.map((entry) => <option key={entry.id} value={entry.id}>{entry.name} ({communityRoleCounts.get(entry.id)})</option>)}</select></label>
@@ -437,6 +443,7 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
       <label>Inventory group (SDE)<select value={group} onChange={(event) => setGroup(event.target.value)}><option value="all">All groups</option>{groupOptions.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}</select></label>
       <label>Technology (SDE)<select value={tech} onChange={(event) => setTech(event.target.value)}><option value="all">All technology levels</option><option value="1">Tech I</option><option value="2">Tech II</option><option value="3">Tech III</option></select></label>
       <label>Faction (SDE)<select value={faction} onChange={(event) => setFaction(event.target.value)}><option value="all">All factions</option>{factionOptions.map((entry) => <option key={entry.id} value={entry.id}>{entry.name} ({factionCounts.get(entry.id)})</option>)}</select></label>
+      <label>Account restriction (SDE what-if)<select value={cloneGrade} onChange={(event) => setCloneGrade(event.target.value)}><option value="all">No Alpha ceiling</option>{cloneGrades.map((grade) => <option key={grade.cloneGradeId} value={grade.cloneGradeId}>{grade.name}</option>)}</select></label>
     </div>
     <CharacteristicFilter selected={characteristics} mode={characteristicMode} onAdd={(characteristic) => setCharacteristics((current) => [...current, characteristic])} onRemove={(characteristic) => setCharacteristics((current) => current.filter((entry) => entry !== characteristic))} onModeChange={setCharacteristicMode} />
     <div className="eligibility-row"><label className="disabled-control"><input type="checkbox" checked={onlyFly} disabled={!snapshot?.skills || snapshot.skillsStatus !== 'available'} onChange={(event) => setOnlyFly(event.target.checked)} /> Only ships I can fly</label><span>{snapshot?.skillsStatus === 'available' ? 'Uses active skill levels from the latest snapshot.' : 'Connect a complete character snapshot to evaluate flight prerequisites.'}</span><button className="text-button" type="button" onClick={resetFilters}>Reset filters</button></div>
