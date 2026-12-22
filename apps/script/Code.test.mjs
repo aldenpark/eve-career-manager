@@ -50,7 +50,8 @@ const context = {
     },
   },
   HtmlService: {
-    createHtmlOutput(content) { return { content } },
+    createHtmlOutput(content) { return { content, setXFrameOptionsMode(mode) { this.xFrameOptionsMode = mode; return this } } },
+    XFrameOptionsMode: { ALLOWALL: 'ALLOWALL' },
   },
   ContentService: {
     MimeType: { TEXT: 'text/plain' },
@@ -115,8 +116,15 @@ assert.throws(() => context.eveRefreshTokenKey_(), /Missing EVE character ID/)
 assert.equal(context.syncReturnUrl_('success'), 'https://eve-career-manager.web.app/?view=characters&sync=success')
 assert.equal(context.syncReturnUrl_('failed'), 'https://eve-career-manager.web.app/?view=characters&sync=failed')
 assert.throws(() => context.syncReturnUrl_('partial'), /Invalid sync result status/)
-assert.match(context.renderSyncResultPage_(true, '<p>ok</p>').content, /sync=success/)
-assert.match(context.renderSyncResultPage_(false, '<p>failed</p>').content, /sync=failed/)
+assert.equal(context.syncRequestId_('request-123'), 'request-123')
+assert.equal(context.syncRequestId_('request 123'), null)
+assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /sync=success/)
+assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /postMessage/)
+assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /window\.top\.postMessage/)
+assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /eve-sync-result/)
+assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /data-message=/)
+assert.equal(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').xFrameOptionsMode, 'ALLOWALL')
+assert.match(context.renderSyncResultPage_(false, '<p>failed</p>', 'request-123', '2115345306').content, /sync=failed/)
 
 const validClaims = {
   iss: 'https://login.eveonline.com',

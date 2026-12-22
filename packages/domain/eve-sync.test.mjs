@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildEveManagementUrl, buildEveSyncUrl } from './eve-sync.mjs'
+import { buildEveManagementUrl, buildEveSyncUrl, parseEveSyncMessage } from './eve-sync.mjs'
 
 test('builds the existing Apps Script sync route', () => {
   const result = new URL(buildEveSyncUrl('https://script.google.com/macros/s/deployment-id/exec'))
@@ -19,6 +19,21 @@ test('passes a numeric selected character ID', () => {
   const result = new URL(buildEveSyncUrl('https://script.google.com/macros/s/deployment-id/exec', '2115345306'))
   assert.equal(result.searchParams.get('characterId'), '2115345306')
   assert.throws(() => buildEveSyncUrl('https://script.google.com/macros/s/deployment-id/exec', 'not-an-id'), /must be numeric/)
+})
+
+test('binds the sync request to a browser callback ID', () => {
+  const result = new URL(buildEveSyncUrl('https://script.google.com/macros/s/deployment-id/exec', '2115345306', 'request-123'))
+  assert.equal(result.searchParams.get('requestId'), 'request-123')
+  assert.throws(() => buildEveSyncUrl('https://script.google.com/macros/s/deployment-id/exec', '2115345306', 'request id'), /request ID is invalid/)
+})
+
+test('parses only the expected sync callback payload', () => {
+  assert.deepEqual(parseEveSyncMessage({ type: 'eve-sync-result', status: 'success', requestId: 'request-123', characterId: 2115345306 }), {
+    status: 'success', requestId: 'request-123', characterId: '2115345306',
+  })
+  assert.equal(parseEveSyncMessage({ type: 'other', status: 'success', requestId: 'request-123' }), null)
+  assert.equal(parseEveSyncMessage({ type: 'eve-sync-result', status: 'success', requestId: 'request 123' }), null)
+  assert.equal(parseEveSyncMessage({ type: 'eve-sync-result', status: 'success', requestId: 'request-123', characterId: 'not-numeric' }), null)
 })
 
 test('builds the owner-only management route without character state', () => {
