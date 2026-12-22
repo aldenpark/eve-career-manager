@@ -9,6 +9,17 @@ Private standalone project using clasp and TypeScript compatible build/bundling.
 ## Sheets
 User selects private Drive folder. Create spreadsheet for curated careers, activities, bonus taxonomy, source links, hull-to-activity tags and fitting metadata. Generated reference tabs read-only; editor tabs use headers/schema version and data validation lists. Keep source/evidence and stable keys. Batch values reads/writes and validate before exporting; show row-level errors. Use explicit import/publish flow: edit sheets -> validate diff -> generate versioned public curated JSON (exclude any personal notes/private fits) -> approved deploy. Owner chooses whether to publish curated categories or keep private. Avoid live per-card Sheets reads. Do not store EVE tokens, full raw SDE or mandatory duplicate character database. Optional non-secret private character exports are user-controlled.
 
+### Validated reference-sheet contract
+
+The pure contract in `packages/domain/reference-sheet.mjs` is the boundary for the future Apps Script adapter. It is schema version 1 and defines stable keys plus generated/editable status for each reference tab. It does not call Drive or Sheets and does not authorize an account operation.
+
+- Imports fail closed for unknown tabs, missing or duplicate stable keys, invalid `sourceUrl` schemes and fields resembling tokens, credentials, JWTs or authorization headers.
+- Canonical rows are sorted by stable key and object fields, so reordering a sheet does not create a false change. The adapter can compare `referenceRevision()` and skip an unchanged write.
+- Generated tabs are replaceable outputs. Editable tabs retain stable keys and must pass validation before a diff is published.
+- Character exports are outside this public reference contract; any private export needs a separate owner-approved schema and explicit Drive permissions.
+
+The remaining P8 work is Apps Script service wiring, private-folder selection, row-level Sheets validation/error reporting, and idempotent Docs/Sheets writes. Those require owner-session verification and are not performed by this PR.
+
 ## Docs
 Create/update "EVE Online – Ship & Career Reference" in chosen Drive folder, with proposed tabs:
 - Overview (careers, choosing ships, bonuses)

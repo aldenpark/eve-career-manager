@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { addSkillToPersonalPlan, createPersonalSkillPlan, expandPersonalSkillPlan, normalizePersonalSkillPlans, personalPlanProgress, removeSkillFromPersonalPlan } from './skill-plans.mjs'
+import { addSkillToPersonalPlan, createPersonalSkillPlan, expandPersonalSkillPlan, normalizePersonalSkillPlans, personalPlanProgress, personalPlanSkillStates, removeSkillFromPersonalPlan } from './skill-plans.mjs'
 
 const plan = createPersonalSkillPlan('  Exploration route  ', '2026-12-21T23:00:00.000Z')
 assert.equal(plan.name, 'Exploration route')
@@ -12,6 +12,17 @@ assert.deepEqual(removeSkillFromPersonalPlan(updated, 3413).skills, [])
 assert.deepEqual(personalPlanProgress(updated, [{ skillId: 3413, trainedLevel: 4 }], true), { completed: 0, total: 1 })
 assert.deepEqual(personalPlanProgress(updated, [{ skillId: 3413, trainedLevel: 5 }], true), { completed: 1, total: 1 })
 assert.deepEqual(personalPlanProgress(updated, [], false), { completed: null, total: 1 })
+assert.deepEqual(personalPlanSkillStates(
+  { ...updated, skills: [{ skillId: 3413, targetLevel: 5 }, { skillId: 3440, targetLevel: 3 }] },
+  [{ skillId: 3413, trainedLevel: 4 }, { skillId: 3440, trainedLevel: 3 }],
+  [{ queuePosition: 4, skillId: 3413, finishDate: '2026-12-23T00:00:00.000Z' }],
+  true,
+  true,
+), [
+  { skillId: 3413, targetLevel: 5, currentLevel: 4, complete: false, queueStatus: 'queued', queuePosition: 4, finishDate: '2026-12-23T00:00:00.000Z' },
+  { skillId: 3440, targetLevel: 3, currentLevel: 3, complete: true, queueStatus: 'not-queued', queuePosition: null, finishDate: null },
+])
+assert.equal(personalPlanSkillStates(updated, [], [], false, false)[0].queueStatus, 'unknown')
 const graph = [
   { skillId: 100, name: 'Hull Command', prerequisites: [{ skillId: 200, level: 2 }] },
   { skillId: 200, name: 'Spaceship Command', prerequisites: [{ skillId: 300, level: 3 }] },
