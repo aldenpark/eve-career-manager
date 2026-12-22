@@ -29,8 +29,8 @@ Store compact SDE attribute values by numeric attribute ID and keep matching att
 - `owners/{ownerUid}`: preferences, activeCharacterId, schema version; fixed allowlisted owner.
 - `owners/{uid}/characters/{characterId}`: name, corp/alliance IDs if fetched, connection status, lastSuccessfulSync, latestSnapshotId, clone status (unknown/manual/verified source), source metadata.
 - `.../characters/{id}/snapshots/{revision}`: total SP, unallocated SP (nullable), snapshot times, explicit skills/queue/attributes status, attributes, queue, skill counts; store skills/queue as subdocuments or bounded shards if necessary. Each skill record: skillId, trainedLevel, activeLevel, `skillPoints` (the ESI `skillpoints_in_skill` field). Queue entries: position, skillId, target level, optional start/finish time, SP fields. Missing or unavailable values remain unknown/null.
-- `owners/{uid}/fits/{fitId}`: personal fit, revision, modules, notes and provenance.
-- `owners/{uid}/plans/{planId}`: target, desired skills, assumptions, ordering, timestamps.
+- `owners/{uid}/fits/{fitId}`: allowlisted user-entered EFT name/raw text, parser status, source labels and timestamp. Parsed rows remain reproducible locally; no EVE token, character snapshot or public fit record is stored.
+- `owners/{uid}/plans/{planId}`: allowlisted user-entered personal plan name, pinned SDE skill IDs/target levels, source labels and timestamp. No character snapshot, queue state or credential is stored in the plan record.
 - `owners/{uid}/syncRuns/{runId}`: redacted status, timings, count, endpoint class, error code, next retry; no raw credentials.
 - `owners/{uid}/favorites/{key}`: hull/activity/fit identifiers.
 Client can read own snapshots only, not edit ESI data; allowed personal writes validated by rules. Script privileged writer restricted by IAM and application allowlist. Avoid one-document-per-calculated-bonus; compute lazily. Choose shard bounds with Firestore 1 MiB document limit in mind; avoid indexed large arrays/notes as appropriate. Query by selected character; no global scans.

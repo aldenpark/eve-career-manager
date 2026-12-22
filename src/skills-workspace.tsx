@@ -1,9 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { collection, deleteDoc, doc, getDocs, getFirestore, setDoc } from 'firebase/firestore'
 import { calculateQueueSkillProgress } from '../packages/domain/character-queue.mjs'
 import { dateValueMillis } from '../packages/domain/date-value.mjs'
 import { estimateSkillTraining } from '../packages/domain/skill-training.mjs'
-import { addSkillToPersonalPlan, createPersonalSkillPlan, estimatePersonalSkillPlan, expandPersonalSkillPlan, normalizePersonalSkillPlans, personalPlanProgress, removeSkillFromPersonalPlan } from '../packages/domain/skill-plans.mjs'
+import { addSkillToPersonalPlan, createPersonalSkillPlan, estimatePersonalSkillPlan, expandPersonalSkillPlan, normalizePersonalSkillPlans, personalPlanProgress, removeSkillFromPersonalPlan, type PersonalSkillPlan } from '../packages/domain/skill-plans.mjs'
+import { buildPersonalSkillPlanRecord, normalizePersonalSkillPlanRecord } from '../packages/domain/personal-skill-plan-record.mjs'
 import { buildSkillPrerequisiteGraph } from '../packages/domain/skill-graph.mjs'
+import { getSignedInOwner, signInOwner } from './auth'
+import { firebaseApp } from './firebase'
 import shipCatalog from '../data/generated/ship-catalog.json'
 
 type DateValue = string | { toDate: () => Date }
@@ -19,12 +23,13 @@ type SdeSkill = { skillId: number; groupId: number; name: string; prerequisites?
 type SkillGraphNode = { skillId: number; skillName: string; requiredLevel?: number; prerequisites: SkillGraphNode[]; status: 'known' | 'unknown' | 'cycle' }
 type SdeFaction = { factionId: number; name: string }
 type PlanTab = 'certified' | 'personal' | 'corporation'
-type PersonalSkillPlan = { id: string; name: string; createdAt: string | null; skills: Array<{ skillId: number; targetLevel: number }> }
+type PlanStorageStatus = 'loading' | 'local' | 'ready' | 'error'
 
 const sdeSkills = shipCatalog.skills as SdeSkill[]
 const skillsById = new Map(sdeSkills.map((skill) => [skill.skillId, skill]))
 const sdeFactions = shipCatalog.shipTreeFactions as SdeFaction[]
 const personalPlansStorageKey = 'eve-career-manager.personal-skill-plans.v1'
+const ownerFirestore = getFirestore(firebaseApp)
 
 function readPersonalSkillPlans(): PersonalSkillPlan[] {
   if (typeof localStorage === 'undefined') return []
@@ -167,6 +172,8 @@ function SkillPlans({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   const [career, setCareer] = useState('Explorer')
   const [factionId, setFactionId] = useState('all')
   const [personalPlans, setPersonalPlans] = useState<PersonalSkillPlan[]>(readPersonalSkillPlans)
+  const [planStorageStatus, setPlanStorageStatus] = useState<PlanStorageStatus>('loading')
+  const [planStorageError, setPlanStorageError] = useState('')
   const [selectedPlanId, setSelectedPlanId] = useState('')
   const [draftPlanName, setDraftPlanName] = useState('')
   const [newSkillId, setNewSkillId] = useState(String(sdeSkills[0]?.skillId ?? ''))
@@ -177,15 +184,76 @@ function SkillPlans({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   const expandedPlan = selectedPlan ? expandPersonalSkillPlan(selectedPlan, sdeSkills) : []
   const planEstimate = estimatePersonalSkillPlan(expandedPlan, sdeSkills, snapshot?.skills ?? [], snapshot?.attributes, snapshot?.skillsStatus === 'available', snapshot?.attributesStatus === 'available')
 
-  function savePlans(nextPlans: PersonalSkillPlan[]) {
+  async function loadPersonalPlans() {
+    setPlanStorageStatus('loading')
+    setPlanStorageError('')
+    const localPlans = readPersonalSkillPlans()
+    try {
+      const owner = await getSignedInOwner()
+      if (!owner) {
+        setPersonalPlans(localPlans)
+        setPlanStorageStatus('local')
+        return
+      }
+      const result = await getDocs(collection(ownerFirestore, 'owners', owner.uid, 'plans'))
+      const remotePlans = result.docs.flatMap((entry) => {
+        const plan = normalizePersonalSkillPlanRecord(entry.data(), entry.id)
+        return plan ? [plan] : []
+      })
+      if (remotePlans.length > 0 || localPlans.length === 0) {
+        setPersonalPlans(remotePlans)
+      } else {
+        // First owner sign-in migrates existing browser-local plans only when
+        // the private collection is empty; a non-empty remote library wins.
+        await Promise.all(localPlans.map((plan) => setDoc(doc(ownerFirestore, 'owners', owner.uid, 'plans', plan.id), buildPersonalSkillPlanRecord(plan))))
+        setPersonalPlans(localPlans)
+      }
+      setPlanStorageStatus('ready')
+    } catch (error) {
+      setPlanStorageStatus('error')
+      setPlanStorageError(error instanceof Error ? error.message : 'Private skill plans could not be loaded.')
+    }
+  }
+
+  async function savePlans(nextPlans: PersonalSkillPlan[], changedPlan?: PersonalSkillPlan, removedPlanId?: string) {
     setPersonalPlans(nextPlans)
     writePersonalSkillPlans(nextPlans)
+    setPlanStorageError('')
+    try {
+      const owner = await getSignedInOwner()
+      if (!owner) {
+        setPlanStorageStatus('local')
+        return
+      }
+      if (removedPlanId) await deleteDoc(doc(ownerFirestore, 'owners', owner.uid, 'plans', removedPlanId))
+      // Keep Spark writes bounded: normal edits touch one plan document, not
+      // the entire private library.
+      if (changedPlan) await setDoc(doc(ownerFirestore, 'owners', owner.uid, 'plans', changedPlan.id), buildPersonalSkillPlanRecord(changedPlan))
+      setPlanStorageStatus('ready')
+    } catch (error) {
+      setPlanStorageStatus('error')
+      setPlanStorageError(error instanceof Error ? error.message : 'Private skill plan could not be saved.')
+    }
   }
+
+  async function signInAndSyncPlans() {
+    setPlanStorageStatus('loading')
+    setPlanStorageError('')
+    try {
+      await signInOwner()
+      await loadPersonalPlans()
+    } catch (error) {
+      setPlanStorageStatus('error')
+      setPlanStorageError(error instanceof Error ? error.message : 'Owner sign-in for skill plans failed.')
+    }
+  }
+
+  useEffect(() => { void loadPersonalPlans() }, [])
 
   function createPlan() {
     if (!draftPlanName.trim()) return
     const plan = createPersonalSkillPlan(draftPlanName)
-    savePlans([...personalPlans, plan])
+    void savePlans([...personalPlans, plan], plan)
     setSelectedPlanId(plan.id)
     setDraftPlanName('')
   }
@@ -193,18 +261,18 @@ function SkillPlans({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   function addSkill() {
     if (!selectedPlan) return
     const updated = addSkillToPersonalPlan(selectedPlan, Number(newSkillId), Number(newSkillLevel))
-    savePlans(personalPlans.map((plan) => plan.id === updated.id ? updated : plan))
+    void savePlans(personalPlans.map((plan) => plan.id === updated.id ? updated : plan), updated)
   }
 
   function removeSkill(skillId: number) {
     if (!selectedPlan) return
     const updated = removeSkillFromPersonalPlan(selectedPlan, skillId)
-    savePlans(personalPlans.map((plan) => plan.id === updated.id ? updated : plan))
+    void savePlans(personalPlans.map((plan) => plan.id === updated.id ? updated : plan), updated)
   }
 
   function deletePlan(planId: string) {
     const nextPlans = personalPlans.filter((plan) => plan.id !== planId)
-    savePlans(nextPlans)
+    void savePlans(nextPlans, undefined, planId)
     if (selectedPlanId === planId) setSelectedPlanId(nextPlans[0]?.id ?? '')
   }
 
@@ -212,7 +280,7 @@ function SkillPlans({ snapshot }: { snapshot: SkillsSnapshot | null }) {
     ? <div className="skills-plan-empty"><span className="skills-plan-icon">◈</span><h3>Official AIR and faction plan inventory is not imported yet.</h3><p>{career} / {factionName} plans will appear here only after their official labels, skill lists, source and redistribution status are verified.</p></div>
     : tab === 'corporation'
       ? <div className="skills-plan-empty"><span className="skills-plan-icon">◈</span><h3>Corporation plans are not connected to this owner-only app.</h3><p>Corporation plans are a future source integration, not a fabricated local list.</p></div>
-      : <div className="personal-plans-content"><div className="personal-plan-create"><label>New personal plan<input aria-label="New personal plan name" value={draftPlanName} onChange={(event) => setDraftPlanName(event.target.value)} placeholder="e.g. Exploration frigate" maxLength={80} /></label><button type="button" className="character-action" onClick={createPlan}>Create personal plan</button></div><p className="source-note">Personal plans are stored in this browser only. They contain SDE skill IDs and target levels; they do not upload character data or claim official AIR/faction content.</p>{personalPlans.length === 0 ? <div className="skills-plan-empty"><span className="skills-plan-icon">◈</span><h3>No personal skill plans have been created.</h3><p>Create a private plan, then add SDE skills and target levels.</p></div> : <div className="personal-plan-layout"><aside className="personal-plan-list" aria-label="Personal plans">{personalPlans.map((plan) => { const progress = personalPlanProgress(plan, snapshot?.skills ?? [], snapshot?.skillsStatus === 'available'); return <button type="button" className={selectedPlan?.id === plan.id ? 'selected' : ''} key={plan.id} onClick={() => setSelectedPlanId(plan.id)}><strong>{plan.name}</strong><span>{progress.completed == null ? 'Progress unknown' : `${progress.completed}/${progress.total} complete`}</span></button> })}</aside>{selectedPlan && <section className="personal-plan-detail"><div className="section-heading"><div><p className="eyebrow">BROWSER-LOCAL PLAN</p><h3>{selectedPlan.name}</h3></div><button type="button" className="text-button" onClick={() => deletePlan(selectedPlan.id)}>Delete plan</button></div><div className="personal-plan-add"><label>Add skill<select aria-label="Add skill to personal plan" value={newSkillId} onChange={(event) => setNewSkillId(event.target.value)}>{sdeSkills.map((skill) => <option value={skill.skillId} key={skill.skillId}>{skill.name}</option>)}</select></label><label>Target level<select aria-label="Target skill level" value={newSkillLevel} onChange={(event) => setNewSkillLevel(event.target.value)}>{[1, 2, 3, 4, 5].map((level) => <option value={level} key={level}>{level}</option>)}</select></label><button type="button" className="character-action" onClick={addSkill}>Add skill</button></div>{selectedPlan.skills.length === 0 ? <p className="skills-empty">No skills in this plan yet.</p> : <><div className="personal-plan-skills">{selectedPlan.skills.map((entry) => { const state = getSkillState(snapshot, entry.skillId); const current = snapshot?.skillsStatus === 'available' ? state?.trainedLevel ?? 0 : null; return <div className="personal-plan-skill" key={entry.skillId}><div><strong>{skillName(entry.skillId)}</strong><small>Target level {entry.targetLevel}/5 · Current {current == null ? 'unknown' : `${current}/5`}</small></div><button type="button" className="text-button" onClick={() => removeSkill(entry.skillId)}>Remove</button></div> })}</div><section className="personal-plan-order" aria-label="Deterministic training order"><div className="section-heading"><h4>Training order preview</h4><span className="source-pill">{expandedPlan.length} targets · {planEstimateLabel(planEstimate)}</span></div><p className="source-note">Direct SDE prerequisites are expanded and shared targets are merged at the highest required level. Baseline time uses current ESI skill SP and attributes; ESI queue finish times remain authoritative. Unknown data stays unknown.</p><ol>{expandedPlan.map((entry) => { const state = getSkillState(snapshot, entry.skillId); const current = snapshot?.skillsStatus === 'available' ? state?.trainedLevel ?? 0 : null; const status = entry.status === 'unknown' ? 'Unknown SDE skill' : entry.status === 'cycle' ? 'SDE prerequisite cycle' : entry.source === 'prerequisite' ? 'Prerequisite' : 'Plan target'; return <li key={`${entry.skillId}-${entry.source}`}><div><strong>{entry.skillName}</strong><small>Target {entry.targetLevel}/5 · Current {current == null ? 'unknown' : `${current}/5`} · {status} · {trainingEstimateLabel(snapshot, entry.skillId, entry.targetLevel)}</small></div></li> })}</ol></section></>}</section>}</div>}</div>
+      : <div className="personal-plans-content"><div className="personal-plan-create"><label>New personal plan<input aria-label="New personal plan name" value={draftPlanName} onChange={(event) => setDraftPlanName(event.target.value)} placeholder="e.g. Exploration frigate" maxLength={80} /></label><button type="button" className="character-action" onClick={createPlan}>Create personal plan</button></div><p className="source-note">{planStorageStatus === 'ready' ? 'Private plans sync through the owner-only Firestore collection.' : planStorageStatus === 'local' ? 'Plans are browser-local until you sign in as the configured owner.' : planStorageStatus === 'loading' ? 'Checking private plan storage…' : 'Private plan storage is unavailable; browser-local edits remain available.'} They contain SDE skill IDs and target levels; they do not upload character data or claim official AIR/faction content.</p>{planStorageStatus === 'local' && <button type="button" className="text-button" onClick={() => void signInAndSyncPlans()}>Sign in to sync plans</button>}{planStorageError && <p className="unknown-box">{planStorageError}</p>}{personalPlans.length === 0 ? <div className="skills-plan-empty"><span className="skills-plan-icon">◈</span><h3>No personal skill plans have been created.</h3><p>Create a private plan, then add SDE skills and target levels.</p></div> : <div className="personal-plan-layout"><aside className="personal-plan-list" aria-label="Personal plans">{personalPlans.map((plan) => { const progress = personalPlanProgress(plan, snapshot?.skills ?? [], snapshot?.skillsStatus === 'available'); return <button type="button" className={selectedPlan?.id === plan.id ? 'selected' : ''} key={plan.id} onClick={() => setSelectedPlanId(plan.id)}><strong>{plan.name}</strong><span>{progress.completed == null ? 'Progress unknown' : `${progress.completed}/${progress.total} complete`}</span></button> })}</aside>{selectedPlan && <section className="personal-plan-detail"><div className="section-heading"><div><p className="eyebrow">{planStorageStatus === 'ready' ? 'PRIVATE OWNER PLAN' : 'BROWSER-LOCAL PLAN'}</p><h3>{selectedPlan.name}</h3></div><button type="button" className="text-button" onClick={() => deletePlan(selectedPlan.id)}>Delete plan</button></div><div className="personal-plan-add"><label>Add skill<select aria-label="Add skill to personal plan" value={newSkillId} onChange={(event) => setNewSkillId(event.target.value)}>{sdeSkills.map((skill) => <option value={skill.skillId} key={skill.skillId}>{skill.name}</option>)}</select></label><label>Target level<select aria-label="Target skill level" value={newSkillLevel} onChange={(event) => setNewSkillLevel(event.target.value)}>{[1, 2, 3, 4, 5].map((level) => <option value={level} key={level}>{level}</option>)}</select></label><button type="button" className="character-action" onClick={addSkill}>Add skill</button></div>{selectedPlan.skills.length === 0 ? <p className="skills-empty">No skills in this plan yet.</p> : <><div className="personal-plan-skills">{selectedPlan.skills.map((entry) => { const state = getSkillState(snapshot, entry.skillId); const current = snapshot?.skillsStatus === 'available' ? state?.trainedLevel ?? 0 : null; return <div className="personal-plan-skill" key={entry.skillId}><div><strong>{skillName(entry.skillId)}</strong><small>Target level {entry.targetLevel}/5 · Current {current == null ? 'unknown' : `${current}/5`}</small></div><button type="button" className="text-button" onClick={() => removeSkill(entry.skillId)}>Remove</button></div> })}</div><section className="personal-plan-order" aria-label="Deterministic training order"><div className="section-heading"><h4>Training order preview</h4><span className="source-pill">{expandedPlan.length} targets · {planEstimateLabel(planEstimate)}</span></div><p className="source-note">Direct SDE prerequisites are expanded and shared targets are merged at the highest required level. Baseline time uses current ESI skill SP and attributes; ESI queue finish times remain authoritative. Unknown data stays unknown.</p><ol>{expandedPlan.map((entry) => { const state = getSkillState(snapshot, entry.skillId); const current = snapshot?.skillsStatus === 'available' ? state?.trainedLevel ?? 0 : null; const status = entry.status === 'unknown' ? 'Unknown SDE skill' : entry.status === 'cycle' ? 'SDE prerequisite cycle' : entry.source === 'prerequisite' ? 'Prerequisite' : 'Plan target'; return <li key={`${entry.skillId}-${entry.source}`}><div><strong>{entry.skillName}</strong><small>Target {entry.targetLevel}/5 · Current {current == null ? 'unknown' : `${current}/5`} · {status} · {trainingEstimateLabel(snapshot, entry.skillId, entry.targetLevel)}</small></div></li> })}</ol></section></>}</section>}</div>}</div>
   return <section className="skills-plans"><div className="skills-tabs" role="tablist" aria-label="Skill plan type">{(['certified', 'personal', 'corporation'] as PlanTab[]).map((entry) => <button type="button" role="tab" aria-selected={tab === entry} className={tab === entry ? 'active' : ''} key={entry} onClick={() => setTab(entry)}>{labels[entry]}</button>)}</div>{tab === 'certified' && <div className="skills-plan-filters"><span>Plan family</span>{['Explorer', 'Enforcer', 'Industrialist', 'Soldier'].map((entry) => <button type="button" className={career === entry ? 'active' : ''} key={entry} onClick={() => setCareer(entry)}>{entry}</button>)}<label>Faction context<select aria-label="Faction plan context" value={factionId} onChange={(event) => setFactionId(event.target.value)}><option value="all">All factions</option>{sdeFactions.map((entry) => <option value={entry.factionId} key={entry.factionId}>{entry.name}</option>)}</select></label></div>}{planContent}</section>
 }
 
