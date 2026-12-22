@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResult, type ShipPrerequisite } from './ship-eligibility'
+import { filterModules } from './module-filter'
 
 type ModuleRecord = {
   typeId: number
@@ -48,14 +49,7 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
   const groups = useMemo(() => [...new Map((catalog?.modules ?? []).map((module) => [module.groupId, module.group])).entries()].sort((left, right) => left[1].localeCompare(right[1])), [catalog])
   const visible = useMemo(() => {
     if (!catalog) return []
-    const normalizedSearch = search.trim().toLowerCase()
-    return catalog.modules.filter((module) => {
-      if (normalizedSearch && ![module.name, module.group, module.description].join(' ').toLowerCase().includes(normalizedSearch)) return false
-      if (group !== 'all' && String(module.groupId) !== group) return false
-      if (tech !== 'all' && String(module.techLevel) !== tech) return false
-      if (onlyUsable && evaluateShipEligibility(module.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available').status !== 'eligible') return false
-      return true
-    })
+    return filterModules(catalog.modules, { search, group, tech, onlyUsable }, snapshot?.skills, snapshot?.skillsStatus === 'available')
   }, [catalog, group, onlyUsable, search, snapshot, tech])
 
   return <section className="panel module-browser" aria-label="Module browser">
