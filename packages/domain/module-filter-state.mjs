@@ -2,6 +2,7 @@ export const defaultModuleFilterState = {
   search: '',
   group: 'all',
   tech: 'all',
+  meta: 'all',
 }
 
 /**
@@ -14,6 +15,7 @@ export function parseModuleFilterState(search = '') {
     search: params.get('moduleQ') ?? defaultModuleFilterState.search,
     group: params.get('moduleGroup') ?? defaultModuleFilterState.group,
     tech: params.get('moduleTech') ?? defaultModuleFilterState.tech,
+    meta: params.get('moduleMeta') ?? defaultModuleFilterState.meta,
   }
 }
 
@@ -22,5 +24,6 @@ export function serializeModuleFilterState(state) {
   if (state.search.trim()) params.set('moduleQ', state.search.trim())
   if (state.group !== defaultModuleFilterState.group) params.set('moduleGroup', state.group)
   if (state.tech !== defaultModuleFilterState.tech) params.set('moduleTech', state.tech)
+  if (state.meta !== defaultModuleFilterState.meta) params.set('moduleMeta', state.meta)
   return params
 }

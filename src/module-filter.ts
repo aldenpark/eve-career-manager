@@ -6,6 +6,7 @@ export type ModuleFilterRecord = {
   group: string
   groupId: number
   techLevel: number | null
+  metaGroup: string | null
   prerequisites: ShipPrerequisite[]
 }
 
@@ -13,6 +14,7 @@ export type ModuleFilterOptions = {
   search?: string
   group?: string
   tech?: string
+  meta?: string
   onlyUsable?: boolean
 }
 
@@ -31,6 +33,7 @@ export function filterModules<T extends ModuleFilterRecord>(
     if (normalizedSearch && ![module.name, module.group, module.description].join(' ').toLowerCase().includes(normalizedSearch)) return false
     if (options.group && options.group !== 'all' && String(module.groupId) !== options.group) return false
     if (options.tech && options.tech !== 'all' && String(module.techLevel) !== options.tech) return false
+    if (options.meta && options.meta !== 'all' && module.metaGroup !== options.meta) return false
     if (options.onlyUsable && evaluateShipEligibility(module.prerequisites, skills, skillsComplete).status !== 'eligible') return false
     return true
   })
