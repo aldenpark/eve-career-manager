@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { parseModuleFilterState, serializeModuleFilterState } from '../packages/domain/module-filter-state.mjs'
 import { validateFitResources } from '../packages/domain/fit-validation.mjs'
 import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResult, type ShipPrerequisite } from './ship-eligibility'
+import { type CloneGrade } from '../packages/domain/clone-eligibility.mjs'
 import { filterModules } from './module-filter'
 import shipCatalog from '../data/generated/ship-catalog.json'
 
@@ -21,6 +22,7 @@ type ShipRecord = { typeId: number; name: string; faction: string; shipTreeGroup
 type CharacterSnapshot = { skillsStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'; skills?: CharacterSkillLevel[] }
 
 const ships = shipCatalog.ships as ShipRecord[]
+const cloneGrades = shipCatalog.cloneGrades as CloneGrade[]
 
 function formatValue(value: number | null): string {
   return value == null ? 'Unknown' : Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, '')
@@ -72,6 +74,7 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
   const [group, setGroup] = useState(initialFilters.group)
   const [tech, setTech] = useState(initialFilters.tech)
   const [meta, setMeta] = useState(initialFilters.meta)
+  const [cloneGrade, setCloneGrade] = useState(initialFilters.cloneGrade)
   const [onlyUsable, setOnlyUsable] = useState(false)
   const [selectedShipId, setSelectedShipId] = useState('')
   const [selectedModuleIds, setSelectedModuleIds] = useState<number[]>([])
@@ -98,17 +101,18 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
     // Keep only public module filter keys in the URL. The usability toggle is
     // character-dependent and must stay local to the current browser state.
     const url = new URL(window.location.href)
-    for (const key of ['moduleQ', 'moduleGroup', 'moduleTech', 'moduleMeta']) url.searchParams.delete(key)
-    for (const [key, value] of serializeModuleFilterState({ search, group, tech, meta })) url.searchParams.set(key, value)
+    for (const key of ['moduleQ', 'moduleGroup', 'moduleTech', 'moduleMeta', 'moduleClone']) url.searchParams.delete(key)
+    for (const [key, value] of serializeModuleFilterState({ search, group, tech, meta, cloneGrade })) url.searchParams.set(key, value)
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
-  }, [group, meta, search, tech])
+  }, [cloneGrade, group, meta, search, tech])
 
   const groups = useMemo(() => [...new Map((catalog?.modules ?? []).map((module) => [module.groupId, module.group])).entries()].sort((left, right) => left[1].localeCompare(right[1])), [catalog])
   const metaGroups = useMemo(() => [...new Set((catalog?.modules ?? []).map((module) => module.metaGroup).filter((value): value is string => Boolean(value)))].sort((left, right) => left.localeCompare(right)), [catalog])
+  const selectedCloneGrade = cloneGrades.find((grade) => String(grade.cloneGradeId) === cloneGrade)
   const visible = useMemo(() => {
     if (!catalog) return []
-    return filterModules(catalog.modules, { search, group, tech, meta, onlyUsable }, snapshot?.skills, snapshot?.skillsStatus === 'available')
-  }, [catalog, group, meta, onlyUsable, search, snapshot, tech])
+    return filterModules(catalog.modules, { search, group, tech, meta, cloneGrade: selectedCloneGrade, onlyUsable }, snapshot?.skills, snapshot?.skillsStatus === 'available')
+  }, [catalog, group, meta, onlyUsable, search, selectedCloneGrade, snapshot, tech])
   const selectedShip = ships.find((ship) => String(ship.typeId) === selectedShipId)
   const selectedModules = useMemo(() => (catalog?.modules ?? []).filter((module) => selectedModuleIds.includes(module.typeId)), [catalog, selectedModuleIds])
 
@@ -120,9 +124,9 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
 
   return <section className="panel module-browser" aria-label="Module browser">
     <div className="section-heading"><div><p className="eyebrow">PUBLIC SDE FITTING DATA</p><h2>Module catalogue</h2></div><span className="source-pill">{catalog?.coverage ?? 'Loading pinned SDE…'}</span></div>
-    <p className="source-note">Module fitting status compares direct SDE skill prerequisites with the character’s active ESI levels. CPU, powergrid and calibration values are base module requirements. Public module filters are shareable; the character-dependent usability toggle stays local. Slot restrictions, charges, ship restrictions, clone rules and full fit validation are not inferred.</p>
+    <p className="source-note">Module fitting status compares direct SDE skill prerequisites with the character’s active ESI levels. CPU, powergrid and calibration values are base module requirements. The account restriction filter is an Alpha skill-ceiling what-if from the pinned SDE; it does not identify this character’s account state. Public module filters are shareable; the character-dependent usability toggle stays local. Slot restrictions, charges, ship restrictions, clone rules and full fit validation are not inferred.</p>
     {loadError ? <p className="unknown-box">{loadError}</p> : !catalog ? <p className="source-note">Loading the pinned SDE module catalogue…</p> : <>
-      <div className="filter-grid module-filters"><label>Search modules<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Afterburner, railgun, cloak…" /></label><label>Inventory group (SDE)<select value={group} onChange={(event) => setGroup(event.target.value)}><option value="all">All module groups</option>{groups.map(([id, name]) => <option value={id} key={id}>{name}</option>)}</select></label><label>Technology (SDE)<select value={tech} onChange={(event) => setTech(event.target.value)}><option value="all">All technology levels</option><option value="1">Tech I</option><option value="2">Tech II</option><option value="3">Tech III</option></select></label><label>Meta group (SDE)<select value={meta} onChange={(event) => setMeta(event.target.value)}><option value="all">All meta groups</option>{metaGroups.map((entry) => <option value={entry} key={entry}>{entry}</option>)}</select></label></div>
+      <div className="filter-grid module-filters"><label>Search modules<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Afterburner, railgun, cloak…" /></label><label>Inventory group (SDE)<select value={group} onChange={(event) => setGroup(event.target.value)}><option value="all">All module groups</option>{groups.map(([id, name]) => <option value={id} key={id}>{name}</option>)}</select></label><label>Technology (SDE)<select value={tech} onChange={(event) => setTech(event.target.value)}><option value="all">All technology levels</option><option value="1">Tech I</option><option value="2">Tech II</option><option value="3">Tech III</option></select></label><label>Meta group (SDE)<select value={meta} onChange={(event) => setMeta(event.target.value)}><option value="all">All meta groups</option>{metaGroups.map((entry) => <option value={entry} key={entry}>{entry}</option>)}</select></label><label>Account restriction (SDE what-if)<select value={cloneGrade} onChange={(event) => setCloneGrade(event.target.value)}><option value="all">No Alpha ceiling</option>{cloneGrades.map((grade) => <option value={grade.cloneGradeId} key={grade.cloneGradeId}>{grade.name}</option>)}</select></label></div>
       <div className="eligibility-row"><label className="disabled-control"><input type="checkbox" checked={onlyUsable} disabled={!snapshot?.skills || snapshot.skillsStatus !== 'available'} onChange={(event) => setOnlyUsable(event.target.checked)} /> Only modules I can use</label><span>{snapshot?.skillsStatus === 'available' ? 'Uses active skill levels from the latest snapshot.' : 'Connect a complete character snapshot to evaluate module prerequisites.'}</span><span>{visible.length} matching modules</span></div>
       <div className="fit-resource-controls"><label>Fit resource ship<select value={selectedShipId} onChange={(event) => setSelectedShipId(event.target.value)}><option value="">Choose a ship…</option>{ships.map((ship) => <option value={ship.typeId} key={ship.typeId}>{ship.name} · {ship.faction}</option>)}</select></label><span>{selectedModules.length} module{selectedModules.length === 1 ? '' : 's'} selected</span><button type="button" className="text-button" onClick={() => setSelectedModuleIds([])} disabled={selectedModuleIds.length === 0}>Clear selected modules</button></div>
       <FitResourcePanel ship={selectedShip} modules={selectedModules} />

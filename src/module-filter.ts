@@ -1,4 +1,5 @@
 import { evaluateShipEligibility, type CharacterSkillLevel, type ShipPrerequisite } from './ship-eligibility.ts'
+import { evaluateCloneSkillEligibility, type CloneGrade } from '../packages/domain/clone-eligibility.mjs'
 
 export type ModuleFilterRecord = {
   name: string
@@ -15,6 +16,7 @@ export type ModuleFilterOptions = {
   group?: string
   tech?: string
   meta?: string
+  cloneGrade?: CloneGrade
   onlyUsable?: boolean
 }
 
@@ -34,6 +36,7 @@ export function filterModules<T extends ModuleFilterRecord>(
     if (options.group && options.group !== 'all' && String(module.groupId) !== options.group) return false
     if (options.tech && options.tech !== 'all' && String(module.techLevel) !== options.tech) return false
     if (options.meta && options.meta !== 'all' && module.metaGroup !== options.meta) return false
+    if (options.cloneGrade && evaluateCloneSkillEligibility(module.prerequisites, options.cloneGrade).status !== 'eligible') return false
     if (options.onlyUsable && evaluateShipEligibility(module.prerequisites, skills, skillsComplete).status !== 'eligible') return false
     return true
   })

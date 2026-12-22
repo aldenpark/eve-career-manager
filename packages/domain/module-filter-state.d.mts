@@ -3,6 +3,7 @@ export type ModuleFilterState = {
   group: string
   tech: string
   meta: string
+  cloneGrade: string
 }
 
 export const defaultModuleFilterState: ModuleFilterState
