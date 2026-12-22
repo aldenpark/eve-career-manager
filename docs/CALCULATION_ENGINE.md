@@ -9,7 +9,7 @@ Supported MVP: explicit verified trait magnitude, fixed and simple linear/scalar
 
 ## Eligibility
 
-The current ship browser implements the first bounded case across the generated 430-record SDE catalogue: direct hull skill prerequisites from pinned SDE `typeDogma` records, checked with active skill levels from the latest complete character snapshot. It does not claim module fitting eligibility, clone eligibility, or transitive prerequisite completeness yet.
+The current ship browser implements the first bounded case across the generated 430-record SDE catalogue: direct hull skill prerequisites from pinned SDE `typeDogma` records, checked with active skill levels from the latest complete character snapshot. A separate pure fit-resource validator now compares selected module CPU, powergrid and calibration requirements with the ship's base SDE capacities. Missing attributes remain `unknown`; the validator does not claim module slot, hardpoint, ship-restriction, clone or full Dogma validity.
 
 Build DAG from explicit requiredSkill/level relationships verified against SDE. Recursively compute transitive closure, maximum target per skill, detect cycles/missing IDs, memoize. Evaluate active levels and verified account/hull restrictions for current use; use trained/SP for progress and projected level. Distinguish:
 - can fly / missing active skills / clone restricted / unknown;
