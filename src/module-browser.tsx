@@ -17,7 +17,7 @@ type ModuleRecord = {
   fitting: { cpuUsage: number | null; powergridUsage: number | null; calibrationCost: number | null }
 }
 type ModuleCatalog = { coverage: string; sdeRelease: string; modules: ModuleRecord[] }
-type ShipRecord = { typeId: number; name: string; faction: string; shipTreeGroup: string | null; group: string; fitting: { cpuOutput: number | null; powergridOutput: number | null; calibration: number | null } }
+type ShipRecord = { typeId: number; name: string; faction: string; shipTreeGroup: string | null; group: string; fitting: { cpuOutput: number | null; powergridOutput: number | null; calibration: number | null; highSlots: number | null; mediumSlots: number | null; lowSlots: number | null; rigSlots: number | null; turretHardpoints: number | null; launcherHardpoints: number | null; droneCapacity: number | null; droneBandwidth: number | null } }
 type CharacterSnapshot = { skillsStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'; skills?: CharacterSkillLevel[] }
 
 const ships = shipCatalog.ships as ShipRecord[]
@@ -50,8 +50,18 @@ function FitResourcePanel({ ship, modules }: { ship: ShipRecord | undefined; mod
     ['Calibration', validation.resources.calibration],
   ] as const
   const overall = validation.status === 'within-limits' ? 'Within base limits' : validation.status === 'exceeded' ? 'Over base limit' : 'Unknown'
+  const fittingReference = [
+    ['High slots', ship.fitting.highSlots],
+    ['Medium slots', ship.fitting.mediumSlots],
+    ['Low slots', ship.fitting.lowSlots],
+    ['Rig slots', ship.fitting.rigSlots],
+    ['Turret hardpoints', ship.fitting.turretHardpoints],
+    ['Launcher hardpoints', ship.fitting.launcherHardpoints],
+    ['Drone bay m³', ship.fitting.droneCapacity],
+    ['Drone bandwidth', ship.fitting.droneBandwidth],
+  ] as const
 
-  return <section className="fit-resource-panel" aria-label="Fit resource checker"><div className="fit-resource-heading"><div><p className="eyebrow">READ-ONLY SDE PROJECTION</p><h3>Base fit resource checker</h3><p className="source-note">{ship.name} · {ship.faction} · {ship.shipTreeGroup ?? ship.group}</p></div><strong className={`fit-resource-status ${validation.status}`}>{overall}</strong></div><div className="fit-resource-grid">{resources.map(([label, resource]) => <div className={`fit-resource-card ${resource.status}`} key={label}><div><span>{label}</span><strong>{resourceStatusLabel(resource.status)}</strong></div><small>Used {resourceValue(resource.used)} · Capacity {resourceValue(resource.capacity)}</small><small>Remaining {resourceValue(resource.remaining)}</small></div>)}</div><p className="source-note">This compares base SDE resource fields only. Slot counts, hardpoints, module restrictions, clone limits and full Dogma effects remain unvalidated.</p></section>
+  return <section className="fit-resource-panel" aria-label="Fit resource checker"><div className="fit-resource-heading"><div><p className="eyebrow">READ-ONLY SDE PROJECTION</p><h3>Base fit resource checker</h3><p className="source-note">{ship.name} · {ship.faction} · {ship.shipTreeGroup ?? ship.group}</p></div><strong className={`fit-resource-status ${validation.status}`}>{overall}</strong></div><div className="fit-resource-grid">{resources.map(([label, resource]) => <div className={`fit-resource-card ${resource.status}`} key={label}><div><span>{label}</span><strong>{resourceStatusLabel(resource.status)}</strong></div><small>Used {resourceValue(resource.used)} · Capacity {resourceValue(resource.capacity)}</small><small>Remaining {resourceValue(resource.remaining)}</small></div>)}</div><div className="fit-capacity-reference"><h4>Base slot and hardpoint reference</h4><div className="fit-capacity-grid">{fittingReference.map(([label, value]) => <div key={label}><span>{label}</span><strong>{resourceValue(value)}</strong></div>)}</div></div><p className="source-note">Resource values and the slot/hardpoint reference come from the pinned SDE. Module slot compatibility, ship restrictions, clone limits and full Dogma effects remain unvalidated.</p></section>
 }
 
 export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null }) {
