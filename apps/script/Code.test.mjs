@@ -113,18 +113,15 @@ assert.equal(context.eveRefreshTokenKey_('2115345306'), 'EVE_REFRESH_TOKEN_21153
 assert.equal(context.normalizeCharacterId_(''), null)
 assert.throws(() => context.normalizeCharacterId_('not-an-id'), /Invalid EVE character ID/)
 assert.throws(() => context.eveRefreshTokenKey_(), /Missing EVE character ID/)
-assert.equal(context.syncReturnUrl_('success'), 'https://eve-career-manager.web.app/?view=characters&sync=success')
-assert.equal(context.syncReturnUrl_('failed'), 'https://eve-career-manager.web.app/?view=characters&sync=failed')
-assert.throws(() => context.syncReturnUrl_('partial'), /Invalid sync result status/)
 assert.equal(context.syncRequestId_('request-123'), 'request-123')
 assert.equal(context.syncRequestId_('request 123'), null)
-assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /sync=success/)
 assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /postMessage/)
 assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /window\.top\.postMessage/)
 assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /eve-sync-result/)
 assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /data-message=/)
+assert.match(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /Close this window/)
+assert.doesNotMatch(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').content, /Return to EVE Career Manager/)
 assert.equal(context.renderSyncResultPage_(true, '<p>ok</p>', 'request-123', '2115345306').xFrameOptionsMode, 'ALLOWALL')
-assert.match(context.renderSyncResultPage_(false, '<p>failed</p>', 'request-123', '2115345306').content, /sync=failed/)
 
 const validClaims = {
   iss: 'https://login.eveonline.com',
