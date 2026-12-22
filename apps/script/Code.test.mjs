@@ -5,16 +5,23 @@ import vm from 'node:vm'
 const source = await readFile(new URL('./Code.js', import.meta.url), 'utf8')
 const verifyCalls = []
 const revokeCalls = []
+const refreshCalls = []
 const scriptCacheValues = new Map()
 const scriptPropertyValues = {}
 let verifyStatus = 200
 let revokeStatus = 200
+let refreshStatus = 200
+let refreshBody = { access_token: 'access-token', refresh_token: 'rotated-refresh-token', scope: 'esi-skills.read_skills.v1' }
 const context = {
   UrlFetchApp: {
     fetch(url, options) {
       if (url === 'https://login.eveonline.com/v2/oauth/revoke') {
         revokeCalls.push({ url, options })
         return { getResponseCode: () => revokeStatus }
+      }
+      if (url === 'https://login.eveonline.com/v2/oauth/token') {
+        refreshCalls.push({ url, options })
+        return { getResponseCode: () => refreshStatus, getContentText: () => JSON.stringify(refreshBody) }
       }
       verifyCalls.push({ url, options })
       return { getResponseCode: () => verifyStatus }
@@ -151,6 +158,20 @@ assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN_211
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN: 'legacy' }), '2115345306'), 'EVE_REFRESH_TOKEN')
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN: 'legacy', EVE_ACTIVE_CHARACTER_ID: '2115345307' }), '2115345306'), 'EVE_REFRESH_TOKEN_2115345306')
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN_2115345307: 'token-b', EVE_ACTIVE_CHARACTER_ID: '2115345307' }), null), 'EVE_REFRESH_TOKEN_2115345307')
+
+const rotatingProperties = mutableProperties({
+  EVE_CLIENT_ID: 'client-id',
+  EVE_CLIENT_SECRET: 'client-secret',
+  EVE_REFRESH_TOKEN_2115345306: 'token-a',
+  EVE_REFRESH_TOKEN_2115345307: 'token-b',
+  EVE_ACTIVE_CHARACTER_ID: '2115345306',
+})
+const rotatedAccessToken = context.refreshEveAccessToken_(rotatingProperties, '2115345307')
+assert.equal(rotatedAccessToken, 'access-token')
+assert.equal(refreshCalls.at(-1).options.payload.refresh_token, 'token-b')
+assert.equal(rotatingProperties.values.EVE_REFRESH_TOKEN_2115345307, 'rotated-refresh-token')
+assert.equal(rotatingProperties.values.EVE_REFRESH_TOKEN_2115345306, 'token-a')
+assert.equal(rotatingProperties.values.EVE_LAST_GRANTED_SCOPES, 'esi-skills.read_skills.v1')
 
 const migratedProperties = mutableProperties({ EVE_REFRESH_TOKEN: 'legacy', EVE_ACTIVE_CHARACTER_ID: '2115345306' })
 context.migrateLegacyRefreshToken_(migratedProperties, '2115345306')
