@@ -49,6 +49,12 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
   }, [])
 
   useEffect(() => {
+    // A character-dependent filter cannot remain active after its private
+    // evidence disappears; otherwise an unavailable snapshot looks empty.
+    if (snapshot?.skillsStatus !== 'available') setOnlyUsable(false)
+  }, [snapshot?.skillsStatus])
+
+  useEffect(() => {
     // Keep only public module filter keys in the URL. The usability toggle is
     // character-dependent and must stay local to the current browser state.
     const url = new URL(window.location.href)

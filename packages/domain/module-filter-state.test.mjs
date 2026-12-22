@@ -7,6 +7,7 @@ assert.deepEqual(parsed, { search: 'afterburner', group: '46', tech: '2' })
 const serialized = serializeModuleFilterState(parsed)
 assert.equal(serialized.toString(), 'moduleQ=afterburner&moduleGroup=46&moduleTech=2')
 assert.deepEqual(parseModuleFilterState(serialized), parsed)
+assert.equal(serializeModuleFilterState({ ...parsed, onlyUsable: true }).has('onlyUsable'), false)
 assert.equal(serializeModuleFilterState(defaultModuleFilterState).toString(), '')
 
 console.log('Module filter URL state fixtures passed')
