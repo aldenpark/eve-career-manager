@@ -39,6 +39,7 @@ Status: Phase 0 research complete on 2026-12-20. Owner-approved Spark, Apps Scri
 | D33 | Keep Module Browser deep links public and character-independent | implemented 2026-12-22; `moduleQ`, `moduleGroup`, `moduleTech` and `moduleMeta` serialize only public SDE choices, while `onlyUsable` stays browser-local because it depends on private active ESI levels |
 | D34 | Keep Ship Tree faction deep links public and SDE-validated | implemented 2026-12-22; `treeFaction` restores only a numeric faction ID present in the pinned SDE Ship Tree layouts, preserves other URL state, and does not claim the exact in-game branch/order graph |
 | D35 | Treat disconnect as local token removal; do not invent an EVE revocation API | proposed 2026-12-21; the owner-only Apps Script route deletes only the selected character's private refresh token, marks the character index disconnected, retains historical snapshots, and exposes a separate authorize handoff. The official EVE SSO documentation does not document a revocation endpoint, so upstream app revocation remains an EVE account-side action |
+| D36 | Keep certified/faction skill plans source-gated | proposed 2026-12-21; official ESI/SDE documentation supports character skills, queue data and prerequisites but does not expose a documented AIR/faction plan inventory or queue-write contract. Certified plan tabs remain empty/source-labelled until an approved versioned inventory exists; personal plans stay browser-local |
 
 ## Open research decisions (record ADRs and exact evidence)
 | Question | Options / test | Impact |
