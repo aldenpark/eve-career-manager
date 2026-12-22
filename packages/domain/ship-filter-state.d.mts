@@ -6,6 +6,7 @@ export type ShipFilterState = {
   tech: string
   faction: string
   communityRole: string
+  cloneGrade: string
   characteristics: string[]
   characteristicMode: 'and' | 'or'
   onlyFly: boolean
