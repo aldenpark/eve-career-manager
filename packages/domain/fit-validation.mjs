@@ -17,9 +17,18 @@ function finiteValue(value) {
   return typeof value === 'number' && Number.isFinite(value) ? value : null
 }
 
+function moduleQuantity(module) {
+  if (module.quantity == null) return 1
+  return Number.isInteger(module.quantity) && module.quantity > 0 ? module.quantity : null
+}
+
 function validateResource(ship, modules, definition) {
   const capacity = finiteValue(ship.fitting?.[definition.capacity])
-  const usageValues = modules.map((module) => finiteValue(module.fitting?.[definition.usage]))
+  const usageValues = modules.map((module) => {
+    const quantity = moduleQuantity(module)
+    const usage = finiteValue(module.fitting?.[definition.usage])
+    return quantity == null || usage == null ? null : usage * quantity
+  })
   // A missing SDE attribute is not evidence of zero usage. Keep the resource
   // unknown instead of allowing an incomplete fit to appear valid.
   const used = usageValues.every((value) => value != null)
@@ -32,16 +41,27 @@ function validateResource(ship, modules, definition) {
 
 function validateCount(capacity, used) {
   const normalizedCapacity = finiteValue(capacity)
+  if (used == null) return { capacity: normalizedCapacity, used: null, remaining: null, status: 'unknown' }
   if (used === 0) return { capacity: normalizedCapacity, used, remaining: normalizedCapacity, status: 'within' }
   const remaining = normalizedCapacity == null ? null : normalizedCapacity - used
   return { capacity: normalizedCapacity, used, remaining, status: normalizedCapacity == null ? 'unknown' : remaining >= 0 ? 'within' : 'exceeded' }
 }
 
 function validateFitStructure(ship, modules) {
-  const unknownModules = modules.filter((module) => !slotDefinitions.some((definition) => definition.id === module.slot) || typeof module.requiresTurretHardpoint !== 'boolean' || typeof module.requiresLauncherHardpoint !== 'boolean').length
-  const slots = Object.fromEntries(slotDefinitions.map((definition) => [definition.id, validateCount(ship.fitting?.[definition.capacity], modules.filter((module) => module.slot === definition.id).length)]))
-  const turret = validateCount(ship.fitting?.turretHardpoints, modules.filter((module) => module.requiresTurretHardpoint === true).length)
-  const launcher = validateCount(ship.fitting?.launcherHardpoints, modules.filter((module) => module.requiresLauncherHardpoint === true).length)
+  const unknownModules = modules.filter((module) => !slotDefinitions.some((definition) => definition.id === module.slot) || typeof module.requiresTurretHardpoint !== 'boolean' || typeof module.requiresLauncherHardpoint !== 'boolean' || moduleQuantity(module) == null).length
+  const moduleCount = (predicate) => {
+    let total = 0
+    for (const module of modules) {
+      if (!predicate(module)) continue
+      const quantity = moduleQuantity(module)
+      if (quantity == null) return null
+      total += quantity
+    }
+    return total
+  }
+  const slots = Object.fromEntries(slotDefinitions.map((definition) => [definition.id, validateCount(ship.fitting?.[definition.capacity], moduleCount((module) => module.slot === definition.id))]))
+  const turret = validateCount(ship.fitting?.turretHardpoints, moduleCount((module) => module.requiresTurretHardpoint === true))
+  const launcher = validateCount(ship.fitting?.launcherHardpoints, moduleCount((module) => module.requiresLauncherHardpoint === true))
   const checks = [...Object.values(slots), turret, launcher]
   const status = checks.some((check) => check.status === 'exceeded')
     ? 'exceeded'
