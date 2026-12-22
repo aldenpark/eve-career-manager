@@ -112,6 +112,11 @@ assert.equal(context.eveRefreshTokenKey_('2115345306'), 'EVE_REFRESH_TOKEN_21153
 assert.equal(context.normalizeCharacterId_(''), null)
 assert.throws(() => context.normalizeCharacterId_('not-an-id'), /Invalid EVE character ID/)
 assert.throws(() => context.eveRefreshTokenKey_(), /Missing EVE character ID/)
+assert.equal(context.syncReturnUrl_('success'), 'https://eve-career-manager.web.app/?view=characters&sync=success')
+assert.equal(context.syncReturnUrl_('failed'), 'https://eve-career-manager.web.app/?view=characters&sync=failed')
+assert.throws(() => context.syncReturnUrl_('partial'), /Invalid sync result status/)
+assert.match(context.renderSyncResultPage_(true, '<p>ok</p>').content, /sync=success/)
+assert.match(context.renderSyncResultPage_(false, '<p>failed</p>').content, /sync=failed/)
 
 const validClaims = {
   iss: 'https://login.eveonline.com',

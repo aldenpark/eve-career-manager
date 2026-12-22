@@ -16,6 +16,7 @@ const ESI_CACHE_DEFAULT_TTL_SECONDS = 600;
 const ESI_CACHE_MAX_TTL_SECONDS = 21600;
 const EVE_SSO_REVOKE_URL = 'https://login.eveonline.com/v2/oauth/revoke';
 const EVE_MANAGE_STATE_PREFIX = 'eve-manage-state-';
+const APP_RETURN_URL = 'https://eve-career-manager.web.app';
 
 function doGet(event) {
   if (event?.parameter?.action === 'sync') {
@@ -29,10 +30,10 @@ function doGet(event) {
         `queue: ${optionalEsiStatusLabel_(result.queueStatus, result.queueHttpStatus, 'esi-skills.read_skillqueue.v1')}`,
         `attributes: ${optionalEsiStatusLabel_(result.attributesStatus, result.attributesHttpStatus, 'esi-skills.read_skills.v1')}`,
       ].join(', ');
-      return HtmlService.createHtmlOutput(`<p>EVE sync completed: ${result.skillCount} skills, ${result.totalSp} SP.</p><p>ESI status: ${optionalSummary}.</p><p>ESI cache: ${cacheSummary}.</p><p><a href="https://eve-career-manager.web.app" target="_top">Return to EVE Career Manager</a></p>`);
+      return renderSyncResultPage_(true, `<p>EVE sync completed: ${result.skillCount} skills, ${result.totalSp} SP.</p><p>ESI status: ${optionalSummary}.</p><p>ESI cache: ${cacheSummary}.</p>`);
     } catch (error) {
       console.error(`EVE sync failed: ${error.message}`);
-      return ContentService.createTextOutput('EVE sync failed. Check the Apps Script execution log.').setMimeType(ContentService.MimeType.TEXT);
+      return renderSyncResultPage_(false, '<p>EVE sync failed. The last successful snapshot was preserved.</p><p>Check the Apps Script execution log for diagnostics.</p>');
     }
   }
   if (event?.parameter?.action === 'manage') return renderEveManagement_();
@@ -48,6 +49,17 @@ function doGet(event) {
   return ContentService
     .createTextOutput('EVE Career Manager callback is configured.')
     .setMimeType(ContentService.MimeType.TEXT);
+}
+
+function syncReturnUrl_(status) {
+  if (!['success', 'failed'].includes(status)) throw new Error('Invalid sync result status');
+  return `${APP_RETURN_URL}/?view=characters&sync=${status}`;
+}
+
+function renderSyncResultPage_(success, details) {
+  const status = success ? 'success' : 'failed';
+  const heading = success ? 'EVE sync completed' : 'EVE sync failed';
+  return HtmlService.createHtmlOutput(`<main><h1>${heading}</h1>${details}<p><a href="${syncReturnUrl_(status)}" target="_top">Return to EVE Career Manager</a></p></main>`);
 }
 
 function doPost(event) {
