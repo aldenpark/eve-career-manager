@@ -44,6 +44,28 @@ export function personalPlanProgress(plan, characterSkills, skillsAvailable) {
 }
 
 /**
+ * Add character and queue state to each owner-created plan target. Queue state
+ * stays unknown when the optional ESI queue was not available; it must not be
+ * presented as "not queued" merely because no queue rows were imported.
+ */
+export function personalPlanSkillStates(plan, characterSkills, queue, skillsAvailable, queueAvailable) {
+  const levels = new Map((skillsAvailable ? characterSkills : []).map((skill) => [Number(skill.skillId), skill.trainedLevel]))
+  const queueEntries = new Map((queueAvailable ? queue : []).map((entry) => [Number(entry.skillId), entry]))
+  return plan.skills.map((skill) => {
+    const currentLevel = skillsAvailable ? levels.get(skill.skillId) ?? 0 : null
+    const queueEntry = queueEntries.get(skill.skillId)
+    return {
+      ...skill,
+      currentLevel,
+      complete: currentLevel == null ? null : currentLevel >= skill.targetLevel,
+      queueStatus: queueAvailable ? (queueEntry ? 'queued' : 'not-queued') : 'unknown',
+      queuePosition: queueEntry?.queuePosition ?? null,
+      finishDate: queueEntry?.finishDate ?? null,
+    }
+  })
+}
+
+/**
  * Expand plan targets into a deterministic prerequisite-first order. This is
  * only an SDE requirement preview: without verified attributes and clone rules
  * it must not invent training durations or claim that a queue can be written.
