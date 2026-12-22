@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
+import { collection, deleteDoc, doc, getDocs, getFirestore, setDoc } from 'firebase/firestore'
 import { parseModuleFilterState, serializeModuleFilterState } from '../packages/domain/module-filter-state.mjs'
 import { validateFitResources } from '../packages/domain/fit-validation.mjs'
 import { parseEftFit, type EftFit, type FittingImportEntry } from '../packages/domain/fitting-import.mjs'
 import { resolveEftFit, type ResolvedEftFit } from '../packages/domain/fitting-resolver.mjs'
+import { buildPersonalFitRecord, normalizePersonalFitRecord, type PersonalFitRecord } from '../packages/domain/personal-fit.mjs'
 import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResult, type ShipPrerequisite } from './ship-eligibility'
 import { type CloneGrade } from '../packages/domain/clone-eligibility.mjs'
 import { filterModules } from './module-filter'
+import { getSignedInOwner, signInOwner } from './auth'
+import { firebaseApp } from './firebase'
 import shipCatalog from '../data/generated/ship-catalog.json'
 
 type ModuleRecord = {
@@ -23,12 +27,14 @@ type ModuleRecord = {
   requiresLauncherHardpoint: boolean
 }
 type FitModule = ModuleRecord & { quantity: number }
+type SavedFit = PersonalFitRecord & { id: string }
 type ModuleCatalog = { coverage: string; sdeRelease: string; modules: ModuleRecord[] }
 type ShipRecord = { typeId: number; name: string; faction: string; shipTreeGroup: string | null; group: string; fitting: { cpuOutput: number | null; powergridOutput: number | null; calibration: number | null; highSlots: number | null; mediumSlots: number | null; lowSlots: number | null; rigSlots: number | null; serviceSlots: number | null; subsystemSlots: number | null; turretHardpoints: number | null; launcherHardpoints: number | null; droneCapacity: number | null; droneBandwidth: number | null } }
 type CharacterSnapshot = { skillsStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'; skills?: CharacterSkillLevel[] }
 
 const ships = shipCatalog.ships as ShipRecord[]
 const cloneGrades = shipCatalog.cloneGrades as CloneGrade[]
+const ownerFirestore = getFirestore(firebaseApp)
 
 function formatValue(value: number | null): string {
   return value == null ? 'Unknown' : Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, '')
@@ -57,7 +63,7 @@ function ImportedFitRows({ label, entries }: { label: string; entries: FittingIm
   return <div className="fit-import-section"><strong>{label}</strong>{entries.map((entry, index) => <span key={`${entry.name}-${index}`}>{entry.name}{entry.quantity > 1 ? ` ×${entry.quantity}` : ''}{entry.offline ? ' · offline source flag' : ''}</span>)}</div>
 }
 
-function FittingImportPanel({ modules, onApply }: { modules: ModuleRecord[]; onApply: (shipId: number, fitModules: FitModule[]) => void }) {
+function FittingImportPanel({ modules, savedFits, fitStorageStatus, fitStorageError, onApply, onSave, onDelete }: { modules: ModuleRecord[]; savedFits: SavedFit[]; fitStorageStatus: 'loading' | 'ready' | 'not-signed-in' | 'error'; fitStorageError: string; onApply: (shipId: number, fitModules: FitModule[]) => void; onSave: (fit: EftFit, rawText: string) => Promise<void>; onDelete: (fitId: string) => Promise<void> }) {
   const [text, setText] = useState('')
   const [fit, setFit] = useState<EftFit | null>(null)
   const [resolution, setResolution] = useState<ResolvedEftFit | null>(null)
@@ -78,7 +84,7 @@ function FittingImportPanel({ modules, onApply }: { modules: ModuleRecord[]; onA
     onApply(resolution.hull.typeId, fitModules)
   }
 
-  return <section className="fit-import-panel" aria-label="EFT fitting import"><div className="fit-import-heading"><div><p className="eyebrow">USER-ENTERED FIT</p><h3>EFT fit import</h3></div><span className="source-pill">Local only</span></div><p className="source-note">Paste the text copied from EVE’s fitting window. This parses the documented format for review; it does not write to EVE, save to Firestore or claim the fit is legal.</p><textarea value={text} onChange={(event) => setText(event.target.value)} placeholder="[Ship name, fitting name]\nLow slot module\n\nMedium slot module" aria-label="EFT fitting text" rows={6} /><div className="fit-import-actions"><button type="button" onClick={importFit} disabled={text.trim() === ''}>Parse EFT fit</button><button type="button" className="text-button" onClick={() => { setText(''); setFit(null); setResolution(null) }} disabled={text === '' && fit == null}>Clear</button>{fit?.status !== 'invalid' && <button type="button" className="text-button" onClick={() => setResolution(fit ? resolveEftFit(fit, ships, modules) : null)} disabled={!fit}>Resolve exact SDE names</button>}{resolution?.status === 'resolved' && <button type="button" className="text-button" onClick={applyResolvedFit}>Apply resolved fit</button>}</div>{fit && <div className="fit-import-result"><div className="fit-import-result-heading"><strong>{fit.hullName ?? 'Invalid fit'}</strong><span>{fit.fittingName ?? 'No fitting name'} · {fit.status}</span></div>{fit.warnings.map((warning) => <p className="unknown-box" key={warning}>{warning}</p>)}{resolution && <p className={`fit-import-resolution ${resolution.status}`}><strong>SDE resolution: {resolution.status}</strong> · {resolution.unresolvedModules} unresolved slot module{resolution.unresolvedModules === 1 ? '' : 's'}. Inventory rows remain unclassified.</p>}{resolution?.hull.status !== 'resolved' && resolution && <p className="unknown-box">Hull name was not resolved uniquely against the pinned SDE ship catalogue.</p>}<div className="fit-import-sections"><ImportedFitRows label="Low slots" entries={fit.slots.low} /><ImportedFitRows label="Medium slots" entries={fit.slots.medium} /><ImportedFitRows label="High slots" entries={fit.slots.high} /><ImportedFitRows label="Rig slots" entries={fit.slots.rig} /><ImportedFitRows label="Subsystems" entries={fit.slots.subsystem} /><ImportedFitRows label="Services" entries={fit.slots.service} /><ImportedFitRows label="Drones" entries={fit.drones} /><ImportedFitRows label="Cargo" entries={fit.cargo} /><ImportedFitRows label="Unclassified inventory" entries={fit.unclassifiedItems} /></div></div>}</section>
+  return <section className="fit-import-panel" aria-label="EFT fitting import"><div className="fit-import-heading"><div><p className="eyebrow">USER-ENTERED FIT</p><h3>EFT fit import</h3></div><span className="source-pill">Private owner data</span></div><p className="source-note">Paste the text copied from EVE’s fitting window. Parsing stays local. Saving asks for owner Google sign-in and writes only the allowlisted fit text/status to private Firestore; it does not write to EVE.</p><textarea value={text} onChange={(event) => setText(event.target.value)} placeholder="[Ship name, fitting name]\nLow slot module\n\nMedium slot module" aria-label="EFT fitting text" rows={6} /><div className="fit-import-actions"><button type="button" onClick={importFit} disabled={text.trim() === ''}>Parse EFT fit</button><button type="button" className="text-button" onClick={() => { setText(''); setFit(null); setResolution(null) }} disabled={text === '' && fit == null}>Clear</button>{fit?.status !== 'invalid' && <button type="button" className="text-button" onClick={() => setResolution(fit ? resolveEftFit(fit, ships, modules) : null)} disabled={!fit}>Resolve exact SDE names</button>}{resolution?.status === 'resolved' && <button type="button" className="text-button" onClick={applyResolvedFit}>Apply resolved fit</button>}{fit?.status !== 'invalid' && fit && <button type="button" className="text-button" onClick={() => void onSave(fit, text)}>Save private fit</button>}</div>{fit && <div className="fit-import-result"><div className="fit-import-result-heading"><strong>{fit.hullName ?? 'Invalid fit'}</strong><span>{fit.fittingName ?? 'No fitting name'} · {fit.status}</span></div>{fit.warnings.map((warning) => <p className="unknown-box" key={warning}>{warning}</p>)}{resolution && <p className={`fit-import-resolution ${resolution.status}`}><strong>SDE resolution: {resolution.status}</strong> · {resolution.unresolvedModules} unresolved slot module{resolution.unresolvedModules === 1 ? '' : 's'}. Inventory rows remain unclassified.</p>}{resolution?.hull.status !== 'resolved' && resolution && <p className="unknown-box">Hull name was not resolved uniquely against the pinned SDE ship catalogue.</p>}<div className="fit-import-sections"><ImportedFitRows label="Low slots" entries={fit.slots.low} /><ImportedFitRows label="Medium slots" entries={fit.slots.medium} /><ImportedFitRows label="High slots" entries={fit.slots.high} /><ImportedFitRows label="Rig slots" entries={fit.slots.rig} /><ImportedFitRows label="Subsystems" entries={fit.slots.subsystem} /><ImportedFitRows label="Services" entries={fit.slots.service} /><ImportedFitRows label="Drones" entries={fit.drones} /><ImportedFitRows label="Cargo" entries={fit.cargo} /><ImportedFitRows label="Unclassified inventory" entries={fit.unclassifiedItems} /></div></div>}<div className="fit-saved-library"><h4>Private saved fits</h4>{fitStorageStatus === 'loading' && <p className="source-note">Loading owner fits…</p>}{fitStorageStatus === 'not-signed-in' && <p className="source-note">Sign in as the configured owner when saving a fit. No public fit list is loaded.</p>}{fitStorageError && <p className="unknown-box">{fitStorageError}</p>}{fitStorageStatus === 'ready' && savedFits.length === 0 && <p className="source-note">No private fits saved yet.</p>}{savedFits.map((savedFit) => <div className="fit-saved-row" key={savedFit.id}><div><strong>{savedFit.name}</strong><small>{savedFit.parseStatus} · {new Date(savedFit.updatedAt).toLocaleString()}</small></div><button type="button" className="text-button" onClick={() => { setText(savedFit.rawText); setFit(parseEftFit(savedFit.rawText)); setResolution(null) }}>Load</button><button type="button" className="text-button" onClick={() => void onDelete(savedFit.id)}>Delete</button></div>)}</div></section>
 }
 
 function FitResourcePanel({ ship, modules }: { ship: ShipRecord | undefined; modules: FitModule[] }) {
@@ -127,6 +133,67 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
   const [onlyUsable, setOnlyUsable] = useState(false)
   const [selectedShipId, setSelectedShipId] = useState('')
   const [selectedModules, setSelectedModules] = useState<FitModule[]>([])
+  const [savedFits, setSavedFits] = useState<SavedFit[]>([])
+  const [fitStorageStatus, setFitStorageStatus] = useState<'loading' | 'ready' | 'not-signed-in' | 'error'>('loading')
+  const [fitStorageError, setFitStorageError] = useState('')
+
+  async function loadSavedFits() {
+    setFitStorageStatus('loading')
+    setFitStorageError('')
+    try {
+      const owner = await getSignedInOwner()
+      if (!owner) {
+        setSavedFits([])
+        setFitStorageStatus('not-signed-in')
+        return
+      }
+      const snapshot = await getDocs(collection(ownerFirestore, 'owners', owner.uid, 'fits'))
+      const records = snapshot.docs.map((entry) => {
+        const record = normalizePersonalFitRecord(entry.data())
+        return record ? { ...record, id: entry.id } : null
+      }).filter((entry): entry is SavedFit => Boolean(entry)).sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
+      setSavedFits(records)
+      setFitStorageStatus('ready')
+    } catch (error) {
+      setFitStorageStatus('error')
+      setFitStorageError(error instanceof Error ? error.message : 'Private fit list could not be loaded.')
+    }
+  }
+
+  async function savePersonalFit(fit: EftFit, rawText: string) {
+    setFitStorageStatus('loading')
+    setFitStorageError('')
+    try {
+      const owner = await getSignedInOwner() ?? await signInOwner()
+      const record = buildPersonalFitRecord({
+        name: fit.fittingName || fit.hullName || 'Personal fit',
+        rawText,
+        parseStatus: fit.status,
+        updatedAt: new Date().toISOString(),
+      })
+      await setDoc(doc(ownerFirestore, 'owners', owner.uid, 'fits', `fit-${crypto.randomUUID()}`), record)
+      await loadSavedFits()
+    } catch (error) {
+      setFitStorageStatus('error')
+      setFitStorageError(error instanceof Error ? error.message : 'Private fit could not be saved.')
+    }
+  }
+
+  async function deletePersonalFit(fitId: string) {
+    setFitStorageStatus('loading')
+    setFitStorageError('')
+    try {
+      const owner = await getSignedInOwner()
+      if (!owner) throw new Error('Owner sign-in is required to delete a private fit.')
+      await deleteDoc(doc(ownerFirestore, 'owners', owner.uid, 'fits', fitId))
+      await loadSavedFits()
+    } catch (error) {
+      setFitStorageStatus('error')
+      setFitStorageError(error instanceof Error ? error.message : 'Private fit could not be deleted.')
+    }
+  }
+
+  useEffect(() => { void loadSavedFits() }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -185,7 +252,7 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
     {loadError ? <p className="unknown-box">{loadError}</p> : !catalog ? <p className="source-note">Loading the pinned SDE module catalogue…</p> : <>
       <div className="filter-grid module-filters"><label>Search modules<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Afterburner, railgun, cloak…" /></label><label>Inventory group (SDE)<select value={group} onChange={(event) => setGroup(event.target.value)}><option value="all">All module groups</option>{groups.map(([id, name]) => <option value={id} key={id}>{name}</option>)}</select></label><label>Technology (SDE)<select value={tech} onChange={(event) => setTech(event.target.value)}><option value="all">All technology levels</option><option value="1">Tech I</option><option value="2">Tech II</option><option value="3">Tech III</option></select></label><label>Meta group (SDE)<select value={meta} onChange={(event) => setMeta(event.target.value)}><option value="all">All meta groups</option>{metaGroups.map((entry) => <option value={entry} key={entry}>{entry}</option>)}</select></label><label>Account restriction (SDE what-if)<select value={cloneGrade} onChange={(event) => setCloneGrade(event.target.value)}><option value="all">No Alpha ceiling</option>{cloneGrades.map((grade) => <option value={grade.cloneGradeId} key={grade.cloneGradeId}>{grade.name}</option>)}</select></label></div>
       <div className="eligibility-row"><label className="disabled-control"><input type="checkbox" checked={onlyUsable} disabled={!snapshot?.skills || snapshot.skillsStatus !== 'available'} onChange={(event) => setOnlyUsable(event.target.checked)} /> Only modules I can use</label><span>{snapshot?.skillsStatus === 'available' ? 'Uses active skill levels from the latest snapshot.' : 'Connect a complete character snapshot to evaluate module prerequisites.'}</span><span>{visible.length} matching modules</span></div>
-      <FittingImportPanel modules={catalog.modules} onApply={applyResolvedFit} />
+      <FittingImportPanel modules={catalog.modules} savedFits={savedFits} fitStorageStatus={fitStorageStatus} fitStorageError={fitStorageError} onApply={applyResolvedFit} onSave={savePersonalFit} onDelete={deletePersonalFit} />
       <div className="fit-resource-controls"><label>Fit resource ship<select value={selectedShipId} onChange={(event) => setSelectedShipId(event.target.value)}><option value="">Choose a ship…</option>{ships.map((ship) => <option value={ship.typeId} key={ship.typeId}>{ship.name} · {ship.faction}</option>)}</select></label><span>{selectedModules.reduce((total, module) => total + module.quantity, 0)} module{selectedModules.reduce((total, module) => total + module.quantity, 0) === 1 ? '' : 's'} selected</span><button type="button" className="text-button" onClick={() => setSelectedModules([])} disabled={selectedModules.length === 0}>Clear selected modules</button></div>
       <FitResourcePanel ship={selectedShip} modules={selectedModules} />
       <div className="module-list">{visible.map((module) => { const eligibility = evaluateShipEligibility(module.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available'); const selected = selectedModules.some((entry) => entry.typeId === module.typeId); const hardpoint = module.slot == null ? 'Unknown' : module.requiresTurretHardpoint ? 'Turret' : module.requiresLauncherHardpoint ? 'Launcher' : 'None published'; return <article className={'module-card' + (selected ? ' selected' : '')} key={module.typeId}><div className="module-card-heading"><div><h3>{module.name}</h3><span>{module.group} · Tech {module.techLevel == null ? 'Unknown' : module.techLevel} · {module.metaGroup ?? 'Meta unknown'} · SDE {module.typeId}</span></div><strong className={'status ' + eligibility.status}>{moduleStatus(eligibility)}</strong></div><p>{module.description || 'SDE description unavailable.'}</p><div className="module-card-grid"><div><span>CPU usage</span><b>{formatValue(module.fitting.cpuUsage)} tf</b></div><div><span>Powergrid usage</span><b>{formatValue(module.fitting.powergridUsage)} MW</b></div><div><span>Calibration cost</span><b>{formatValue(module.fitting.calibrationCost)}</b></div><div><span>Slot</span><b>{module.slot ?? 'Unknown'}</b></div><div><span>Hardpoint</span><b>{hardpoint}</b></div></div><div className="module-prerequisites"><strong>Direct skill prerequisites</strong>{module.prerequisites.length > 0 ? module.prerequisites.map((requirement) => <span key={`${module.typeId}-${requirement.skillId}`}>{requirement.skillName} {requirement.level}/5</span>) : <span>None published in SDE</span>}{eligibility.status === 'ineligible' && <small>Missing: {eligibility.missing.map((requirement) => `${requirement.skillName} ${requirement.currentLevel}/${requirement.level}`).join(' · ')}</small>}</div><button type="button" className="module-select-button" aria-pressed={selected} onClick={() => toggleModule(module.typeId)}>{selected ? 'Remove from fit' : 'Add to fit'}</button></article> })}{visible.length === 0 && <p className="empty-state">No SDE modules match these filters.</p>}</div>

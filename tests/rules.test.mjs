@@ -22,6 +22,33 @@ try {
   await assertFails(setDoc(doc(ownerDb, 'owners/syntheticowner0000000000000000/characters/123'), { name: 'synthetic' }))
   await assertFails(setDoc(doc(ownerDb, 'owners/syntheticowner0000000000000000/characters/123/snapshots/1'), { skills: [] }))
   await assertSucceeds(setDoc(doc(ownerDb, 'owners/syntheticowner0000000000000000/plans/plan-1'), { target: 'synthetic' }))
+  await assertSucceeds(setDoc(doc(ownerDb, 'owners/syntheticowner0000000000000000/fits/fit-1'), {
+    schemaVersion: 1,
+    name: 'Synthetic fit',
+    rawText: '[Heron, Synthetic]\nCore Probe Launcher I',
+    source: 'user-entered',
+    sourceFormat: 'eft',
+    parseStatus: 'parsed',
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  }))
+  await assertFails(setDoc(doc(otherDb, 'owners/syntheticowner0000000000000000/fits/fit-2'), {
+    schemaVersion: 1,
+    name: 'Other fit',
+    rawText: '[Heron, Other]',
+    source: 'user-entered',
+    sourceFormat: 'eft',
+    parseStatus: 'parsed',
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  }))
+  await assertFails(setDoc(doc(ownerDb, 'owners/syntheticowner0000000000000000/fits/fit-3'), {
+    schemaVersion: 1,
+    name: 'Untrusted fit',
+    rawText: '[Heron, Other]',
+    source: 'official',
+    sourceFormat: 'eft',
+    parseStatus: 'parsed',
+    updatedAt: '2026-12-21T00:00:00.000Z',
+  }))
   await assertFails(setDoc(doc(ownerDb, 'owners/syntheticowner0000000000000000/syncRuns/run-1'), { status: 'synthetic' }))
   await assertFails(getDoc(doc(ownerDb, 'public/data')))
 } finally {
