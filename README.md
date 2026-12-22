@@ -36,6 +36,7 @@ React + TypeScript + Vite, Firebase Hosting (classic Spark, not App Hosting), Fi
 - [Free-tier constraints](docs/FREE_TIER_CONSTRAINTS.md) — budget and quotas
 - [Testing strategy](docs/TESTING_STRATEGY.md) — automated and live verification
 - [GitHub quality and security](docs/CI_SECURITY.md) — CI, CodeQL, dependency review and Dependabot
+- [Release checklist](docs/RELEASE_CHECKLIST.md) — Spark-safe release, rollback and recovery boundaries
 - [Roadmap](docs/ROADMAP.md) — phased tasks and gates
 - [Future extensions](docs/FUTURE_EXTENSIONS.md) — deferred features
 - [Decision register](docs/DECISIONS.md) — approved and open architecture decisions
