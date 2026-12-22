@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { addSkillToPersonalPlan, createPersonalSkillPlan, expandPersonalSkillPlan, normalizePersonalSkillPlans, personalPlanProgress, removeSkillFromPersonalPlan } from './skill-plans.mjs'
+import { addSkillToPersonalPlan, createPersonalSkillPlan, estimatePersonalSkillPlan, expandPersonalSkillPlan, normalizePersonalSkillPlans, personalPlanProgress, removeSkillFromPersonalPlan } from './skill-plans.mjs'
 
 const plan = createPersonalSkillPlan('  Exploration route  ', '2026-12-21T23:00:00.000Z')
 assert.equal(plan.name, 'Exploration route')
@@ -12,6 +12,15 @@ assert.deepEqual(removeSkillFromPersonalPlan(updated, 3413).skills, [])
 assert.deepEqual(personalPlanProgress(updated, [{ skillId: 3413, trainedLevel: 4 }], true), { completed: 0, total: 1 })
 assert.deepEqual(personalPlanProgress(updated, [{ skillId: 3413, trainedLevel: 5 }], true), { completed: 1, total: 1 })
 assert.deepEqual(personalPlanProgress(updated, [], false), { completed: null, total: 1 })
+const trainingGraph = [
+  { skillId: 3413, name: 'Core Command', training: { rank: 1, primaryAttribute: 'perception', secondaryAttribute: 'willpower' }, prerequisites: [] },
+  { skillId: 3414, name: 'Advanced Command', training: { rank: 2, primaryAttribute: 'perception', secondaryAttribute: 'willpower' }, prerequisites: [] },
+]
+const trainingEntries = [{ skillId: 3413, targetLevel: 1, source: 'plan', status: 'known' }, { skillId: 3414, targetLevel: 1, source: 'plan', status: 'known' }]
+assert.deepEqual(estimatePersonalSkillPlan(trainingEntries, trainingGraph, [{ skillId: 3413, skillPoints: 0 }], { perception: 20, willpower: 10 }, true, true), { status: 'estimated', minutes: 30 })
+assert.deepEqual(estimatePersonalSkillPlan([{ ...trainingEntries[0], targetLevel: 1 }], trainingGraph, [{ skillId: 3413, skillPoints: 250 }], { perception: 20, willpower: 10 }, true, true), { status: 'complete', minutes: 0 })
+assert.deepEqual(estimatePersonalSkillPlan(trainingEntries, trainingGraph, [], {}, true, false), { status: 'unknown' })
+assert.deepEqual(estimatePersonalSkillPlan([{ ...trainingEntries[0], status: 'cycle' }], trainingGraph, [], { perception: 20, willpower: 10 }, true, true), { status: 'unknown' })
 const graph = [
   { skillId: 100, name: 'Hull Command', prerequisites: [{ skillId: 200, level: 2 }] },
   { skillId: 200, name: 'Spaceship Command', prerequisites: [{ skillId: 300, level: 3 }] },

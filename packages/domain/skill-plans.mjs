@@ -1,3 +1,5 @@
+import { estimateSkillTraining } from './skill-training.mjs'
+
 const MAX_PLAN_NAME_LENGTH = 80
 
 export function normalizePersonalSkillPlans(value) {
@@ -41,6 +43,30 @@ export function personalPlanProgress(plan, characterSkills, skillsAvailable) {
   if (!skillsAvailable) return { completed: null, total: plan.skills.length }
   const levels = new Map(characterSkills.map((skill) => [Number(skill.skillId), skill.trainedLevel]))
   return { completed: plan.skills.filter((skill) => (levels.get(skill.skillId) ?? 0) >= skill.targetLevel).length, total: plan.skills.length }
+}
+
+/**
+ * Sum the expanded plan's unqueued baseline estimates. Unknown rows make the
+ * total unknown instead of silently treating missing data as zero training.
+ */
+export function estimatePersonalSkillPlan(entries, skills, characterSkills, attributes, skillsAvailable, attributesAvailable) {
+  if (!skillsAvailable || !attributesAvailable) return { status: 'unknown' }
+  const skillsById = new Map(skills.map((skill) => [Number(skill.skillId), skill]))
+  const characterSkillsById = new Map(characterSkills.map((skill) => [Number(skill.skillId), skill]))
+  let minutes = 0
+  for (const entry of entries) {
+    if (entry.status !== 'known') return { status: 'unknown' }
+    const skill = skillsById.get(Number(entry.skillId))
+    const estimate = estimateSkillTraining({
+      training: skill?.training,
+      currentSkill: characterSkillsById.get(Number(entry.skillId)) ?? { skillPoints: 0 },
+      targetLevel: entry.targetLevel,
+      attributes,
+    })
+    if (estimate.status === 'unknown') return { status: 'unknown' }
+    minutes += estimate.minutes
+  }
+  return minutes === 0 ? { status: 'complete', minutes } : { status: 'estimated', minutes }
 }
 
 /**
