@@ -15,9 +15,9 @@ The workflow uses least-privilege permissions and pins GitHub Actions to full re
 
 ## Current baseline
 
-On 2026-12-21, the Firebase web SDK and Firebase CLI were upgraded to resolve the production high-severity findings. The current lockfile reports zero high-severity findings when development dependencies are omitted. The full audit still reports a high-severity `@google/clasp`/`zod` advisory in development tooling; npm's suggested downgrade is not accepted because it introduces a separate high-severity clasp path-traversal advisory. That development finding remains visible in CI and Dependabot alerts, but does not block the production release gate.
+On 2026-12-21, the Firebase web SDK and Firebase CLI were upgraded to resolve the production high-severity findings. On 2026-12-22, the remaining `@google/clasp`/`zod` finding was resolved without downgrading clasp: clasp remains at 3.4.1, while its nested Zod dependency is pinned to the patched 4.6.7 release through the root npm override. The lockfile now reports zero vulnerabilities for both the full audit and the production-only audit. `npm run test:clasp` starts the pinned clasp CLI and checks its help surface without credentials or network access.
 
-These findings are not proof that the hosted browser bundle is exploitable: the remaining findings are in development and emulator tooling, and npm's dependency graph includes packages that are not shipped to the browser. Production high-severity findings remain release-blocking; the remaining development finding requires a separate upstream remediation review.
+The npm audit downgrade suggestion is intentionally not used. `@google/clasp@2.5.0` reintroduces the high-severity unsafe path-traversal cloning/pulling advisory [GHSA-hqjg-pww4-pcgq](https://github.com/advisories/GHSA-hqjg-pww4-pcgq). The retained clasp version is a development/deployment tool and is not shipped to the browser, but its dependency tree is still audited and must remain clean. Revisit the override when Google publishes a clasp release with a compatible patched Zod dependency; do not remove it or downgrade clasp without rerunning the complete audit and CLI smoke test.
 
 ## GitHub feature requirements
 
@@ -51,3 +51,5 @@ Sources:
 - [Secure use of GitHub Actions](https://docs.github.com/en/actions/reference/security/secure-use)
 - [Firebase CLI authentication and deployment](https://firebase.google.com/docs/cli)
 - [clasp CI/CD with GitHub Actions](https://developers.google.com/apps-script/guides/clasp#cicd_for_apps_script_with_clasp_and_github_actions)
+- [Zod oversized constrained collection advisory](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)
+- [clasp path-traversal advisory](https://github.com/advisories/GHSA-hqjg-pww4-pcgq)
