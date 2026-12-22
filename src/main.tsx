@@ -9,6 +9,7 @@ import { calculateQueueSkillProgress } from '../packages/domain/character-queue.
 import { buildEveSyncUrl } from '../packages/domain/eve-sync.mjs'
 import { dateValueMillis } from '../packages/domain/date-value.mjs'
 import { toggleShipComparisonSelection } from '../packages/domain/ship-comparison.mjs'
+import { parseShipFilterState, serializeShipFilterState } from '../packages/domain/ship-filter-state.mjs'
 import { buildSkillReadiness } from '../packages/domain/skill-readiness.mjs'
 import { allShipTraits, buildSdeBonusRecords, getShipCharacteristicOptions, getShipCharacteristicValue, getShipFilterOptions, shipCharacteristicSpecs, shipHasCharacteristic, shipMatchesFilters } from '../packages/domain/ship-catalog'
 import { SkillsWorkspace } from './skills-workspace'
@@ -373,17 +374,18 @@ function ShipDetail({ ship, snapshot, onBack }: { ship: Ship; snapshot: Characte
 
 
 function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot | null; initialShipId?: number | null }) {
-  const [search, setSearch] = useState('')
-  const [career, setCareer] = useState('all')
-  const [group, setGroup] = useState('all')
-  const [treeGroup, setTreeGroup] = useState('all')
-  const [tech, setTech] = useState('all')
-  const [faction, setFaction] = useState('all')
-  const [communityRole, setCommunityRole] = useState('all')
-  const [characteristics, setCharacteristics] = useState<string[]>([])
-  const [characteristicMode, setCharacteristicMode] = useState<'and' | 'or'>('and')
+  const [initialFilters] = useState(() => parseShipFilterState(window.location.search))
+  const [search, setSearch] = useState(initialFilters.search)
+  const [career, setCareer] = useState(initialFilters.career)
+  const [group, setGroup] = useState(initialFilters.group)
+  const [treeGroup, setTreeGroup] = useState(initialFilters.treeGroup)
+  const [tech, setTech] = useState(initialFilters.tech)
+  const [faction, setFaction] = useState(initialFilters.faction)
+  const [communityRole, setCommunityRole] = useState(initialFilters.communityRole)
+  const [characteristics, setCharacteristics] = useState<string[]>(initialFilters.characteristics)
+  const [characteristicMode, setCharacteristicMode] = useState<'and' | 'or'>(initialFilters.characteristicMode)
   const [selectedShipId, setSelectedShipId] = useState<number | null>(initialShipId ?? null)
-  const [onlyFly, setOnlyFly] = useState(false)
+  const [onlyFly, setOnlyFly] = useState(initialFilters.onlyFly)
   // Keep comparison IDs separate from matchingShips so filters never silently
   // discard a hull the user already selected for side-by-side review.
   const [comparisonIds, setComparisonIds] = useState<number[]>([])
@@ -400,11 +402,19 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
   const comparisonShips = comparisonIds.map((shipId) => ships.find((ship) => ship.typeId === shipId)).filter((ship): ship is Ship => Boolean(ship))
   const toggleComparison = (shipId: number) => setComparisonIds((current) => toggleShipComparisonSelection(current, shipId))
   const resetFilters = () => { setSearch(''); setCareer('all'); setGroup('all'); setTreeGroup('all'); setTech('all'); setFaction('all'); setCommunityRole('all'); setCharacteristics([]); setCharacteristicMode('and'); setOnlyFly(false) }
+  useEffect(() => {
+    // Replace only the public filter keys. This preserves view/hash state and
+    // prevents private character identity or snapshot data from entering URLs.
+    const url = new URL(window.location.href)
+    for (const key of ['q', 'career', 'group', 'tree', 'tech', 'faction', 'role', 'characteristics', 'mode', 'onlyFly']) url.searchParams.delete(key)
+    for (const [key, value] of serializeShipFilterState({ search, career, group, treeGroup, tech, faction, communityRole, characteristics, characteristicMode, onlyFly })) url.searchParams.set(key, value)
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+  }, [career, characteristicMode, characteristics, communityRole, faction, group, onlyFly, search, tech, treeGroup])
   if (selectedShip) return <ShipDetail ship={selectedShip} snapshot={snapshot} onBack={() => setSelectedShipId(null)} />
   return <section className="panel ship-browser" aria-label="Ship browser">
     <div className="section-heading"><div><p className="eyebrow">SHIP-FIRST REFERENCE</p><h2>Ship browser</h2></div><span className="source-pill">{shipCatalog.coverage}</span></div>
     <label className="search-field">Search SDE ship records and community role evidence<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Heron, exploration, probe strength…" /></label>
-    <p className="source-note">SDE-backed filters remain separate from the curated Career filter. Community role evidence is an additional source-linked filter from the pinned EVE University Wiki snapshot; it is not an official career field. Ship characteristics match exact positive SDE attributes or the importer’s explicit base fitting projection. “Only ships I can fly” combines SDE hull prerequisites with the character skill snapshot.</p>
+    <p className="source-note">SDE-backed filters remain separate from the curated Career filter. Community role evidence is an additional source-linked filter from the pinned EVE University Wiki snapshot; it is not an official career field. Ship characteristics match exact positive SDE attributes or the importer’s explicit base fitting projection. “Only ships I can fly” combines SDE hull prerequisites with the character skill snapshot. URL filter state restores public choices; character identity stays private.</p>
     <div className="filter-grid">
       <label>Career (curated)<select value={career} onChange={(event) => setCareer(event.target.value)}><option value="all">All ships</option>{careerLabels.map((entry) => <option key={entry} value={entry}>{entry} ({careerCounts.get(entry)})</option>)}<option value="unclassified">Unclassified ({unclassifiedCareerCount})</option></select></label>
       <label>Community role (wiki evidence)<select value={communityRole} onChange={(event) => setCommunityRole(event.target.value)}><option value="all">All community roles</option>{communityRoleOptions.map((entry) => <option key={entry.id} value={entry.id}>{entry.name} ({communityRoleCounts.get(entry.id)})</option>)}</select></label>
