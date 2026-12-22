@@ -57,6 +57,8 @@ function properties(values) {
   return {
     getProperty(key) { return values[key] || null },
     getProperties() { return { ...values } },
+    setProperty(key, value) { values[key] = value },
+    deleteProperty(key) { delete values[key] },
   }
 }
 
@@ -64,5 +66,18 @@ assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN_211
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN: 'legacy' }), '2115345306'), 'EVE_REFRESH_TOKEN')
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN: 'legacy', EVE_ACTIVE_CHARACTER_ID: '2115345307' }), '2115345306'), 'EVE_REFRESH_TOKEN_2115345306')
 assert.equal(context.refreshTokenPropertyKey_(properties({ EVE_REFRESH_TOKEN_2115345307: 'token-b', EVE_ACTIVE_CHARACTER_ID: '2115345307' }), null), 'EVE_REFRESH_TOKEN_2115345307')
+
+const disconnected = { EVE_REFRESH_TOKEN_2115345306: 'token-a', EVE_REFRESH_TOKEN_2115345307: 'token-b', EVE_REFRESH_TOKEN: 'legacy', EVE_ACTIVE_CHARACTER_ID: '2115345306' }
+assert.deepEqual(Array.from(context.disconnectEveTokenProperties_(properties(disconnected), '2115345306')), ['EVE_REFRESH_TOKEN_2115345306', 'EVE_REFRESH_TOKEN'])
+assert.deepEqual(disconnected, { EVE_REFRESH_TOKEN_2115345307: 'token-b' })
+
+const otherActive = { EVE_REFRESH_TOKEN_2115345306: 'token-a', EVE_REFRESH_TOKEN: 'legacy', EVE_ACTIVE_CHARACTER_ID: '2115345307' }
+assert.deepEqual(Array.from(context.disconnectEveTokenProperties_(properties(otherActive), '2115345306')), ['EVE_REFRESH_TOKEN_2115345306'])
+assert.deepEqual(otherActive, { EVE_REFRESH_TOKEN: 'legacy', EVE_ACTIVE_CHARACTER_ID: '2115345307' })
+
+const legacyOnly = { EVE_REFRESH_TOKEN: 'legacy' }
+assert.deepEqual(Array.from(context.disconnectEveTokenProperties_(properties(legacyOnly), '2115345306')), [])
+assert.deepEqual(legacyOnly, { EVE_REFRESH_TOKEN: 'legacy' })
+assert.throws(() => context.disconnectEveTokenProperties_(properties({}), 'not-an-id'), /Invalid EVE character ID/)
 
 console.log('Apps Script serialization and queue diagnostics fixtures passed')

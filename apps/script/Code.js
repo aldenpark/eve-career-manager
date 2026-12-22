@@ -14,6 +14,23 @@ const ESI_CACHE_DEFAULT_TTL_SECONDS = 600;
 const ESI_CACHE_MAX_TTL_SECONDS = 21600;
 
 function doGet(event) {
+  if (event?.parameter?.action === 'authorize') {
+    try {
+      const authorizationUrl = startEveAuthorization();
+      return HtmlService.createHtmlOutput(`<p>Continue to EVE Online to authorize this character.</p><p><a href="${escapeHtml_(authorizationUrl)}" target="_top">Authorize EVE access</a></p>`);
+    } catch (error) {
+      console.error(`EVE authorization start failed: ${error.message}`);
+      return ContentService.createTextOutput('EVE authorization could not be started. Check the Apps Script execution log.').setMimeType(ContentService.MimeType.TEXT);
+    }
+  }
+  if (event?.parameter?.action === 'disconnect') {
+    try {
+      return disconnectConfirmationPage_(event?.parameter?.characterId);
+    } catch (error) {
+      console.error(`EVE disconnect confirmation failed: ${error.message}`);
+      return ContentService.createTextOutput('EVE disconnect could not be prepared. Check the Apps Script execution log.').setMimeType(ContentService.MimeType.TEXT);
+    }
+  }
   if (event?.parameter?.action === 'sync') {
     try {
       // The browser supplies only a numeric selection. The sync path re-derives the
@@ -43,6 +60,33 @@ function doGet(event) {
   return ContentService
     .createTextOutput('EVE Career Manager callback is configured.')
     .setMimeType(ContentService.MimeType.TEXT);
+}
+
+function doPost(event) {
+  if (event?.parameter?.action !== 'disconnect') {
+    return ContentService.createTextOutput('Unsupported Apps Script action.').setMimeType(ContentService.MimeType.TEXT);
+  }
+  try {
+    const nonce = event?.parameter?.nonce;
+    const requestedCharacterId = normalizeCharacterId_(event?.parameter?.characterId);
+    const cache = CacheService.getUserCache();
+    const expectedCharacterId = cache.get(`eve-disconnect-${nonce}`);
+    cache.remove(`eve-disconnect-${nonce}`);
+    if (!nonce || !expectedCharacterId || expectedCharacterId !== requestedCharacterId) throw new Error('Invalid or expired disconnect confirmation');
+    disconnectEveCharacter(requestedCharacterId);
+    return HtmlService.createHtmlOutput('<p>Local EVE access was removed from this character.</p><p>The last Firestore snapshot was retained.</p><p>To reconnect, return to EVE Career Manager and choose <em>Reauthorize EVE</em>.</p><p><a href="https://eve-career-manager.web.app" target="_top">Return to EVE Career Manager</a></p>');
+  } catch (error) {
+    console.error(`EVE disconnect failed: ${error.message}`);
+    return ContentService.createTextOutput('EVE disconnect failed. Check the Apps Script execution log.').setMimeType(ContentService.MimeType.TEXT);
+  }
+}
+
+function disconnectConfirmationPage_(requestedCharacterId) {
+  const characterId = normalizeCharacterId_(requestedCharacterId);
+  if (!characterId) throw new Error('Missing EVE character ID');
+  const nonce = Utilities.getUuid();
+  CacheService.getUserCache().put(`eve-disconnect-${nonce}`, characterId, 600);
+  return HtmlService.createHtmlOutput(`<p>Remove local EVE access for character ${escapeHtml_(characterId)}?</p><p>The last Firestore snapshot will be retained. This does not revoke the app from EVE Online.</p><form method="post" action=""><input type="hidden" name="action" value="disconnect"><input type="hidden" name="characterId" value="${escapeHtml_(characterId)}"><input type="hidden" name="nonce" value="${escapeHtml_(nonce)}"><button type="submit">Remove local EVE token</button></form>`);
 }
 
 function startEveAuthorization() {
@@ -211,6 +255,7 @@ function syncEveSkillsSnapshot(requestedCharacterId) {
       queueScopeStatus: { stringValue: queueScopeStatus },
       attributesStatus: { stringValue: attributesResult.status },
       attributesScopeStatus: { stringValue: attributesScopeStatus },
+      connectionStatus: { stringValue: 'connected' },
       ...(queueResult.status === 'available' ? { queueCount: { integerValue: String(queueResult.body.length) } } : {}),
       syncedAt: { timestampValue: new Date().toISOString() },
       ...syncMetadataFields_('success', syncAttemptAt)
@@ -271,6 +316,68 @@ function writeCharacterSyncFailure_(characterId, attemptedAt) {
     muteHttpExceptions: true,
   });
   if (response.getResponseCode() < 200 || response.getResponseCode() >= 300) throw new Error('Firestore sync failure status write failed');
+}
+
+function disconnectEveCharacter(requestedCharacterId) {
+  const characterId = normalizeCharacterId_(requestedCharacterId);
+  if (!characterId) throw new Error('Missing EVE character ID');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const properties = PropertiesService.getScriptProperties();
+    // Mark the index first so a Firestore failure does not silently remove a
+    // token while leaving the browser unaware of the disconnected state.
+    writeCharacterConnectionStatus_(characterId, 'disconnected');
+    // Delete only the requested character's refresh token. A legacy token is
+    // removed only when its active character identity is known to match.
+    disconnectEveTokenProperties_(properties, characterId);
+    return { characterId, status: 'disconnected' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function disconnectEveTokenProperties_(properties, characterId) {
+  const normalizedCharacterId = normalizeCharacterId_(characterId);
+  if (!normalizedCharacterId) throw new Error('Missing EVE character ID');
+  const removedKeys = [];
+  const scopedKey = eveRefreshTokenKey_(normalizedCharacterId);
+  if (properties.getProperty(scopedKey)) {
+    properties.deleteProperty(scopedKey);
+    removedKeys.push(scopedKey);
+  }
+  const activeCharacterId = normalizeCharacterId_(properties.getProperty('EVE_ACTIVE_CHARACTER_ID'));
+  if (activeCharacterId === normalizedCharacterId) {
+    properties.deleteProperty('EVE_ACTIVE_CHARACTER_ID');
+    if (properties.getProperty('EVE_REFRESH_TOKEN')) {
+      properties.deleteProperty('EVE_REFRESH_TOKEN');
+      removedKeys.push('EVE_REFRESH_TOKEN');
+    }
+  }
+  return removedKeys;
+}
+
+function writeCharacterConnectionStatus_(characterId, status) {
+  if (!['connected', 'disconnected'].includes(status)) throw new Error('Invalid connection status');
+  const { projectId, ownerUid } = firestoreConfig_();
+  const query = '?currentDocument.exists=true&updateMask.fieldPaths=connectionStatus';
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/owners/${ownerUid}/characters/${characterId}${query}`;
+  const response = UrlFetchApp.fetch(url, {
+    method: 'patch',
+    contentType: 'application/json',
+    headers: { Authorization: `Bearer ${ScriptApp.getOAuthToken()}` },
+    payload: JSON.stringify({ fields: { connectionStatus: { stringValue: status } } }),
+    muteHttpExceptions: true,
+  });
+  // A token can be disconnected before the first successful sync, so a
+  // missing character index is harmless; other Firestore failures are not.
+  if (response.getResponseCode() === 404) return false;
+  if (response.getResponseCode() < 200 || response.getResponseCode() >= 300) throw new Error('Firestore connection status write failed');
+  return true;
+}
+
+function escapeHtml_(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function eveCharacterId_(accessToken) {
