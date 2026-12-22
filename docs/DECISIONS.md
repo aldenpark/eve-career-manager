@@ -35,6 +35,7 @@ Status: Phase 0 research complete on 2026-12-20. Owner-approved Spark, Apps Scri
 | D29 | Centralize the existing simple linear projection for numeric per-level ship bonuses | implemented 2026-12-22; active level, maximum V, next level, missing-level and text-only states are tested in a pure helper and used by detail/comparison views; this is not a full Dogma simulation |
 | D30 | Run the offline generated-catalogue validator in the unit gate | implemented 2026-12-22; `test:catalog-validate` checks manifest/catalog identity, uniqueness, SDE joins, bonus kinds, prerequisite references and community evidence without network access; the pinned-release network check remains separate |
 | D31 | Generate a separate public SDE Module catalogue, excluding Structure Module | implemented 2026-12-22; the pinned release produces 4,043 published Module records with direct required-skill pairs, compact attributes/effects and explicit CPU/powergrid/calibration values; no slot restriction, clone, fit-structure or full Dogma claim is made |
+| D32 | Expose the module catalogue as a lazy-loaded read-only browser | implemented 2026-12-22; Fittings loads the public module JSON only when opened, compares direct prerequisites with active ESI levels, and labels the result `Can use`, missing skills or unknown; it does not claim complete fit validity or expose private data |
 
 ## Open research decisions (record ADRs and exact evidence)
 | Question | Options / test | Impact |
