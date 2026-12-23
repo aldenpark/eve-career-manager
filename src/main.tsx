@@ -5,7 +5,6 @@ import './firebase'
 import { firebaseApp } from './firebase'
 import { getSignedInOwner, signInOwner } from './auth'
 import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResult, type ShipPrerequisite } from './ship-eligibility'
-import { buildCharacterQueueRows } from '../packages/domain/character-queue-view.mjs'
 import { selectCharacterId } from '../packages/domain/character-selection.mjs'
 import { buildEveManagementUrl, buildEveSyncUrl, parseEveSyncMessage } from '../packages/domain/eve-sync.mjs'
 import * as eveSyncDomain from '../packages/domain/eve-sync.mjs'
@@ -34,7 +33,6 @@ type ShipTreeElement = { position: number; elementId: number; name: string }
 type ShipTreeFaction = { factionId: number; name: string; description: string; icon?: string; elements: ShipTreeElement[] }
 type ShipTreeGroup = { id: number; name: string; description: string; elements: ShipTreeElement[] }
 type DogmaAttributeDefinition = { attributeId: number; displayName: string; unitDisplayName?: string | null }
-type SdeSkill = { skillId: number; groupId: number; name: string }
 type Ship = {
   typeId: number
   name: string
@@ -69,7 +67,6 @@ type PendingSync = { characterId: string; requestId: string; popup: Window; star
 type DateValue = string | { toDate: () => Date }
 type Character = { id: string; name: string; syncedAt?: DateValue; lastSyncAttemptAt?: DateValue; lastSyncStatus?: SyncStatus; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; attributesStatus?: SnapshotStatus; attributesScopeStatus?: ScopeStatus }
 type CharacterQueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
-type CharacterQueueRow = CharacterQueueEntry & { progress: { currentSp: number; levelStartSp: number; levelEndSp: number; percent: number } | null; remainingSp: number | null; finishMillis: number | null; remainingMillis: number | null }
 type CharacterAttributes = { charisma?: number; intelligence?: number; memory?: number; perception?: number; willpower?: number; bonusRemaps?: number; accruedRemapCooldownDate?: string; lastRemapDate?: string }
 type CharacterSnapshot = {
   revision?: number
@@ -106,7 +103,6 @@ const characteristicOptions = getShipCharacteristicOptions(ships)
 const shipsByName = new Map(ships.map((ship) => [ship.name, ship]))
 const shipTreeFactions = shipCatalog.shipTreeFactions as ShipTreeFaction[]
 const shipTreeGroups = shipCatalog.shipTreeGroups as ShipTreeGroup[]
-const skillsById = new Map((shipCatalog.skills as SdeSkill[]).map((skill) => [skill.skillId, skill]))
 const dogmaAttributeDefinitions = new Map((shipCatalog.dogmaAttributes as DogmaAttributeDefinition[]).map((attribute) => [String(attribute.attributeId), attribute]))
 const fittingFields: Array<{ key: keyof ShipFitting; label: string }> = [
   { key: 'powergridOutput', label: 'Powergrid Output' },
@@ -208,22 +204,12 @@ function scopeStatusLabel(status?: ScopeStatus): string {
   return status === 'granted' ? 'Granted' : status === 'not-granted' ? 'Not granted' : 'Unknown'
 }
 
-function skillName(skillId: number | string): string {
-  return skillsById.get(Number(skillId))?.name ?? 'Unknown skill'
-}
-
 function formatSkillLevel(level?: number): string {
   return level == null ? 'Unknown' : `${level}/5`
 }
 
 function formatSkillPoints(value?: number): string {
   return value == null ? 'Unknown' : value.toLocaleString()
-}
-
-function formatQueueProgress(entry: CharacterQueueRow): string {
-  if (!entry.progress) return entry.levelEndSp == null ? 'Unknown' : `Target ${formatSkillPoints(entry.levelEndSp)} SP`
-  const remaining = entry.remainingSp == null ? 'remaining SP unknown' : `${formatSkillPoints(entry.remainingSp)} SP remaining`
-  return `${Math.round(entry.progress.percent)}% · ${formatSkillPoints(entry.progress.currentSp)} / ${formatSkillPoints(entry.progress.levelEndSp)} SP · ${remaining}`
 }
 
 function getSkillLevels(snapshot: CharacterSnapshot | null, skillId: number): { active?: number; trained?: number } {
@@ -297,7 +283,6 @@ function connectingLabel(syncing: boolean): string {
 }
 
 function CharacterPanel({ characters, characterId, snapshot, loading, onSelect }: { characters: Character[]; characterId: string; snapshot: CharacterSnapshot | null; loading: boolean; onSelect: (characterId: string) => void }) {
-  const [skillSearch, setSkillSearch] = useState('')
   const character = characters.find((entry) => entry.id === characterId)
   if (!character) return <section className="panel character-panel" aria-label="Characters"><div className="section-heading"><div><p className="eyebrow">PRIVATE CHARACTER SNAPSHOT</p><h2>Characters</h2></div><span className="source-pill">Owner only</span></div><p className="unknown-box">No character is connected. Open the character control in the header to sign in and load the private Firestore snapshot; EVE tokens remain in Apps Script.</p></section>
 
@@ -313,14 +298,9 @@ function CharacterPanel({ characters, characterId, snapshot, loading, onSelect }
     { key: 'memory', label: 'Memory' },
     { key: 'charisma', label: 'Charisma' },
   ]
-  const queue = buildCharacterQueueRows(snapshot, Date.now()) as CharacterQueueRow[]
   const syncState = getSyncState(snapshot?.syncedAt ?? character.syncedAt)
   const syncStatus = character.lastSyncStatus ?? snapshot?.lastSyncStatus
   const lastSyncAttemptAt = character.lastSyncAttemptAt ?? snapshot?.lastSyncAttemptAt
-  const normalizedSkillSearch = skillSearch.trim().toLowerCase()
-  const characterSkills = [...(snapshot?.skills ?? [])]
-    .filter((skill) => !normalizedSkillSearch || skillName(skill.skillId).toLowerCase().includes(normalizedSkillSearch) || String(skill.skillId).includes(normalizedSkillSearch))
-    .sort((left, right) => skillName(left.skillId).localeCompare(skillName(right.skillId)) || Number(left.skillId) - Number(right.skillId))
   return <section className="panel character-panel" aria-label="Characters">
     <div className="section-heading"><div><p className="eyebrow">PRIVATE CHARACTER SNAPSHOT</p><h2>Characters</h2></div><span className="source-pill">Owner only · read-only ESI</span></div>
     <div className="character-toolbar"><label>Active character<select value={characterId} onChange={(event) => onSelect(event.target.value)}>{characters.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label></div>
@@ -329,10 +309,8 @@ function CharacterPanel({ characters, characterId, snapshot, loading, onSelect }
     <div className={'sync-freshness ' + (syncStatus === 'failed' ? 'failed' : syncState)} role="status"><strong>{syncStatus === 'failed' ? 'Sync failed' : syncStateLabel(syncState)}</strong><span>{syncStatus === 'failed' ? `Showing the last successful snapshot. Last attempt: ${formatDate(lastSyncAttemptAt)}.` : syncStateDescription(syncState)}</span></div>
     {loading && <p className="source-note">Loading the latest owner-only snapshot…</p>}
     <div className="status-grid"><div><span>Skills</span><strong className={'snapshot-status ' + skillsStatus}>{statusLabel(skillsStatus)}</strong></div><div><span>Attributes</span><strong className={'snapshot-status ' + attributesStatus}>{statusLabel(attributesStatus)}</strong><small>Scope: {scopeStatusLabel(attributesScopeStatus)}</small></div><div><span>Skill queue</span><strong className={'snapshot-status ' + queueStatus}>{statusLabel(queueStatus)}</strong><small>Scope: {scopeStatusLabel(queueScopeStatus)}</small></div></div>
-    <section className="character-section"><div className="section-heading"><h3>Character skills</h3><span className="source-pill">SDE names · {skillsStatus === 'available' ? characterSkills.length : 'unknown'} shown</span></div>{skillsStatus === 'available' ? <><label className="skill-search">Find a skill<input type="search" value={skillSearch} onChange={(event) => setSkillSearch(event.target.value)} placeholder="Search trained skills…" /></label>{characterSkills.length > 0 ? <div className="table-wrap"><table className="skills-table"><thead><tr><th>Skill</th><th>Active level</th><th>Trained level</th><th>Skill points</th></tr></thead><tbody>{characterSkills.map((skill) => <tr key={String(skill.skillId)}><td><strong>{skillName(skill.skillId)}</strong><small>Skill ID {skill.skillId}</small></td><td>{formatSkillLevel(skill.activeLevel)}</td><td>{formatSkillLevel(skill.trainedLevel)}</td><td>{formatSkillPoints(skill.skillPoints)}</td></tr>)}</tbody></table></div> : <p className="detail-muted">No character skills match this search.</p>}</> : <p className="unknown-box">Character skills are {statusLabel(skillsStatus).toLowerCase()}. No level or skill-point value is inferred for missing ESI data.</p>}</section>
+    <SkillsWorkspace character={character} snapshot={snapshot} />
     <section className="character-section"><div className="section-heading"><h3>Character attributes</h3><span className="source-pill">ESI snapshot</span></div>{attributesStatus === 'available' && snapshot?.attributes ? <div className="attribute-grid character-attributes">{attributes.map((attribute) => <div className="attribute-row" key={attribute.key}><span>{attribute.label}</span><strong>{snapshot.attributes?.[attribute.key] ?? 'Unknown'}</strong></div>)}</div> : <p className="unknown-box">Attributes are {statusLabel(attributesStatus).toLowerCase()}. No value is substituted for missing ESI data.</p>}</section>
-    <section className="character-section"><div className="section-heading"><h3>Skill training queue</h3><span className="source-pill">ESI queue · {queueStatus === 'available' ? queue.length : 'unknown'} entries</span></div>{queueStatus === 'available' ? queue.length > 0 ? <div className="table-wrap"><table className="queue-table"><thead><tr><th>Position</th><th>Skill</th><th>Target level</th><th>SP progress</th><th>Finishes</th><th>Estimate</th></tr></thead><tbody>{queue.map((entry) => <tr key={entry.queuePosition}><td>{entry.queuePosition + 1}</td><td><strong>{skillName(entry.skillId)}</strong><small>Skill ID {entry.skillId}</small></td><td>{entry.finishedLevel}/5</td><td>{formatQueueProgress(entry)}</td><td>{formatDate(entry.finishDate)}</td><td>{formatRemainingMillis(entry.remainingMillis)}</td></tr>)}</tbody></table></div> : <p className="detail-muted">The latest ESI snapshot reports an empty skill queue.</p> : <p className="unknown-box">The skill queue is {statusLabel(queueStatus).toLowerCase()}. Scope is {scopeStatusLabel(queueScopeStatus).toLowerCase()}. No training estimate is inferred from stale or missing data.</p>}</section>
-    <p className="source-note">Queue finish times are ESI-provided expectations. They are displayed separately from trained skill levels and are not used to claim that a skill has completed.</p>
   </section>
 }
 
@@ -695,7 +673,7 @@ function App() {
     return () => { cancelled = true }
   }, [characterId, snapshotReloadNonce])
 
-  const navigation: Array<{ id: View; label: string; icon: string }> = [{ id: 'ships', label: 'Ship Browser', icon: '▤' }, { id: 'tree', label: 'Ship Tree', icon: '⌘' }, { id: 'bonuses', label: 'Ship Bonuses', icon: '◈' }, { id: 'fittings', label: 'Fittings', icon: '⌁' }, { id: 'activities', label: 'Careers & Activities', icon: '◇' }, { id: 'skills', label: 'Skill Planner', icon: '♢' }]
+  const navigation: Array<{ id: View; label: string; icon: string }> = [{ id: 'ships', label: 'Ship Browser', icon: '▤' }, { id: 'tree', label: 'Ship Tree', icon: '⌘' }, { id: 'bonuses', label: 'Ship Bonuses', icon: '◈' }, { id: 'fittings', label: 'Fittings', icon: '⌁' }, { id: 'activities', label: 'Careers & Activities', icon: '◇' }]
   const pageTitle = view === 'ships' ? 'Ship browser' : view === 'tree' ? 'Ship Tree' : view === 'bonuses' ? 'Ship bonus encyclopedia' : view === 'characters' ? 'Characters' : view === 'skills' ? 'Skill Planner' : view === 'fittings' ? 'Module catalogue' : 'Career activities'
   return <div className="app-shell"><aside className="sidebar"><div className="brand"><span className="brand-mark">◉</span><span>EVE Career Manager</span></div><nav aria-label="Main navigation"><button type="button" className="nav-item" onClick={() => changeView('ships')}><span>⌂</span>Dashboard</button><button type="button" className={'nav-item ' + (view === 'characters' ? 'active' : '')} onClick={() => { changeView('characters'); openCharacterModal() }}><span>♙</span>Characters</button><p className="nav-label">CAREERS</p>{careerLabels.map((entry) => <button type="button" className="nav-item" key={entry} onClick={() => changeView('activities')}><span>·</span>{entry}</button>)}<p className="nav-label">REFERENCE</p>{navigation.map((entry) => <button type="button" className={'nav-item ' + (view === entry.id ? 'active' : '')} key={entry.id} onClick={() => changeView(entry.id)}><span>{entry.icon}</span>{entry.label}</button>)}</nav><div className="sidebar-foot"><span className="online-dot" />Classic Firebase Hosting · Spark</div></aside><div className="workspace"><header className="topbar"><div><p className="eyebrow">PERSONAL EVE REFERENCE</p><h1>{pageTitle}</h1></div><button className="character-button" type="button" aria-label={character ? `Open character sync for ${character.name}` : 'Open character sync'} onClick={openCharacterModal}><span className="account-mark">♙</span><span>{connecting ? 'Connecting…' : character?.name ?? 'Characters'}</span><span>⌄</span></button></header>{connectionError && <p className="connection-error">{connectionError}</p>}{view === 'ships' ? <ShipBrowser snapshot={snapshot} initialShipId={requestedShipId} /> : view === 'tree' ? <ShipTree snapshot={snapshot} onOpenShip={openShip} /> : view === 'bonuses' ? <BonusEncyclopedia /> : view === 'characters' ? <CharacterPanel characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} onSelect={selectCharacter} /> : view === 'skills' ? <SkillsWorkspace character={character} snapshot={snapshot} /> : view === 'fittings' ? <ModuleBrowser snapshot={snapshot} /> : <ActivityBrowser />}</div>{characterModalOpen && <CharacterSyncModal characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} syncing={syncing} syncPending={syncPending} syncResult={syncResult} onConnect={() => void connectCharacter()} onSync={syncCharacter} onManage={manageEveAuthorization} onSelect={selectCharacter} onClose={() => { setCharacterModalOpen(false); setSyncResult(null) }} />}</div>
 }
