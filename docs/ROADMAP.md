@@ -42,6 +42,8 @@ Resume in this order:
 3. Finish P5.6: inspect the now-available queue payload and its SP/ETA fields. The official SDE skill-plan records are now rendered read-only under D47; keep corporation plans empty and preserve official SDE, ESI, community and personal evidence boundaries.
 4. Continue P6–P9 in order: clone policy; fitting/module eligibility; Docs/Sheets export; update/release and backup checklist. The reference-sheet contract and Apps Script write planner are ready; actual private Drive/Sheets calls still require owner-session verification.
 
+The Characters page now uses the Skills workspace as its primary skill view. Its tabs are ordered Skill Plans then Skill Catalogue; official plans use Certified/Personal/Corporate, career, and SDE faction-icon levels. The standalone Skill Planner navigation entry is removed; the deep-link route remains available for compatibility.
+
 The personal-plan ETA slice is locally implemented: queued targets use ESI finish timestamps, while unqueued targets remain unknown until target SP and a validated rate exist. Live character queue inspection remains an owner-session gate.
 
 The release slice now includes a CI public-export guard and deterministic SHA-256 manifest helper. It does not export Firestore data or Apps Script properties; private backup/restore remains owner-controlled and documented only.
