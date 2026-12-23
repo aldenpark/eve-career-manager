@@ -31,3 +31,27 @@ export function parseEftFit(value) {
     warnings: [...new Set(warnings)],
   }
 }
+
+function safeEftHeaderValue(value, fallback) {
+  const text = typeof value === 'string' ? value : ''
+  return text.replace(/[\r\n\[\],]/g, ' ').replace(/\s+/g, ' ').trim() || fallback
+}
+
+/**
+ * Serialize the public hull/module portion of a fit in EFT's paste format.
+ * Character skills, eligibility results and private account state are not
+ * part of the export contract.
+ */
+export function serializeEftFit(value) {
+  if (value === null || typeof value !== 'object') return ''
+  const shipName = safeEftHeaderValue(value.shipName, '')
+  if (!shipName) return ''
+  const fitName = safeEftHeaderValue(value.fitName, 'EVE Career Manager fit')
+  const modules = Array.isArray(value.modules) ? value.modules.flatMap((entry) => {
+    const name = typeof entry?.name === 'string' ? entry.name.replace(/[\r\n]/g, ' ').trim() : ''
+    const quantity = Number(entry?.quantity)
+    if (!name || !Number.isInteger(quantity) || quantity <= 0) return []
+    return [`${quantity > 1 ? `${quantity}x ` : ''}${name}`]
+  }) : []
+  return `[${shipName}, ${fitName}]\n${modules.join('\n')}\n`
+}
