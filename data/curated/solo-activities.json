@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "sourceDate": "2026-12-23",
+  "entries": [
+    {
+      "id": "abyssal-deadspace",
+      "career": "Enforcer",
+      "label": "Abyssal Deadspace",
+      "profile": "Solo-capable",
+      "exposure": "Instanced trace risk",
+      "summary": "Enter a filament, clear timed rooms, and reach the exit before the pocket collapses.",
+      "howItWorks": "A filament starts a bounded combat run. You clear rooms for the gate, choose the next pocket, and leave through the trace before the timer expires.",
+      "requirements": ["A filament for the intended tier and weather", "A hull and fit that meet the site's allowed class and damage demands", "Enough combat, tank and capacitor skills to survive the full timer"],
+      "watchOutFor": ["The ship and capsule can be lost if the timer expires or the run fails", "The trace can expose the entry location to other players", "A higher tier is not automatically better if the fit cannot clear it reliably"],
+      "pros": ["Predictable session boundaries", "Can be run alone without an agent or fleet", "Clear progression through tiers and fit improvements"],
+      "cons": ["High consequence for a bad fit or disconnect", "Filament and replacement-ship costs", "Weather changes the useful fit and damage profile"],
+      "standing": {"status": "not-documented", "label": "No standing gate identified in reviewed official sources"},
+      "progression": "Start with a conservative lower-tier fit, validate clear speed and tank, then increase tier only when the loss case is affordable.",
+      "skills": "Prioritize the hull's active prerequisites, weapon application, tank, capacitor and propulsion skills before chasing a higher tier.",
+      "modes": {
+        "solo": {"description": "Favor self-sufficient damage, tank and capacitor stability because nobody can cover a failure point.", "fitDirection": "Balanced PvE fit with enough application and tank to finish the timer.", "shipNames": ["Caracal", "Gila", "Praxis"]},
+        "group": {"description": "A group can specialize damage and support, but the site still has strict hull and timer rules.", "fitDirection": "Specialize damage or support only after the group fit and allowed hulls are agreed.", "shipNames": ["Caracal", "Vexor", "Scimitar"]}
+      },
+      "sources": [
+        {"label": "EVE Academy: Enforcer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/enforcer"},
+        {"label": "Abyssal Deadspace support", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/360000852629-Abyssal-Deadspace"}
+      ]
+    },
+    {
+      "id": "factional-warfare",
+      "career": "Soldier of Fortune",
+      "label": "Factional Warfare",
+      "profile": "Solo-capable",
+      "exposure": "Lowsec PvP",
+      "summary": "Join a militia, contest warzone objectives, and earn loyalty points while accepting open PvP exposure.",
+      "howItWorks": "Choose a militia, enlist, travel through the warzone, and capture or defend complexes. Rewards depend on the warzone and the activity outcome, not just time spent there.",
+      "requirements": ["A selected militia and the standing needed to enlist", "A ship and fit appropriate for the complex or fight you want to take", "A plan for local intelligence, escape routes and replacing losses"],
+      "watchOutFor": ["Enlisted pilots can be engaged by opposing militia pilots without CONCORD protection in the warzone", "Standing and warzone state affect access and reward context", "A cheap ship can be correct even when a stronger hull is technically available"],
+      "pros": ["Works as a solo activity with optional fleet support", "Provides a repeatable objective loop and LP", "Small ships can participate without a capital-scale investment"],
+      "cons": ["PvP risk is part of the activity, not an edge case", "LP value depends on what you can use or sell", "Travel and scouting matter as much as raw ship stats"],
+      "standing": {"status": "gate", "label": "Individual enlistment requires non-negative standing with the chosen faction"},
+      "progression": "Begin with inexpensive frigates or destroyers, learn one warzone and one escape pattern, then add specialization or a more durable hull.",
+      "skills": "Prioritize the chosen weapon system, fitting, propulsion, tackle and the racial frigate or cruiser line used by the character.",
+      "modes": {
+        "solo": {"description": "Prioritize mobility, information and a fit you are willing to lose while learning the warzone.", "fitDirection": "Low-cost active or kite fit with escape tools; avoid putting the whole wallet into one hull.", "shipNames": ["Rifter", "Merlin", "Incursus"]},
+        "group": {"description": "A fleet can assign tackle, damage, scouts and logistics, so your fit should fill a stated role.", "fitDirection": "Role fit for tackle, damage, scouting or logistics; coordinate before undocking.", "shipNames": ["Stabber", "Vexor", "Scimitar"]}
+      },
+      "sources": [
+        {"label": "EVE Academy: Soldier of Fortune", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/soldier-of-fortune"},
+        {"label": "Factional Warfare support", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/203209072-Factional-Warfare"}
+      ]
+    },
+    {
+      "id": "planetary-industry",
+      "career": "Industrialist",
+      "label": "Planetary Industry",
+      "profile": "Solo-capable",
+      "exposure": "Hauling and customs-office risk",
+      "summary": "Build planetary colonies, extract or process resources, and move products through customs offices.",
+      "howItWorks": "Set up a colony, route extracted resources through processors, and export the resulting products. The work is mostly planning and logistics rather than ship combat.",
+      "requirements": ["Omega for useful colony export; Alpha export is restricted", "Planetary Industry skills and a colony setup", "A hauling route and a customs-office plan for taxes and exposure"],
+      "watchOutFor": ["Taxes and hauling time reduce the actual return", "A colony can look productive while being limited by export capacity or market demand", "Planet choice and routing need periodic maintenance"],
+      "pros": ["Can produce value while the character does other activities", "Works without a combat fleet", "Scales through better layouts, planets and logistics"],
+      "cons": ["Setup and maintenance are less exciting but still required", "Export and hauling create operational exposure", "Profit cannot be stated without planet, market and tax inputs"],
+      "standing": {"status": "not-documented", "label": "No faction-standing gate identified in reviewed official sources"},
+      "progression": "Start with one simple colony and a short export route, validate the cycle, then add planets only when the hauling and market plan is understood.",
+      "skills": "Prioritize Planetary Industry, Command Center Upgrades, Interplanetary Consolidation and the hauling or industrial skills that support the chosen route.",
+      "modes": {
+        "solo": {"description": "Choose a compact route and a manageable number of colonies so the process stays worth maintaining.", "fitDirection": "Use a cheap hauler for routine exports and a specialized ship only when the route justifies it.", "shipNames": ["Venture", "Miasmos", "Prospect"]},
+        "group": {"description": "A group or corporation can split extraction, hauling, production and market work.", "fitDirection": "Specialize the character in the missing logistics step instead of duplicating the group's whole chain.", "shipNames": ["Miasmos", "Orca", "Bustard"]}
+      },
+      "sources": [
+        {"label": "EVE Academy: Industrialist", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/industrialist"},
+        {"label": "Planetary Interaction support", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/203269871-Planetary-Interaction"},
+        {"label": "Alpha and Omega support", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/213020969-Alpha-and-Omega-Clone"}
+      ]
+    },
+    {
+      "id": "exploration",
+      "career": "Explorer",
+      "label": "Exploration",
+      "profile": "Solo-friendly",
+      "exposure": "Route and PvP dependent",
+      "summary": "Scan signatures, hack relic or data sites, and choose how far into dangerous space to travel.",
+      "howItWorks": "Launch probes, resolve signatures, travel to the site, and complete the appropriate hacking or scanning objective. The value and danger change with the space you enter.",
+      "requirements": ["A probe launcher and probes", "Relic/Data Analyzer modules and the corresponding skills for hacking sites", "Bookmarks, directional-scan habits and a route appropriate to the character's risk tolerance"],
+      "watchOutFor": ["The best route is not always the safest route", "A cloaked or fast ship reduces some risks but does not make the pilot invisible to every threat", "Wormhole and nullsec exits can change while you are away"],
+      "pros": ["Low-cost entry path", "Can be done independently and moved between regions", "Naturally connects scanning, hacking, ship bonuses and route planning"],
+      "cons": ["Income is variable and site competition matters", "A successful hack does not protect the ship from other players", "Travel and information discipline are part of the fit"],
+      "standing": {"status": "not-documented", "label": "No standing gate identified in reviewed official sources"},
+      "progression": "Learn in highsec with a basic frigate, add scanning and hacking strength, then decide whether covert travel or higher-risk space is worth the loss exposure.",
+      "skills": "Prioritize Astrometrics, the scan-strength support skills, Archaeology, Hacking and the racial frigate or Covert Ops skills for the chosen hull.",
+      "modes": {
+        "solo": {"description": "Carry everything needed to scan and hack, and favor escape over combat unless the site demands otherwise.", "fitDirection": "Probe and hacking fit with speed, align time and a clear escape plan.", "shipNames": ["Heron", "Magnate", "Imicus", "Probe"]},
+        "group": {"description": "A group can split scanning, combat, hauling and scouting instead of forcing one hull to do everything.", "fitDirection": "Specialize one hull for scanning or covert travel and another for site combat or cargo.", "shipNames": ["Astero", "Buzzard", "Stratios"]}
+      },
+      "sources": [
+        {"label": "EVE Academy: Explorer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"}
+      ]
+    },
+    {
+      "id": "combat-sites",
+      "career": "Enforcer",
+      "label": "Combat sites and escalations",
+      "profile": "Solo-capable",
+      "exposure": "Location dependent",
+      "summary": "Find combat anomalies or combat sites, clear the NPC waves, and follow an escalation when one is offered.",
+      "howItWorks": "Use the probe scanner or directional tools to locate a site, enter with a suitable combat ship, clear the objective, and treat any escalation as a separate opportunity rather than guaranteed income.",
+      "requirements": ["A combat ship and fit for the site's damage, range and tank profile", "Skills for the chosen weapon, application, tank and propulsion", "A location plan that accounts for local players and the chance of an escalation"],
+      "watchOutFor": ["Site difficulty and payout are not the same thing", "Escalations are chance-based and may move the character into more dangerous space", "A fit that clears one NPC faction well may perform poorly against another"],
+      "pros": ["Flexible combat progression", "Works with several weapon systems and hull families", "Can be combined with exploration and route planning"],
+      "cons": ["Results vary by site, location and escalation", "Combat losses are possible outside protected space", "The best hull depends on damage profile and pilot skills"],
+      "standing": {"status": "not-documented", "label": "No standing gate identified in reviewed official sources"},
+      "progression": "Start with known anomalies and a stable fit, record which NPC factions cause problems, then move to harder sites only after the ship and replacement cost are comfortable.",
+      "skills": "Prioritize weapon application, tank, capacitor, drones or missiles as appropriate, and the racial hull skills for the selected progression.",
+      "modes": {
+        "solo": {"description": "Choose a hull that can apply damage and tank without depending on remote support.", "fitDirection": "Self-sufficient PvE fit with reliable range, tank and capacitor margin.", "shipNames": ["Caracal", "Vexor", "Drake", "Gila"]},
+        "group": {"description": "A group can split damage and logistics, making specialized fits more useful than generalists.", "fitDirection": "Coordinate damage types and support roles before choosing the hull.", "shipNames": ["Raven", "Vexor Navy Issue", "Scimitar"]}
+      },
+      "sources": [
+        {"label": "EVE Academy: Explorer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"},
+        {"label": "EVE Academy: Enforcer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/enforcer"}
+      ]
+    },
+    {
+      "id": "level-4-missions",
+      "career": "Enforcer",
+      "label": "Level 4 security missions",
+      "profile": "Solo-friendly",
+      "exposure": "Mostly highsec; mission dependent",
+      "summary": "Work for an agent, complete the mission objective, and build standing while managing travel, damage and decline rules.",
+      "howItWorks": "Choose an accessible agent, accept a mission, complete the objective, and return for the reward. Declines, faction effects and travel choices can matter as much as the combat itself.",
+      "requirements": ["Level 4 agent access: minimum standing 5.0 under the documented agent rule", "No relevant Standings With You relationship at -2 or lower", "Omega access for Level 4 mission play, plus a combat fit that handles the agent's NPC factions"],
+      "watchOutFor": ["Declining missions and derived standings can change future access", "Mission travel can create time and hauling exposure", "A ship that is strong on paper can still fail if damage application or tank is wrong"],
+      "pros": ["Clear agent progression and repeatable objectives", "Good fit for a solo character that wants a predictable combat loop", "Standing and skill progress can unlock more options"],
+      "cons": ["Standing gates delay access", "Mission quality and travel vary", "A single fit may not be ideal for every NPC faction or mission"],
+      "standing": {"status": "gate", "label": "Level 4 agents require minimum standing 5.0, subject to the documented -2 cutoff"},
+      "progression": "Use lower-level missions to build the exact corporation or faction standing, inspect the agent's mission area, and keep a replacement-ready fit before moving into Level 4 work.",
+      "skills": "Prioritize the selected weapon system, tank, capacitor, fitting and racial battleship or battlecruiser skills; use the character's actual prerequisites instead of a generic mastery label.",
+      "modes": {
+        "solo": {"description": "A solo mission fit must handle the whole objective and should be chosen around the character's trained weapon and tank skills.", "fitDirection": "Self-sufficient PvE fit with range or control that matches the mission's NPC faction.", "shipNames": ["Praxis", "Drake", "Raven", "Dominix"]},
+        "group": {"description": "A group can divide damage, application and repair, but mission access and rewards remain character-specific.", "fitDirection": "Coordinate damage and support roles; do not assume a fleet removes the agent standing gate.", "shipNames": ["Raven", "Dominix", "Scimitar"]}
+      },
+      "sources": [
+        {"label": "EVE Academy: Enforcer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/enforcer"},
+        {"label": "Standings support", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/203217152-Standings"},
+        {"label": "Alpha and Omega support", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/213020969-Alpha-and-Omega-Clone"}
+      ]
+    },
+    {
+      "id": "wormhole-operations",
+      "career": "Explorer",
+      "label": "Solo wormhole operations",
+      "profile": "Solo-capable",
+      "exposure": "Wormhole PvP and exit risk",
+      "summary": "Scan into wormhole space, choose scanning, combat, gas or industry work, and keep an exit plan while local space is hidden.",
+      "howItWorks": "Find and bookmark an entrance, map the chain, identify a site or resource, complete the work, and leave before the route or threat picture changes. Scanning and logistics are part of every session.",
+      "requirements": ["Probe scanning, bookmarks and safe-travel habits", "A site-specific combat, gas or industrial fit", "An exit plan that does not depend on a single unverified route"],
+      "watchOutFor": ["There is no normal local channel to provide the same warning as known space", "Connections and exits can change while you are inside", "A valuable site is also an invitation for another pilot to find you"],
+      "pros": ["High variety across scanning, combat, gas and industry", "No faction-standing gate identified in reviewed sources", "Strong reason to learn the full scanning and survival loop"],
+      "cons": ["Exit and recovery planning are mandatory", "Losses can strand a character or cargo", "Site value and danger vary sharply by wormhole class"],
+      "standing": {"status": "not-documented", "label": "No standing gate identified in reviewed official sources"},
+      "progression": "Practice scanning and safe bookmarks first, run low-risk sites, then expand into higher-class or more specialized work only when the exit and replacement plan is reliable.",
+      "skills": "Prioritize scanning, hacking or gas skills for the chosen activity, then add covert travel, combat and fitting skills without assuming one hull covers every site.",
+      "modes": {
+        "solo": {"description": "A solo pilot needs scanning, escape and enough site capability in one hull or a carefully staged route.", "fitDirection": "Fast align, scanning capability and survivability take priority over maximum paper DPS.", "shipNames": ["Heron", "Astero", "Stratios", "Prospect"]},
+        "group": {"description": "A group can assign scout, combat, gas, hauling and rescue roles, reducing the need for a universal fit.", "fitDirection": "Specialize the fit around the site's job and coordinate the chain map before committing ships.", "shipNames": ["Buzzard", "Drake", "Scimitar"]}
+      },
+      "sources": [
+        {"label": "EVE Academy: Explorer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"},
+        {"label": "EVE Academy: Industrialist", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/industrialist"}
+      ]
+    }
+  ]
+}

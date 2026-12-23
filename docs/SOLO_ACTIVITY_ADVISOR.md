@@ -1,6 +1,6 @@
 # Solo activity advisor
 
-Status: planning slice added 2026-12-23. This is a product plan and evidence boundary, not a profitability ranking or a claim that every activity is fully modeled.
+Status: static guide data and Careers & Activities UI implemented locally 2026-12-23. Optional character evidence and profitability modeling remain deferred. This is not a profitability ranking or a claim that every activity is fully modeled.
 
 ## Goal
 

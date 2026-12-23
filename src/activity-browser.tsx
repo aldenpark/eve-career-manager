@@ -1,0 +1,84 @@
+import { useEffect, useMemo, useState } from 'react'
+import officialActivityCatalog from '../data/curated/academy-activities.json'
+import soloActivityCatalog from '../data/curated/solo-activities.json'
+import shipCatalog from '../data/generated/ship-catalog.json'
+
+type ActivityMode = 'solo' | 'group'
+type ActivityShip = { typeId: number; name: string; faction: string; group: string; techLevel: number | null }
+type ActivitySource = { label: string; kind: string; url: string }
+type ActivityModeGuide = { description: string; fitDirection: string; shipNames: string[] }
+type ActivityGuide = {
+  id: string
+  career: string
+  label: string
+  profile: string
+  exposure: string
+  summary: string
+  howItWorks: string
+  requirements: string[]
+  watchOutFor: string[]
+  pros: string[]
+  cons: string[]
+  standing: { status: 'gate' | 'not-documented'; label: string }
+  progression: string
+  skills: string
+  modes: Record<ActivityMode, ActivityModeGuide>
+  sources: ActivitySource[]
+}
+
+const activityGuides = soloActivityCatalog.entries as ActivityGuide[]
+const officialActivities = officialActivityCatalog.entries as Array<{ id: string; career: string; label: string; sourceUrl: string }>
+const activityShips = shipCatalog.ships as ActivityShip[]
+const activityShipsByName = new Map(activityShips.map((ship) => [ship.name, ship]))
+const careerOptions = ['All careers', 'Explorer', 'Industrialist', 'Enforcer', 'Soldier of Fortune']
+
+function formatSourceKind(kind: string): string {
+  return kind === 'official-support' ? 'Official support' : kind === 'official-academy' ? 'Official Academy' : kind
+}
+
+function ActivityList({ title, entries }: { title: string; entries: string[] }) {
+  return <div className="activity-detail-block"><h3>{title}</h3><ul className="activity-detail-list">{entries.map((entry) => <li key={entry}>{entry}</li>)}</ul></div>
+}
+
+export function ActivityBrowser({ onOpenShip, onChangeView }: { onOpenShip: (shipId: number) => void; onChangeView: (view: 'characters' | 'fittings' | 'skills' | 'ships') => void }) {
+  const [career, setCareer] = useState('All careers')
+  const [mode, setMode] = useState<ActivityMode>('solo')
+  const [selectedId, setSelectedId] = useState(() => new URLSearchParams(window.location.search).get('activity') ?? activityGuides[0]?.id ?? '')
+  const visibleActivities = useMemo(() => activityGuides.filter((entry) => career === 'All careers' || entry.career === career), [career])
+  const selected = visibleActivities.find((entry) => entry.id === selectedId) ?? visibleActivities[0] ?? null
+  const modeGuide = selected?.modes[mode]
+  const selectedShips = modeGuide?.shipNames.map((name) => activityShipsByName.get(name)).filter((ship): ship is ActivityShip => Boolean(ship)) ?? []
+
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (selected?.id) url.searchParams.set('activity', selected.id)
+    else url.searchParams.delete('activity')
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+  }, [selected?.id])
+
+  return <section className="panel activity-advisor" aria-label="Careers and activities">
+    <div className="section-heading"><div><p className="eyebrow">SOURCE-BACKED ACTIVITY PLANNER</p><h2>Careers &amp; Activities</h2></div><span className="source-pill">{activityGuides.length} planning guides</span></div>
+    <p className="source-note">Start with the activity, then decide whether the character is working solo or with a group. The page shows fit direction and hulls to compare, not a universal “best ship” claim. Character-specific readiness remains unknown until the relevant snapshot evidence exists.</p>
+    <div className="activity-advisor-toolbar">
+      <label>Career<select value={career} onChange={(event) => setCareer(event.target.value)}>{careerOptions.map((option) => <option key={option}>{option}</option>)}</select></label>
+      <div className="activity-mode-control"><span>Operating context</span><div className="activity-mode-switch" role="group" aria-label="Operating context"><button type="button" className={mode === 'solo' ? 'active' : ''} aria-pressed={mode === 'solo'} onClick={() => setMode('solo')}>Solo</button><button type="button" className={mode === 'group' ? 'active' : ''} aria-pressed={mode === 'group'} onClick={() => setMode('group')}>With a group</button></div></div>
+    </div>
+    <div className="activity-advisor-layout">
+      <aside className="activity-guide-list" aria-label="Activity guides">
+        <div className="activity-list-heading"><span>Activities</span><strong>{visibleActivities.length} guides</strong></div>
+        {visibleActivities.map((entry) => <button type="button" className={'activity-guide-card ' + (selected?.id === entry.id ? 'selected' : '')} aria-pressed={selected?.id === entry.id} key={entry.id} onClick={() => setSelectedId(entry.id)}><span>{entry.career}</span><strong>{entry.label}</strong><small>{entry.summary}</small><em>{entry.profile} · {entry.exposure}</em></button>)}
+      </aside>
+      {selected && modeGuide && <article className="activity-guide-detail">
+        <header className="activity-guide-heading"><div><p className="eyebrow">{selected.career.toUpperCase()} · {selected.profile.toUpperCase()}</p><h3>{selected.label}</h3><p>{selected.summary}</p></div><span className="status unknown">Readiness unknown</span></header>
+        <div className="activity-context-card"><div><span>Current context</span><strong>{mode === 'solo' ? 'Solo operation' : 'Group operation'}</strong></div><p>{modeGuide.description}</p><strong className="activity-fit-direction">Fit direction: {modeGuide.fitDirection}</strong></div>
+        <div className="activity-detail-grid"><ActivityList title="What you do" entries={[selected.howItWorks]} /><ActivityList title="Requirements" entries={selected.requirements} /></div>
+        <div className="activity-detail-grid"><ActivityList title="Watch out for" entries={selected.watchOutFor} /><div className="activity-detail-block"><h3>Standing gate</h3><p className="activity-gate">{selected.standing.label}</p><small>Missing standings data stays unknown; it is never treated as zero or ready.</small></div></div>
+        <div className="activity-detail-grid"><ActivityList title="Pros" entries={selected.pros} /><ActivityList title="Trade-offs" entries={selected.cons} /></div>
+        <section className="activity-detail-block"><h3>Ships to compare for this context</h3><p className="detail-muted">These are starting points from the SDE catalogue. Compare the actual hull traits and your character's prerequisites before treating one as suitable.</p><div className="activity-related-ships">{selectedShips.map((ship) => <button type="button" key={ship.typeId} onClick={() => onOpenShip(ship.typeId)}><strong>{ship.name}</strong><span>{ship.faction} · {ship.group} · Tech {ship.techLevel ?? 'Unknown'}</span></button>)}</div></section>
+        <section className="activity-detail-block"><h3>Progression and linked workspaces</h3><p>{selected.progression}</p><p><strong>Skill focus:</strong> {selected.skills}</p><div className="activity-link-row"><button type="button" onClick={() => onChangeView('skills')}>Open Skills workspace</button><button type="button" onClick={() => onChangeView('fittings')}>Open Fittings</button><button type="button" onClick={() => onChangeView('characters')}>Check character snapshot</button></div></section>
+        <section className="activity-detail-block"><h3>Sources</h3><div className="activity-source-list">{selected.sources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.url}><strong>{source.label}</strong><span>{formatSourceKind(source.kind)} ↗</span></a>)}</div></section>
+      </article>}
+    </div>
+    <details className="official-activity-index"><summary>Official Academy activity index</summary><p className="detail-muted">These source links preserve the broader official career catalog. The planning guides above add solo/group context without changing the official labels.</p><div className="official-activity-links">{officialActivities.map((entry) => <a href={entry.sourceUrl} target="_blank" rel="noreferrer" key={entry.id}><span>{entry.career}</span><strong>{entry.label}</strong></a>)}</div></details>
+  </section>
+}
