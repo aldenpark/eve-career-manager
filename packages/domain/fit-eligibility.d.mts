@@ -15,5 +15,12 @@ export declare function evaluateFitEligibility(input?: {
   missingSkills: Array<FitSkillRequirement & { currentLevel: number }>
   failures: string[]
   unknowns: string[]
-  structure: { status: 'valid' | 'invalid' | 'unknown'; failures: string[]; unknowns: string[] }
+  structure: {
+    status: 'valid' | 'invalid' | 'unknown'
+    failures: string[]
+    unknowns: string[]
+    totals: { cpu: number; powergrid: number; calibration: number }
+    slotCounts: { high: number; medium: number; low: number; rig: number }
+    hardpoints: { turret: number; launcher: number }
+  }
 }
