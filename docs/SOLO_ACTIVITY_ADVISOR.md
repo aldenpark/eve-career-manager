@@ -1,6 +1,6 @@
 # Solo activity advisor
 
-Status: static guide data and Careers & Activities UI implemented locally 2026-12-23, including eight solo/group Tier I/II/III ship-comparison bands, three hull candidates per tier, SDE role-bonus display, curated hull trade-offs, expanded activity decision notes, and source-labelled income evidence for wormhole hacking and mining. Optional character evidence and profitability modeling remain deferred. This is not a profitability ranking or a claim that every activity is fully modeled.
+Status: static guide data and Careers & Activities UI implemented locally 2026-12-23, including eight solo/group Tier I/II/III ship-comparison bands, three hull candidates per tier, 20 source-backed fitting patterns, SDE role-bonus display, curated hull trade-offs, expanded activity decision notes, and source-labelled income evidence for wormhole hacking and mining. Optional character evidence and profitability modeling remain deferred. This is not a profitability ranking or a claim that every activity is fully modeled.
 
 ## Goal
 
@@ -48,6 +48,12 @@ Each operating context exposes curated `Tier I`, `Tier II`, and `Tier III` progr
 Each tier contains multiple candidate hulls. Candidate cards show exact normalized SDE fixed role bonuses, capabilities and skill-dependent bonus text, followed by separate curated pros/cons. The SDE traits are official static-data records; the pros/cons and activity role labels are planning guidance and must not be presented as CCP requirements.
 
 Activity details also include a session loop, value model and decision factors. Wormhole hacking and mining additionally show source-labelled community estimates, site/resource breakdowns and caveats. These explain how the activity works and what should drive a solo/group choice without asserting a fixed income rate.
+
+## Fitting evidence
+
+The catalog now includes 20 fitting patterns across exploration, combat sites, wormhole scouting/gas/salvage, mining, Planetary Industry hauling, Factional Warfare, Abyssal Deadspace and security missions. A pattern is a source-backed role recipe, not a copied EFT fit: it names applicable hulls or classes, slot roles, example modules where the source supports them, trade-offs, evidence kind and source URLs. Official Academy/support material supplies activity constraints and starter patterns; EVE University supplies practical progression and safety guidance. The newer Pioneer, Outrider and Odysseus hulls are explicitly sourced from CCP's Catalyst material. The UI must keep these separate from SDE bonuses and character readiness.
+
+No pattern proves current fit legality, CPU/powergrid, module prerequisites, Alpha/Omega access, market price, weather/site suitability or full Dogma output. Those checks belong to the fitting and calculation workspaces. Unknown ships and unsupported activity combinations remain unknown rather than receiving a generated fit.
 
 The canonical public record is [`data/curated/ship-activity-guidance.json`](../data/curated/ship-activity-guidance.json). It contains all eight activity definitions and one record for every published SDE ship. A ship with no reviewed mapping is retained with `activityStatus: unknown`; it must not receive invented activities, roles, pros or cons. The React UI resolves the selected ship and activity by SDE type ID, so adding or revising guidance updates one data source rather than creating separate ship pages.
 

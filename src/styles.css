@@ -226,6 +226,30 @@ td strong { color: #edf3f9; display: block; }
 .activity-context-card div strong { color: #edf5fa; font-size: .88rem; }
 .activity-context-card p { color: #c4d2df; font-size: .78rem; line-height: 1.45; margin: 0; }
 .activity-fit-direction { color: #72c6e9; font-size: .78rem; font-weight: 500; }
+.activity-fit-pattern-grid { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.activity-fit-pattern { background: #111f2c; border: 1px solid #365870; border-radius: .4rem; display: grid; gap: .55rem; padding: .75rem; }
+.activity-fit-pattern-heading { align-items: start; display: flex; gap: .75rem; justify-content: space-between; }
+.activity-fit-pattern-heading > div { min-width: 0; }
+.activity-fit-pattern-heading span { color: #80b8d5; font-size: .64rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.activity-fit-pattern-heading h4 { color: #edf4f9; font-size: .85rem; margin: .2rem 0 0; }
+.activity-fit-pattern-heading em { color: #8faabd; font-size: .62rem; font-style: normal; text-align: right; }
+.activity-fit-pattern > p { margin: 0; }
+.activity-fit-hulls, .activity-fit-tradeoffs, .activity-fit-evidence { border-top: 1px solid #2b4659; padding-top: .5rem; }
+.activity-fit-hulls > strong, .activity-fit-tradeoffs > strong { color: #b9d4e4; display: block; font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; }
+.activity-fit-hulls > div { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
+.activity-fit-hulls button, .activity-fit-hulls span { background: #203b4d; border: 1px solid #426b84; border-radius: .25rem; color: #dcecf6; font-size: .66rem; padding: .3rem .4rem; }
+.activity-fit-hulls button { cursor: pointer; }
+.activity-fit-hulls button:hover { border-color: #8ad2ed; }
+.activity-fit-hulls span { color: #9eb4c4; }
+.activity-fit-module-grid { display: grid; gap: .4rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.activity-fit-module-grid div { background: #162a3a; border-radius: .25rem; display: grid; gap: .18rem; padding: .4rem; }
+.activity-fit-module-grid strong { color: #b9d4e4; font-size: .64rem; }
+.activity-fit-module-grid span { color: #b4c4d0; font-size: .66rem; line-height: 1.35; }
+.activity-fit-tradeoffs ul { display: grid; gap: .25rem; list-style: none; margin: .35rem 0 0; padding: 0; }
+.activity-fit-tradeoffs li { color: #b4c4d0; font-size: .68rem; line-height: 1.35; padding-left: .75rem; position: relative; }
+.activity-fit-tradeoffs li::before { color: #e4a079; content: '•'; left: .1rem; position: absolute; }
+.activity-fit-evidence summary { color: #9fc8df; cursor: pointer; font-size: .68rem; font-weight: 700; }
+.activity-fit-evidence p { font-size: .7rem; }
 .activity-detail-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .activity-detail-block { border-top: 1px solid #293d4d; margin-top: 1rem; padding-top: .9rem; }
 .activity-detail-block h3 { color: #edf3f9; font-size: .92rem; margin: 0 0 .55rem; }
@@ -527,4 +551,4 @@ td strong { color: #edf3f9; display: block; }
 @media (max-width: 650px) { .ship-card-action-buttons { align-items: stretch; flex-direction: column; width: 100%; } }
 @media (max-width: 650px) { .official-plan-layout { grid-template-columns: 1fr; } .official-plan-requirement { grid-template-columns: minmax(0, 1fr) 5rem 5rem; } }
 @media (max-width: 900px) { .activity-advisor-layout { grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.4fr); } .official-activity-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 650px) { .activity-advisor-toolbar, .activity-advisor-layout, .activity-detail-grid, .activity-related-ships, .official-activity-links { grid-template-columns: 1fr; } .activity-guide-heading { flex-direction: column; } .activity-mode-switch button { flex: 1; } .activity-tier-heading { align-items: start; flex-direction: column; gap: .2rem; } .activity-tier-heading span { text-align: left; } .activity-ship-tradeoffs { grid-template-columns: 1fr; } .activity-income-table { min-width: 32rem; } }
+@media (max-width: 650px) { .activity-advisor-toolbar, .activity-advisor-layout, .activity-detail-grid, .activity-related-ships, .activity-fit-pattern-grid, .activity-fit-module-grid, .official-activity-links { grid-template-columns: 1fr; } .activity-guide-heading { flex-direction: column; } .activity-mode-switch button { flex: 1; } .activity-tier-heading { align-items: start; flex-direction: column; gap: .2rem; } .activity-tier-heading span { text-align: left; } .activity-ship-tradeoffs { grid-template-columns: 1fr; } .activity-income-table { min-width: 32rem; } }
