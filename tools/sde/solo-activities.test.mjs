@@ -4,17 +4,19 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/curated/solo-activities.json'), 'utf8'))
-const guidance = JSON.parse(fs.readFileSync(path.join(root, 'data/curated/activity-ship-guidance.json'), 'utf8'))
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/curated/ship-activity-guidance.json'), 'utf8'))
 const shipCatalog = JSON.parse(fs.readFileSync(path.join(root, 'data/generated/ship-catalog.json'), 'utf8'))
 const sdeShipNames = new Set(shipCatalog.ships.map((ship) => ship.name))
-const guidanceByName = new Map(guidance.entries.map((entry) => [entry.shipName, entry]))
-const ids = catalog.entries.map((entry) => entry.id)
+const sdeShipsByName = new Map(shipCatalog.ships.map((ship) => [ship.name, ship]))
+const guidanceByTypeId = new Map(catalog.ships.map((entry) => [entry.typeId, entry]))
+const activityIds = new Set(catalog.activities.map((entry) => entry.id))
+const ids = catalog.activities.map((entry) => entry.id)
 
-assert.equal(catalog.schemaVersion, 2)
-assert.equal(catalog.entries.length, 8)
+assert.equal(catalog.schemaVersion, 1)
+assert.equal(catalog.activities.length, 8)
+assert.equal(catalog.ships.length, shipCatalog.ships.length)
 assert.equal(new Set(ids).size, ids.length)
-for (const entry of catalog.entries) {
+for (const entry of catalog.activities) {
   assert.ok(entry.career)
   assert.ok(entry.label)
   assert.ok(entry.summary)
@@ -35,7 +37,15 @@ for (const entry of catalog.entries) {
       assert.ok(tier.shipNames.length >= 3)
       for (const shipName of tier.shipNames) {
         assert.ok(sdeShipNames.has(shipName), `${entry.id} ${mode} references missing SDE ship: ${shipName}`)
-        assert.ok(guidanceByName.has(shipName), `${entry.id} ${mode} references ship without curated guidance: ${shipName}`)
+        const ship = sdeShipsByName.get(shipName)
+        const record = guidanceByTypeId.get(ship.typeId)
+        const guidance = record.activities.find((activity) => activity.activityId === entry.id)
+        assert.ok(guidance, `${entry.id} ${mode} references ship without activity guidance: ${shipName}`)
+        assert.ok(guidance.contexts.includes(mode))
+        assert.ok(guidance.tiersByContext[mode].includes(tier.label))
+        assert.ok(guidance.role)
+        assert.ok(guidance.pros.length > 0)
+        assert.ok(guidance.cons.length > 0)
       }
     }
   }
@@ -54,13 +64,22 @@ for (const entry of catalog.entries) {
   assert.ok(entry.sources.length > 0)
   for (const source of entry.sources) assert.match(source.url, /^https:\/\//)
 }
-assert.ok(catalog.entries.find((entry) => entry.id === 'wormhole-operations')?.incomeEvidence)
-assert.ok(catalog.entries.find((entry) => entry.id === 'mining-and-resource-gathering')?.incomeEvidence)
-assert.equal(guidance.entries.length, guidanceByName.size)
-for (const entry of guidance.entries) {
-  assert.ok(sdeShipNames.has(entry.shipName), `guidance references missing SDE ship: ${entry.shipName}`)
-  assert.ok(entry.role)
-  assert.ok(entry.pros.length > 0)
-  assert.ok(entry.cons.length > 0)
+assert.ok(catalog.activities.find((entry) => entry.id === 'wormhole-operations')?.incomeEvidence)
+assert.ok(catalog.activities.find((entry) => entry.id === 'mining-and-resource-gathering')?.incomeEvidence)
+assert.equal(guidanceByTypeId.size, shipCatalog.ships.length)
+for (const entry of catalog.ships) {
+  assert.ok(Number.isInteger(entry.typeId))
+  assert.equal(sdeShipsByName.get(entry.shipName)?.typeId, entry.typeId)
+  assert.ok(['curated', 'unknown'].includes(entry.activityStatus))
+  for (const activity of entry.activities) {
+    assert.ok(activityIds.has(activity.activityId), `${entry.shipName} references unknown activity ${activity.activityId}`)
+    assert.ok(activity.contexts.length > 0)
+    assert.ok(activity.role)
+    assert.ok(activity.pros.length > 0)
+    assert.ok(activity.cons.length > 0)
+    assert.equal(activity.evidence.kind, 'curated-planning')
+    for (const context of activity.contexts) assert.ok(['solo', 'group'].includes(context))
+  }
+  assert.equal(entry.activityStatus === 'unknown', entry.activities.length === 0)
 }
 console.log('Solo activity advisor fixtures passed')
