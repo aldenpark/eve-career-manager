@@ -44,6 +44,8 @@ The personal-plan ETA slice is locally implemented: queued targets use ESI finis
 
 The release slice now includes a CI public-export guard and deterministic SHA-256 manifest helper. It does not export Firestore data or Apps Script properties; private backup/restore remains owner-controlled and documented only.
 
+The evidence-readiness slice now normalizes explicit clone and activity evidence without promoting owner declarations or community labels to official eligibility. Actual Alpha/Omega policy and live activity validation remain open.
+
 The queue-diagnostics and automatic scope-status patches are merged and the production GitHub workflow has completed its full deployment. The owner-authenticated sync now reports the queue available; the remaining queue work is row-level/SP verification, followed by the already-scoped multi-character and revoke gates. Refresh scheduling is manual-first under D09 and no background trigger is enabled. Do not add another data source or weaken the read-only boundary.
 
 ## Codex task template
