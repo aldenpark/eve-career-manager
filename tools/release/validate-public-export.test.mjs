@@ -17,9 +17,8 @@ test('accepts public text and creates a deterministic manifest', () => {
 
 test('rejects private paths and credential values', () => {
   const refreshTokenField = ['refresh', 'token'].join('_')
-  const clientSecretField = ['EVE', '_CLIENT', '_SECRET'].join('')
   const result = validatePublicExportEntries([
-    { path: '.env.local', content: `${clientSecretField}=secret` },
+    { path: '.clasprc.json', content: '{}' },
     { path: 'private/character.json', content: '{}' },
     { path: 'safe.txt', content: JSON.stringify({ [refreshTokenField]: 'secret' }) },
   ])

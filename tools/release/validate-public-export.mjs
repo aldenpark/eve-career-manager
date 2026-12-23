@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { resolve, relative, sep } from 'node:path'
 
-const PRIVATE_PATH_PATTERN = /(^|\/)(?:\.env(?:\..*)?|\.clasp(?:rc)?(?:\.json)?|private|secrets?|exports\/private|.*service[-_]?account.*|.*credentials.*|.*client_secret.*|.*\.pem|.*\.key|.*tokens\.json)$/i
+const PRIVATE_PATH_PATTERN = /(?:^|\/)(?:\.env(?:\..*)?|\.clasprc(?:\.json)?|private|secrets?|exports\/private|.*service[-_]?account.*|.*credentials.*|.*client_secret.*|.*\.pem|.*\.key|.*tokens\.json)(?:\/|$)/i
 const PRIVATE_VALUE_PATTERNS = [
   /-----BEGIN [A-Z ]+PRIVATE KEY-----/,
   /"(?:private_key|client_secret|refresh_token|access_token)"\s*:\s*"[^"\n]+"/i,
