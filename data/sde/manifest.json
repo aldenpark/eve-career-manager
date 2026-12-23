@@ -68,6 +68,16 @@
       "version": "83b4ba5a7903bdd3c99c41e28e8068998ee9a2efea4ef5f2a6ff8eb7bf8ae7cc",
       "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/shipTreeGroups.jsonl",
       "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/shipTreeGroups.schema.json"
+    },
+    "cloneGrades": {
+      "version": "01a3d005567376bfa80cd78f445e84a4c550160823b8624c92664c6459fd11d7",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/cloneGrades.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/cloneGrades.schema.json"
+    },
+    "skillPlans": {
+      "version": "0f36f88b7923217507382f50a5c1448faebdd5ca517034f8664bccac663e5dc3",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/skillPlans.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/skillPlans.schema.json"
     }
   }
 }
