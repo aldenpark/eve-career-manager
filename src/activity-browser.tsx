@@ -14,6 +14,8 @@ type ActivityTier = { label: 'Tier I' | 'Tier II' | 'Tier III'; purpose: string;
 type ActivityShipGuidance = { activityId: string; contexts: ActivityMode[]; tiersByContext: Partial<Record<ActivityMode, ActivityTier['label'][]>>; role: string; pros: string[]; cons: string[]; sourceUrls: string[]; evidence: { kind: string; note: string } }
 type ShipActivityRecord = { typeId: number; shipName: string; activityStatus: 'curated' | 'unknown'; activities: ActivityShipGuidance[] }
 type ActivityModeGuide = { description: string; fitDirection: string; tiers: ActivityTier[] }
+type ActivityFitModuleRole = { slot: string; role: string; examples: string[] }
+type ActivityFitTemplate = { id: string; activityId: string; contexts: ActivityMode[]; stage: string; title: string; shipNames: string[]; shipClasses: string[]; purpose: string; moduleRoles: ActivityFitModuleRole[]; tradeoffs: string[]; sources: ActivitySource[]; evidence: { kind: string; note: string } }
 type ActivityGuide = {
   id: string
   career: string
@@ -38,6 +40,7 @@ type ActivityGuide = {
 }
 
 const activityGuides = shipActivityCatalog.activities as ActivityGuide[]
+const fittingGuidance = shipActivityCatalog.fittingGuidance as ActivityFitTemplate[]
 const officialActivities = officialActivityCatalog.entries as Array<{ id: string; career: string; label: string; sourceUrl: string }>
 const activityShips = shipCatalog.ships as ActivityShip[]
 const activityShipsByName = new Map(activityShips.map((ship) => [ship.name, ship]))
@@ -45,7 +48,11 @@ const shipActivityByTypeId = new Map((shipActivityCatalog.ships as ShipActivityR
 const careerOptions = ['All careers', 'Explorer', 'Industrialist', 'Enforcer', 'Soldier of Fortune']
 
 function formatSourceKind(kind: string): string {
-  return kind === 'official-support' ? 'Official support' : kind === 'official-academy' ? 'Official Academy' : kind === 'community' ? 'Community source' : kind
+  return kind === 'official-support' ? 'Official support' : kind === 'official-academy' ? 'Official Academy' : kind === 'official-news' ? 'Official news' : kind === 'community' ? 'Community source' : kind
+}
+
+function formatFitStage(stage: string): string {
+  return stage.replace(/-/g, ' ')
 }
 
 function ActivityList({ title, entries }: { title: string; entries: string[] }) {
@@ -66,6 +73,7 @@ export function ActivityBrowser({ onOpenShip, onChangeView }: { onOpenShip: (shi
   const visibleActivities = useMemo(() => activityGuides.filter((entry) => career === 'All careers' || entry.career === career), [career])
   const selected = visibleActivities.find((entry) => entry.id === selectedId) ?? visibleActivities[0] ?? null
   const modeGuide = selected?.modes[mode]
+  const fittingPatterns = fittingGuidance.filter((entry) => entry.activityId === selected?.id && entry.contexts.includes(mode))
 
   useEffect(() => {
     const url = new URL(window.location.href)
@@ -89,6 +97,7 @@ export function ActivityBrowser({ onOpenShip, onChangeView }: { onOpenShip: (shi
       {selected && modeGuide && <article className="activity-guide-detail">
         <header className="activity-guide-heading"><div><p className="eyebrow">{selected.career.toUpperCase()} · {selected.profile.toUpperCase()}</p><h3>{selected.label}</h3><p>{selected.summary}</p></div><span className="status unknown">Readiness unknown</span></header>
         <div className="activity-context-card"><div><span>Current context</span><strong>{mode === 'solo' ? 'Solo operation' : 'Group operation'}</strong></div><p>{modeGuide.description}</p><strong className="activity-fit-direction">Fit direction: {modeGuide.fitDirection}</strong></div>
+        <section className="activity-detail-block activity-fit-patterns"><h3>Source-backed fitting patterns</h3><p className="detail-muted">These are reusable fitting directions compiled from the linked sources. They are not EFT payloads, not character-validated fits, and not a substitute for checking current SDE fitting resources, module prerequisites, weather, site damage or fleet doctrine.</p><div className="activity-fit-pattern-grid">{fittingPatterns.length > 0 ? fittingPatterns.map((pattern) => <article className="activity-fit-pattern" key={pattern.id}><div className="activity-fit-pattern-heading"><div><span>{formatFitStage(pattern.stage)}</span><h4>{pattern.title}</h4></div><em>{pattern.evidence.kind}</em></div><p>{pattern.purpose}</p><div className="activity-fit-hulls"><strong>Hull context</strong><div>{pattern.shipNames.map((name) => activityShipsByName.get(name)).filter((ship): ship is ActivityShip => Boolean(ship)).map((ship) => <button type="button" key={ship.typeId} onClick={() => onOpenShip(ship.typeId)}>{ship.name}</button>)}{pattern.shipClasses.map((shipClass) => <span key={shipClass}>{shipClass}</span>)}</div></div><div className="activity-fit-module-grid">{pattern.moduleRoles.map((role) => <div key={`${pattern.id}-${role.slot}`}><strong>{role.slot}: {role.role}</strong><span>{role.examples.join(' · ')}</span></div>)}</div><div className="activity-fit-tradeoffs"><strong>Trade-offs</strong><ul>{pattern.tradeoffs.map((tradeoff) => <li key={tradeoff}>{tradeoff}</li>)}</ul></div><details className="activity-fit-evidence"><summary>Fit evidence</summary><p>{pattern.evidence.note}</p><div className="activity-source-list">{pattern.sources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.url}><strong>{source.label}</strong><span>{formatSourceKind(source.kind)} ↗</span></a>)}</div></details></article>) : <p className="unknown">No fitting pattern has been reviewed for this context yet.</p>}</div></section>
         <div className="activity-detail-grid"><ActivityList title="What you do" entries={[selected.howItWorks]} /><ActivityList title="Session loop" entries={selected.sessionLoop} /></div>
         <div className="activity-detail-grid"><ActivityList title="Requirements" entries={selected.requirements} /><div className="activity-detail-block"><h3>Value and decision factors</h3><p>{selected.valueModel}</p><ul className="activity-detail-list">{selected.decisionFactors.map((entry) => <li key={entry}>{entry}</li>)}</ul></div></div>
         {selected.incomeEvidence && <section className="activity-detail-block activity-income-evidence"><h3>Income evidence and variability</h3><p className="activity-income-label">{selected.incomeEvidence.label}</p><p>{selected.incomeEvidence.summary}</p><div className="activity-income-table-wrap"><table className="activity-income-table"><thead><tr><th scope="col">Site or resource</th><th scope="col">Estimate</th><th scope="col">What changes it</th></tr></thead><tbody>{selected.incomeEvidence.breakdown.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.estimate}</td><td>{row.notes}</td></tr>)}</tbody></table></div><h4>Caveats</h4><ul className="activity-detail-list">{selected.incomeEvidence.caveats.map((entry) => <li key={entry}>{entry}</li>)}</ul><div className="activity-income-sources"><strong>Evidence links</strong><div className="activity-source-list">{selected.incomeEvidence.sources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.url}><strong>{source.label}</strong><span>{formatSourceKind(source.kind)} ↗</span></a>)}</div></div></section>}

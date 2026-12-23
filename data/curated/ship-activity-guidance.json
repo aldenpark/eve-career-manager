@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "sourceDate": "2026-12-23",
   "sourceBoundary": "Canonical public ship/activity guidance. Ship identity, hierarchy, attributes and bonuses remain authoritative in the generated CCP SDE catalogue. Activity roles, pros and cons are curated planning guidance and unknown records are intentional.",
   "shipSource": {
@@ -8,6 +8,447 @@
     "build": 3857798,
     "coverage": "All 430 published records in the SDE Ship category. Ships without an SDE ship-tree group are retained with a null hierarchy value."
   },
+  "fittingGuidance": [
+    {
+      "id": "exploration-entry",
+      "activityId": "exploration",
+      "contexts": ["solo"],
+      "stage": "entry",
+      "title": "T1 scanning frigate exploration fit",
+      "shipNames": ["Heron", "Magnate", "Probe", "Imicus"],
+      "shipClasses": ["Frigate"],
+      "purpose": "Scan cosmic signatures and hack data or relic containers while keeping the hull inexpensive to replace.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Probe scanning", "examples": ["Core Probe Launcher I", "Core Scanner Probe I x8"]},
+        {"slot": "mid", "role": "Hacking and scanning", "examples": ["Data Analyzer I", "Relic Analyzer I", "Scan Rangefinding Array I", "5MN Microwarpdrive"]},
+        {"slot": "low", "role": "Travel and escape", "examples": ["Nanofiber Internal Structure", "Inertial Stabilizer"]},
+        {"slot": "rig", "role": "Probe strength", "examples": ["Small Gravity Capacitor Upgrade I"]}
+      ],
+      "tradeoffs": ["More scan strength usually costs tank or cargo flexibility", "A T1 frigate cannot warp cloaked", "Carry spare probes and do not treat the starter fit as combat-ready"],
+      "sources": [
+        {"label": "EVE Academy Explorer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"},
+        {"label": "EVE Academy Heron fit", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/ships/frigates/heron"}
+      ],
+      "evidence": {"kind": "official-fit-pattern", "note": "The Academy names the four T1 exploration frigates and publishes the Heron module pattern; applying the same role pattern to the other racial hulls is a fit direction, not a claim that every slot is interchangeable."}
+    },
+    {
+      "id": "exploration-covert",
+      "activityId": "exploration",
+      "contexts": ["solo", "group"],
+      "stage": "progression",
+      "title": "Covert exploration and scouting fit",
+      "shipNames": ["Anathema", "Buzzard", "Cheetah", "Helios", "Astero"],
+      "shipClasses": ["Covert Ops", "Frigate"],
+      "purpose": "Keep scanning and hacking capability while adding covert travel for dangerous routes.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Covert travel and scanning", "examples": ["Covert Ops Cloaking Device II", "Core Probe Launcher I"]},
+        {"slot": "mid", "role": "Hacking and probe strength", "examples": ["Data Analyzer", "Relic Analyzer", "Scan Rangefinding Array", "Propulsion module"]},
+        {"slot": "low", "role": "Align and survival", "examples": ["Nanofiber Internal Structure", "Damage Control"]},
+        {"slot": "rig", "role": "Scan or travel specialization", "examples": ["Gravity Capacitor Upgrade", "Low Friction Nozzle Joints"]}
+      ],
+      "tradeoffs": ["Covert Ops cloaks require additional skills and fitting resources", "These ships commonly sacrifice tank for scan strength, speed and stealth", "A cloak is not immunity to decloaking, probes or bad bookmarks"],
+      "sources": [
+        {"label": "EVE University Covert Ops frigate", "kind": "community", "url": "https://wiki.eveuniversity.org/Covert_Ops_Frigate"},
+        {"label": "EVE University Wormhole scouting", "kind": "community", "url": "https://wiki.eveuniversity.org/Wormhole_scouting"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The community reference describes the common cloak-plus-probe-launcher exploration pattern and the scan, hacking, speed and tank trade-off."}
+    },
+    {
+      "id": "combat-sites-scan",
+      "activityId": "combat-sites",
+      "contexts": ["solo", "group"],
+      "stage": "entry",
+      "title": "Scan-and-run combat-site workflow",
+      "shipNames": ["Heron", "Buzzard", "Astero", "Stratios"],
+      "shipClasses": ["Frigate", "Covert Ops", "Cruiser"],
+      "purpose": "Use a scanning hull to find combat signatures, then switch to a combat hull when the site exceeds the scanner's tank or damage.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Site location", "examples": ["Core Probe Launcher", "Core Scanner Probe"]},
+        {"slot": "mid", "role": "Scan and travel", "examples": ["Scan Rangefinding Array", "Microwarpdrive or Afterburner"]},
+        {"slot": "utility", "role": "Site handoff", "examples": ["Bookmark the site and refit or bring a combat ship"]}
+      ],
+      "tradeoffs": ["One hull is convenient but often compromises either scanning or combat", "A second hull adds travel and refit time but improves site readiness", "Site difficulty, competition and escalation chance vary by location"],
+      "sources": [
+        {"label": "EVE University guide to combat sites", "kind": "community", "url": "https://wiki.eveuniversity.org/Guide_to_combat_sites"},
+        {"label": "EVE Academy Explorer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The guide explicitly separates the scanning ship from the combat ship for many combat-site workflows and describes cruiser combat as the usual next step."}
+    },
+    {
+      "id": "exploration-command",
+      "activityId": "exploration",
+      "contexts": ["group"],
+      "stage": "advanced",
+      "title": "Exploration command support fit",
+      "shipNames": ["Odysseus"],
+      "shipClasses": ["Expedition Command Ship"],
+      "purpose": "Extend a group exploration operation with an exploration hold and expedition command bursts while retaining signature scanning capability.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Scanning and expedition support", "examples": ["Core Probe Launcher", "Expedition Command Burst"]},
+        {"slot": "mid", "role": "Travel and survival", "examples": ["Microwarpdrive or Afterburner", "Shield or armor tank modules"]},
+        {"slot": "low", "role": "Resilience and alignment", "examples": ["Damage Control", "Inertial Stabilizer"]},
+        {"slot": "utility", "role": "Exploration operations", "examples": ["Mobile Depot for refits", "Spare Core Scanner Probes"]}
+      ],
+      "tradeoffs": ["The command hull supports a group rather than replacing a covert scout in every route", "Its larger hull and higher cost make mistakes more expensive than using a T1 exploration frigate", "Command bursts, scanning and tank compete for fitting resources and require separate skills"],
+      "sources": [
+        {"label": "CCP Catalyst expansion: new ships", "kind": "official-news", "url": "https://www.eveonline.com/news/view/catalyst-expansion-launches-18-november"},
+        {"label": "EVE Academy Explorer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"}
+      ],
+      "evidence": {"kind": "official-fit-constraint", "note": "CCP identifies the Odysseus as an exploration command ship with expedition command bursts and an exploration hold. The module roles are planning guidance until its full fitting resources and character skills are validated."}
+    },
+    {
+      "id": "wormhole-scout",
+      "activityId": "wormhole-operations",
+      "contexts": ["solo", "group"],
+      "stage": "entry",
+      "title": "Wormhole scout fit",
+      "shipNames": ["Heron", "Magnate", "Probe", "Imicus", "Anathema", "Buzzard", "Cheetah", "Helios"],
+      "shipClasses": ["Frigate", "Covert Ops"],
+      "purpose": "Scan entrances, watch d-scan and preserve an exit while identifying routes or sites.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Scanning and concealment", "examples": ["Core Probe Launcher", "Covert Ops Cloaking Device II"]},
+        {"slot": "mid", "role": "Escape and scan support", "examples": ["Microwarpdrive", "Scan Rangefinding Array", "Cargo Scanner"]},
+        {"slot": "low", "role": "Survival", "examples": ["Inertial Stabilizer", "Nanofiber Internal Structure", "Warp Core Stabilizer only when its targeting penalty is acceptable"]}
+      ],
+      "tradeoffs": ["T1 exploration frigates are cheap but cannot warp cloaked", "Covert Ops hulls are safer for travel but still die to attention and positioning mistakes", "D-scan discipline and an exit bookmark matter more than raw tank"],
+      "sources": [
+        {"label": "EVE Academy Explorer wormholes", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"},
+        {"label": "EVE University Wormhole scouting", "kind": "community", "url": "https://wiki.eveuniversity.org/Wormhole_scouting"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The scouting guide identifies probes and cloaks as the important scouting modules and separates T1 exploration frigate limitations from covert-ops advantages."}
+    },
+    {
+      "id": "wormhole-gas",
+      "activityId": "wormhole-operations",
+      "contexts": ["solo", "group"],
+      "stage": "progression",
+      "title": "Wormhole gas-harvesting fit",
+      "shipNames": ["Venture", "Prospect", "Pioneer"],
+      "shipClasses": ["Mining Frigate", "Expedition Frigate", "Mining Destroyer"],
+      "purpose": "Harvest gas in a site that must be scanned while retaining enough mobility and defense to leave when Sleepers or players appear.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Harvesting", "examples": ["Gas Cloud Harvester", "Gas Cloud Harvester II"]},
+        {"slot": "mid", "role": "Mobility and survival", "examples": ["Afterburner or Microwarpdrive", "Shield tank modules"]},
+        {"slot": "low", "role": "Escape and alignment", "examples": ["Warp Core Stabilizer where its targeting penalty is acceptable", "Nanofiber Internal Structure"]},
+        {"slot": "utility", "role": "Site access", "examples": ["Probe launcher in a refit or mobile-depot workflow"]}
+      ],
+      "tradeoffs": ["Venture is cheap and warp-stable but has limited tank and utility", "Prospect adds covert travel and survivability at a much higher skill and hull cost", "Gas sites can become dangerous after NPCs spawn; do not mine through the warning"],
+      "sources": [
+        {"label": "EVE University gas cloud harvesting", "kind": "community", "url": "https://wiki.eveuniversity.org/Gas_cloud_harvesting"},
+        {"label": "EVE University wormhole scouting", "kind": "community", "url": "https://wiki.eveuniversity.org/Wormhole_scouting"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The sources identify Venture as the common entry gas hull and Prospect as the covert, more capable progression option; exact tank and utility modules remain pilot and space dependent."}
+    },
+    {
+      "id": "wormhole-salvage",
+      "activityId": "wormhole-operations",
+      "contexts": ["solo", "group"],
+      "stage": "progression",
+      "title": "Wreck salvage and recovery fit",
+      "shipNames": ["Noctis", "Catalyst", "Thrasher", "Coercer", "Algos"],
+      "shipClasses": ["Destroyer", "Hauler"],
+      "purpose": "Recover salvage after combat without confusing a salvaging hull with a site-clearing combat fit.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Wreck recovery", "examples": ["Salvager", "Small Tractor Beam"]},
+        {"slot": "mid", "role": "Positioning", "examples": ["Afterburner or Microwarpdrive", "Capacitor Battery when a destroyer cannot sustain modules"]},
+        {"slot": "low", "role": "Cargo, agility and tank", "examples": ["Expanded Cargohold on a destroyer", "Damage Control"]},
+        {"slot": "rig", "role": "Salvage or tank", "examples": ["Salvage Tackle", "Tank rigs"]}
+      ],
+      "tradeoffs": ["Noctis is efficient but should be used after the combat site is safe", "A destroyer is cheaper and faster but has less tractor range and cargo", "Salvage operations in wormholes can expose a predictable, vulnerable ship"],
+      "sources": [
+        {"label": "EVE University Salvaging", "kind": "community", "url": "https://wiki.eveuniversity.org/Salvaging"},
+        {"label": "EVE University Noctis", "kind": "community", "url": "https://wiki.eveuniversity.org/Noctis"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The sources describe salvager and tractor-beam slot roles, propulsion, cargo/tank choices, and the Noctis progression; this is not a claim that every wreck field needs a dedicated salvager."}
+    },
+    {
+      "id": "mining-venture",
+      "activityId": "mining-and-resource-gathering",
+      "contexts": ["solo"],
+      "stage": "entry",
+      "title": "Venture ore-mining fit",
+      "shipNames": ["Venture", "Venture Consortium Issue", "Pioneer", "Pioneer Consortium Issue"],
+      "shipClasses": ["Mining Frigate", "Mining Destroyer"],
+      "purpose": "Start mining with a cheap, agile hull and a dedicated mining hold.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Ore extraction", "examples": ["Miner I", "Miner II"]},
+        {"slot": "mid", "role": "Mobility and survival", "examples": ["Afterburner", "Survey Scanner", "Shield tank module"]},
+        {"slot": "low", "role": "Yield or escape", "examples": ["Mining Laser Upgrade", "Warp Core Stabilizer where appropriate"]},
+        {"slot": "rig", "role": "Tank or mining specialization", "examples": ["Tank rig", "Mining yield rig"]}
+      ],
+      "tradeoffs": ["The Venture trades yield for low cost, mobility and skill accessibility", "A mining hold is not a normal cargo hold and does not make the ship invulnerable", "Keep moving or pre-align and leave when a threat appears"],
+      "sources": [
+        {"label": "EVE support: Introduction to Mining", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/23655785488668-Introduction-to-Mining"},
+        {"label": "CCP Catalyst expansion: Pioneer", "kind": "official-news", "url": "https://www.eveonline.com/news/view/catalyst-expansion-notes"},
+        {"label": "EVE University Mining", "kind": "community", "url": "https://wiki.eveuniversity.org/Mining"}
+      ],
+      "evidence": {"kind": "official-fit-pattern", "note": "Official support identifies the Venture as the starting mining ship, while CCP's Catalyst material adds the Pioneer and its Consortium variants; the community guide supplies practical tank, alignment and yield trade-offs."}
+    },
+    {
+      "id": "mining-gas-and-ice",
+      "activityId": "mining-and-resource-gathering",
+      "contexts": ["solo", "group"],
+      "stage": "progression",
+      "title": "Specialized expedition mining fit",
+      "shipNames": ["Prospect", "Endurance"],
+      "shipClasses": ["Expedition Frigate"],
+      "purpose": "Choose covert gas mining or ice specialization instead of treating all resource extraction as the same fit.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Resource-specific extraction", "examples": ["Gas Cloud Harvester II", "Ice Harvester II", "Mining Laser"]},
+        {"slot": "mid", "role": "Travel and tank", "examples": ["Propulsion module", "Shield tank modules"]},
+        {"slot": "low", "role": "Escape and alignment", "examples": ["Covert Ops Cloaking Device II on Prospect", "Agility module"]}
+      ],
+      "tradeoffs": ["Prospect is the dangerous-space gas choice because it can warp cloaked", "Endurance is aimed at ice and cannot use a Covert Ops cloak", "Specialization improves the selected resource loop but reduces general-purpose flexibility"],
+      "sources": [
+        {"label": "EVE University ORE ship guide", "kind": "community", "url": "https://wiki.eveuniversity.org/ORE_Basic_Ship_and_Skill_Guide"},
+        {"label": "EVE University Mining 101", "kind": "community", "url": "https://wiki.eveuniversity.org/User%3AParagot_Bezier/Mining_101"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The sources distinguish Prospect gas/covert use from Endurance ice use; exact modules still depend on the resource and space being entered."}
+    },
+    {
+      "id": "mining-barge",
+      "activityId": "mining-and-resource-gathering",
+      "contexts": ["solo", "group"],
+      "stage": "progression",
+      "title": "Mining barge or exhumer fit",
+      "shipNames": ["Procurer", "Covetor", "Retriever", "Skiff", "Mackinaw", "Hulk"],
+      "shipClasses": ["Mining Barge", "Exhumer"],
+      "purpose": "Select the barge or exhumer around tank, yield or hold size instead of using one generic mining setup.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Extraction", "examples": ["Strip Miner", "Ice Harvester"]},
+        {"slot": "mid", "role": "Survival and range", "examples": ["Shield tank modules", "Survey Scanner"]},
+        {"slot": "low", "role": "Hull specialization", "examples": ["Mining Laser Upgrade", "Damage Control", "Mining hold or tank support"]},
+        {"slot": "rig", "role": "Yield or defense", "examples": ["Mining yield rigs", "Tank rigs"]}
+      ],
+      "tradeoffs": ["Procurer and Skiff favor tank, Covetor and Hulk favor yield, Retriever and Mackinaw favor hold size", "Higher yield increases the value of the loss and the attention required", "Strip miners and mining holds make these ships poor substitutes for a fast travel fit"],
+      "sources": [
+        {"label": "EVE University Mining", "kind": "community", "url": "https://wiki.eveuniversity.org/Mining"},
+        {"label": "EVE Academy mining ships", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/ships/mining-ships"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The source explicitly distinguishes the three mining-barge roles and their Tech II counterparts; the UI should present this as a trade-off, not a universal best hull."}
+    },
+    {
+      "id": "mining-command",
+      "activityId": "mining-and-resource-gathering",
+      "contexts": ["group"],
+      "stage": "advanced",
+      "title": "Mining command and compression fit",
+      "shipNames": ["Porpoise", "Orca", "Outrider"],
+      "shipClasses": ["Industrial Command Ship"],
+      "purpose": "Support a mining group with command bursts, compression and hauling rather than treating the command ship as the highest-yield solo miner.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Fleet support", "examples": ["Mining Foreman Burst", "Compression module"]},
+        {"slot": "mid", "role": "Command-ship survival", "examples": ["Propulsion module", "Shield or armor tank"]},
+        {"slot": "low", "role": "Cargo and resilience", "examples": ["Tank modules", "Cargo or agility support"]}
+      ],
+      "tradeoffs": ["The value comes from group support and compression, not just the hull's personal extraction", "The Orca has more capacity and resilience but is a larger loss and visibility target", "Command-burst bonuses and compression require separate skills and modules"],
+      "sources": [
+        {"label": "EVE support: Introduction to Mining", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/23655785488668-Introduction-to-Mining"},
+        {"label": "CCP Catalyst expansion: new ships", "kind": "official-news", "url": "https://www.eveonline.com/news/view/catalyst-expansion-launches-18-november"},
+        {"label": "EVE University ORE ship guide", "kind": "community", "url": "https://wiki.eveuniversity.org/ORE_Basic_Ship_and_Skill_Guide"}
+      ],
+      "evidence": {"kind": "official-fit-pattern", "note": "Official support describes industrial command ships as fleet-bonus platforms, and CCP's Catalyst material adds the Outrider as a mining command destroyer; this template intentionally applies only to group context."}
+    },
+    {
+      "id": "pi-hauling",
+      "activityId": "planetary-industry",
+      "contexts": ["solo", "group"],
+      "stage": "entry",
+      "title": "Planetary Industry export hauler fit",
+      "shipNames": ["Epithal", "Miasmos", "Iteron Mark V", "Viator", "Squall"],
+      "shipClasses": ["Hauler", "Blockade Runner"],
+      "purpose": "Move planetary commodities and command centers while fitting for survivability and alignment rather than combat.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Travel concealment", "examples": ["Improved Cloaking Device II", "Probe launcher only when the route requires it"]},
+        {"slot": "mid", "role": "Travel and survival", "examples": ["Microwarpdrive", "Shield tank modules"]},
+        {"slot": "low", "role": "Hull survival", "examples": ["Reinforced Bulkhead", "Damage Control", "Warp Core Stabilizer where appropriate"]},
+        {"slot": "rig", "role": "Buffer or agility", "examples": ["Transverse Bulkhead", "Agility rig"]}
+      ],
+      "tradeoffs": ["Epithal's specialized PI hold is not increased by cargo expanders", "Cloak-trick and nullifier use depend on skills, space and current mechanics", "The route, cargo value and bookmarks matter more than a small cargo increase"],
+      "sources": [
+        {"label": "EVE University Planetary Industry at the NSC", "kind": "community", "url": "https://wiki.eveuniversity.org/Planetary_Industry_at_the_NSC"},
+        {"label": "EVE University Epithal", "kind": "community", "url": "https://wiki.eveuniversity.org/Epithal"},
+        {"label": "EVE support: Customs Offices", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/203269921-Customs-Offices"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The cited community references provide the Epithal role and survivability pattern; customs-office taxes and export availability remain separate activity gates."}
+    },
+    {
+      "id": "fw-solo-frigate",
+      "activityId": "factional-warfare",
+      "contexts": ["solo"],
+      "stage": "entry",
+      "title": "Solo faction-war frigate fit",
+      "shipNames": ["Rifter", "Merlin", "Incursus", "Punisher", "Breacher"],
+      "shipClasses": ["Frigate"],
+      "purpose": "Learn the warzone in a replaceable hull with propulsion, range control and a clear damage profile.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Damage", "examples": ["Small turret or missile launchers", "Optional utility high slot"]},
+        {"slot": "mid", "role": "Range control and mobility", "examples": ["Afterburner or Microwarpdrive", "Warp Scrambler", "Stasis Webifier"]},
+        {"slot": "low", "role": "Damage or tank", "examples": ["Damage Control", "Weapon damage module", "Armor repairer or shield support"]},
+        {"slot": "rig", "role": "Buffer, application or capacitor", "examples": ["Small tank or weapon rigs"]}
+      ],
+      "tradeoffs": ["A cheap hull is part of the learning loop because losses are expected", "Brawl and kite fits require different propulsion and range-control choices", "Faction enlistment and warzone travel restrictions are separate from fitting eligibility"],
+      "sources": [
+        {"label": "EVE University Solo PvP", "kind": "community", "url": "https://wiki.eveuniversity.org/Solo_PvP"},
+        {"label": "EVE Academy Soldier of Fortune", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/soldier-of-fortune"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The community reference describes low-cost T1 frigate brawl and kite patterns; it is not a guaranteed matchup or official militia doctrine."}
+    },
+    {
+      "id": "fw-group-roles",
+      "activityId": "factional-warfare",
+      "contexts": ["group"],
+      "stage": "progression",
+      "title": "Faction-war small-gang role fit",
+      "shipNames": ["Merlin", "Rifter", "Maulus", "Osprey", "Scimitar"],
+      "shipClasses": ["Frigate", "Cruiser"],
+      "purpose": "Choose a declared fleet role—tackle, damage, EWAR or logistics—before filling slots.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Declared fleet role", "examples": ["Weapons", "Remote repair", "Electronic warfare utility"]},
+        {"slot": "mid", "role": "Role support", "examples": ["Propulsion", "Tackle", "EWAR or cap support"]},
+        {"slot": "low", "role": "Survival and application", "examples": ["Damage Control", "Damage or tank modules"]}
+      ],
+      "tradeoffs": ["A logistics or EWAR fit is not evaluated by solo DPS", "Fleet doctrine and command direction can override generic fit advice", "Bring replacement hulls because FW loss exposure is normal"],
+      "sources": [
+        {"label": "EVE University Factional Warfare strategy", "kind": "community", "url": "https://wiki.eveuniversity.org/Factional_Warfare_strategy_and_tactics"},
+        {"label": "EVE support: Factional Warfare", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/203209072-Factional-Warfare"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The source supports the small-ship learning and fleet-role framing; exact doctrine remains corporation or fleet specific."}
+    },
+    {
+      "id": "abyss-solo-cruiser",
+      "activityId": "abyssal-deadspace",
+      "contexts": ["solo"],
+      "stage": "progression",
+      "title": "Solo Abyss cruiser fit",
+      "shipNames": ["Caracal", "Gila", "Drake", "Vexor", "Moa"],
+      "shipClasses": ["Cruiser", "Combat Battlecruiser"],
+      "purpose": "Build around the filament weather and tier with enough applied damage, active or passive tank, capacitor and propulsion to beat the timer.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Applied damage", "examples": ["Rapid Light Missile Launcher", "Drone Link Augmentor", "Medium weapon system"]},
+        {"slot": "mid", "role": "Tank, capacitor and movement", "examples": ["Afterburner", "Shield booster or shield extender", "Capacitor support", "Weather-specific resistance"]},
+        {"slot": "low", "role": "Damage and tank", "examples": ["Drone Damage Amplifier", "Damage Control", "Armor repairer or resistance modules"]},
+        {"slot": "rig", "role": "Tank, capacitor or application", "examples": ["Core Defense", "Capacitor Control", "Application rig"]}
+      ],
+      "tradeoffs": ["The allowed solo hull class and filament tier must be checked before undocking", "A Gila-style passive shield or drone pattern can be forgiving but still fails without enough application or time margin", "The ship, capsule and loot are exposed to a lethal timer and trace risk"],
+      "sources": [
+        {"label": "EVE support: Abyssal Deadspace", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/360000852629-Abyssal-Deadspace"},
+        {"label": "EVE University Gila", "kind": "community", "url": "https://wiki.eveuniversity.org/Gila"},
+        {"label": "EVE University Abyssal FAQ", "kind": "community", "url": "https://wiki.eveuniversity.org/Abyssal_Deadspace_frequently_asked_questions"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "Official support provides entry and loss constraints; community sources explain the common Gila/cruiser tank, drone and application pattern. No tier is marked safe by this record."}
+    },
+    {
+      "id": "abyss-cooperative-small-ship",
+      "activityId": "abyssal-deadspace",
+      "contexts": ["group"],
+      "stage": "entry",
+      "title": "Cooperative Abyss frigate or destroyer fit",
+      "shipNames": ["Merlin", "Incursus", "Rifter", "Punisher", "Algos", "Catalyst", "Thrasher", "Coercer"],
+      "shipClasses": ["Frigate", "Destroyer"],
+      "purpose": "Coordinate a same-type filament run where each pilot supplies independent damage, tank and piloting rather than assuming fleet logistics will rescue a failure.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Applied small-ship damage", "examples": ["Small weapon system", "Utility high slot"]},
+        {"slot": "mid", "role": "Movement and survival", "examples": ["Afterburner", "Tank module", "Application or capacitor support"]},
+        {"slot": "low", "role": "Damage and resilience", "examples": ["Damage Control", "Weapon damage module", "Repair or resistance module"]}
+      ],
+      "tradeoffs": ["Official support limits cooperative traces to up to three frigates or two destroyers using matching filaments", "Each hull still needs to survive its own damage and EWAR pressure", "Fleet composition changes the useful damage, tank and application choices"],
+      "sources": [
+        {"label": "EVE support: Abyssal Deadspace", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/360000852629-Abyssal-Deadspace"},
+        {"label": "EVE University Abyssal Deadspace", "kind": "community", "url": "https://wiki.eveuniversity.org/Abyssal_Deadspace"}
+      ],
+      "evidence": {"kind": "official-fit-constraint", "note": "The official support article supplies the group hull-count constraint; the module roles are a planning pattern and not a sanctioned fit."}
+    },
+    {
+      "id": "missions-entry",
+      "activityId": "level-4-missions",
+      "contexts": ["solo"],
+      "stage": "entry",
+      "title": "Starter security-mission fit",
+      "shipNames": ["Merlin", "Kestrel", "Punisher", "Breacher", "Corax"],
+      "shipClasses": ["Frigate", "Destroyer"],
+      "purpose": "Learn enemy damage selection, range control and active or passive tanking before moving to larger mission hulls.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Mission damage", "examples": ["Small hybrid, missile, projectile or energy weapons"]},
+        {"slot": "mid", "role": "Propulsion, tackle or tank", "examples": ["Afterburner", "Shield Extender or Shield Booster", "Web or Scrambler when appropriate"]},
+        {"slot": "low", "role": "Resists, repair and application", "examples": ["Damage Control", "Armor Repairer or Shield support", "Weapon damage module"]},
+        {"slot": "rig", "role": "Buffer or capacitor", "examples": ["Small tank or capacitor rigs"]}
+      ],
+      "tradeoffs": ["A mission fit must match incoming damage and the mission's expected range", "Active repair fits need capacitor and attention; buffer fits eventually run out", "The Academy starter fit is a teaching pattern, not a level-4 recommendation"],
+      "sources": [
+        {"label": "EVE Academy Enforcer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/enforcer"},
+        {"label": "EVE Academy Merlin fit", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/ships/frigates/merlin"}
+      ],
+      "evidence": {"kind": "official-fit-pattern", "note": "The Academy publishes a Merlin starter fit and explains tank, speed, weapons and enemy damage matching for security missions."}
+    },
+    {
+      "id": "missions-progression",
+      "activityId": "level-4-missions",
+      "contexts": ["solo"],
+      "stage": "progression",
+      "title": "Level 2–3 mission progression fit",
+      "shipNames": ["Moa", "Caracal", "Myrmidon", "Drake", "Vexor"],
+      "shipClasses": ["Cruiser", "Battlecruiser"],
+      "purpose": "Increase tank, application and engagement range as mission level rises without jumping straight to a battleship.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Primary damage", "examples": ["Medium weapons or drones", "Drone Link Augmentor on a drone hull"]},
+        {"slot": "mid", "role": "Range and capacitor", "examples": ["Afterburner", "Capacitor support", "Tracking or missile application module"]},
+        {"slot": "low", "role": "Active tank and damage", "examples": ["Armor Repairer or Shield Booster", "Mission-specific hardeners", "Weapon or drone damage modules"]},
+        {"slot": "rig", "role": "Tank or application", "examples": ["Auxiliary Nano Pump", "Core Defense", "Application rig"]}
+      ],
+      "tradeoffs": ["Cruiser and battlecruiser choices depend on skills and mission level, not just hull price", "Drone fits trade instant application for flexibility and management", "Use the enemy's damage profile rather than a generic omni tank when the mission allows it"],
+      "sources": [
+        {"label": "EVE Academy fitting your ship", "kind": "official-academy", "url": "https://www.eveonline.com/news/view/r08ulp"},
+        {"label": "EVE University Mission ships", "kind": "community", "url": "https://wiki.eveuniversity.org/Mission_ships"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "Official guidance gives the frigate-to-destroyer-to-cruiser/battlecruiser progression; the community guide supplies the application, tank and range trade-offs."}
+    },
+    {
+      "id": "missions-level4",
+      "activityId": "level-4-missions",
+      "contexts": ["solo"],
+      "stage": "advanced",
+      "title": "Level 4 active-tank battleship or marauder fit",
+      "shipNames": ["Dominix", "Raven", "Rattlesnake", "Paladin", "Golem", "Kronos", "Vargur"],
+      "shipClasses": ["Battleship", "Marauder"],
+      "purpose": "Sustain incoming damage while applying weapon and drone damage across the mission's target sizes and ranges.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Long-duration PvE damage", "examples": ["Large weapon system", "Drone Link Augmentor or utility high"]},
+        {"slot": "mid", "role": "Range, propulsion and capacitor", "examples": ["Afterburner or Micro Jump Drive", "Application modules", "Capacitor support"]},
+        {"slot": "low", "role": "Sustained tank and damage", "examples": ["Large Shield Booster or Armor Repairer", "Mission-specific hardeners", "Damage modules"]},
+        {"slot": "rig", "role": "Tank or application", "examples": ["Large tank, capacitor or application rigs"]}
+      ],
+      "tradeoffs": ["A battleship is a significant loss and skill investment compared with a starter hull", "Marauders add powerful specialization but are not required for every level-4 path", "Agent access and mission-specific damage profiles must be checked before the fit is called ready"],
+      "sources": [
+        {"label": "EVE Academy fitting your ship", "kind": "official-academy", "url": "https://www.eveonline.com/news/view/r08ulp"},
+        {"label": "EVE University Mission ships", "kind": "community", "url": "https://wiki.eveuniversity.org/Mission_ships"},
+        {"label": "EVE University Battleships", "kind": "community", "url": "https://wiki.eveuniversity.org/Battleship"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The Academy identifies a prepared battleship as the normal level-4 step; the community references describe marauder, faction battleship and drone-boat alternatives without declaring one universal best hull."}
+    },
+    {
+      "id": "missions-salvage",
+      "activityId": "level-4-missions",
+      "contexts": ["solo", "group"],
+      "stage": "optional",
+      "title": "Separate post-mission salvage fit",
+      "shipNames": ["Noctis", "Catalyst", "Thrasher", "Coercer", "Algos"],
+      "shipClasses": ["Destroyer", "Hauler"],
+      "purpose": "Salvage bookmarked wreck fields after the combat ship has completed the mission.",
+      "moduleRoles": [
+        {"slot": "high", "role": "Salvage and retrieval", "examples": ["Salvager", "Tractor Beam"]},
+        {"slot": "mid", "role": "Movement and targeting", "examples": ["Afterburner or Microwarpdrive", "Sensor support if needed"]},
+        {"slot": "low", "role": "Cargo and resilience", "examples": ["Expanded Cargohold on a destroyer", "Damage Control"]},
+        {"slot": "rig", "role": "Salvage efficiency or tank", "examples": ["Salvage Tackle", "Tank rigs"]}
+      ],
+      "tradeoffs": ["A second ship adds a trip but avoids compromising the combat fit", "Noctis is efficient for large wreck fields but is not a combat ship", "Bookmark each pocket before turning in the mission if the gates will disappear"],
+      "sources": [
+        {"label": "EVE University Salvaging", "kind": "community", "url": "https://wiki.eveuniversity.org/Salvaging"},
+        {"label": "EVE University Noctis", "kind": "community", "url": "https://wiki.eveuniversity.org/Noctis"}
+      ],
+      "evidence": {"kind": "community-fit-pattern", "note": "The community guide supports a dedicated salvaging hull and describes the separate-combat-then-salvage workflow; it remains optional rather than an activity requirement."}
+    }
+  ],
   "activities": [
     {
       "id": "abyssal-deadspace",

@@ -12,8 +12,9 @@ const guidanceByTypeId = new Map(catalog.ships.map((entry) => [entry.typeId, ent
 const activityIds = new Set(catalog.activities.map((entry) => entry.id))
 const ids = catalog.activities.map((entry) => entry.id)
 
-assert.equal(catalog.schemaVersion, 1)
+assert.equal(catalog.schemaVersion, 2)
 assert.equal(catalog.activities.length, 8)
+assert.ok(Array.isArray(catalog.fittingGuidance) && catalog.fittingGuidance.length > 0)
 assert.equal(catalog.ships.length, shipCatalog.ships.length)
 assert.equal(new Set(ids).size, ids.length)
 for (const entry of catalog.activities) {
@@ -63,6 +64,32 @@ for (const entry of catalog.activities) {
   }
   assert.ok(entry.sources.length > 0)
   for (const source of entry.sources) assert.match(source.url, /^https:\/\//)
+}
+const fittingIds = new Set()
+for (const fit of catalog.fittingGuidance) {
+  assert.ok(!fittingIds.has(fit.id), `Duplicate fitting guidance ID: ${fit.id}`)
+  fittingIds.add(fit.id)
+  assert.ok(activityIds.has(fit.activityId), `${fit.id} references unknown activity ${fit.activityId}`)
+  assert.ok(fit.contexts.length > 0)
+  assert.ok(fit.title)
+  assert.ok(fit.purpose)
+  assert.ok(fit.shipNames.length > 0 || fit.shipClasses.length > 0, `${fit.id} has no hull context`)
+  for (const context of fit.contexts) assert.ok(['solo', 'group'].includes(context))
+  for (const shipName of fit.shipNames) assert.ok(sdeShipNames.has(shipName), `${fit.id} references missing SDE ship: ${shipName}`)
+  assert.ok(fit.moduleRoles.length > 0)
+  for (const role of fit.moduleRoles) {
+    assert.ok(role.slot)
+    assert.ok(role.role)
+    assert.ok(role.examples.length > 0)
+  }
+  assert.ok(fit.tradeoffs.length > 0)
+  assert.ok(['official-fit-pattern', 'official-fit-constraint', 'community-fit-pattern'].includes(fit.evidence.kind))
+  assert.ok(fit.evidence.note)
+  assert.ok(fit.sources.length > 0)
+  for (const source of fit.sources) {
+    assert.ok(['official-academy', 'official-news', 'official-support', 'community'].includes(source.kind), `${fit.id} has unsupported source kind: ${source.kind}`)
+    assert.match(source.url, /^https:\/\//)
+  }
 }
 assert.ok(catalog.activities.find((entry) => entry.id === 'wormhole-operations')?.incomeEvidence)
 assert.ok(catalog.activities.find((entry) => entry.id === 'mining-and-resource-gathering')?.incomeEvidence)
