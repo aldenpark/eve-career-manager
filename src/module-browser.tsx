@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { evaluateFitEligibility } from '../packages/domain/fit-eligibility.mjs'
 import { normalizeFitSelection, resolveFitModules, updateFitSelection } from '../packages/domain/fit-workbench.mjs'
 import { normalizeFitLibrary, removeSavedFit, upsertSavedFit } from '../packages/domain/fit-library.mjs'
-import { parseEftFit } from '../packages/domain/eft-fit.mjs'
+import { parseEftFit, serializeEftFit } from '../packages/domain/eft-fit.mjs'
 import { parseModuleFilterState, serializeModuleFilterState } from '../packages/domain/module-filter-state.mjs'
 import { moduleSlotType } from '../packages/domain/fit-structure.mjs'
 import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResult, type ShipPrerequisite } from './ship-eligibility'
@@ -183,6 +183,41 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
     setFitImportMessage('Deleted browser-local fit')
   }
 
+  function currentEftFitText() {
+    if (!fitShip) return ''
+    return serializeEftFit({
+      shipName: fitShip.name,
+      fitName: fitName.trim() || `${fitShip.name} fit`,
+      modules: selectedFitModules.map((module) => ({ name: module.name, quantity: module.quantity })),
+    })
+  }
+
+  async function copyEftFit() {
+    const text = currentEftFitText()
+    if (!text) return
+    try {
+      await navigator.clipboard.writeText(text)
+      setFitImportMessage('Copied public EFT fit text to the clipboard')
+    } catch {
+      setFitImportText(text)
+      setFitImportMessage('Clipboard access was unavailable; EFT fit text was placed in the import box')
+    }
+  }
+
+  function downloadEftFit() {
+    const text = currentEftFitText()
+    if (!text || !fitShip) return
+    const blobUrl = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = blobUrl
+    link.download = `${fitShip.name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'eve-fit'}.txt`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(blobUrl)
+    setFitImportMessage('Downloaded public EFT fit text')
+  }
+
   return <section className="panel module-browser" aria-label="Module browser">
     <div className="section-heading"><div><p className="eyebrow">PUBLIC SDE FITTING DATA</p><h2>Module catalogue</h2></div><span className="source-pill">{catalog?.coverage ?? 'Loading pinned SDE…'}</span></div>
     <p className="source-note">Module fitting status compares direct SDE skill prerequisites with the character’s active ESI levels. CPU, powergrid and calibration values are base module requirements. Public module filters are shareable; the character-dependent usability toggle stays local. Slot restrictions, charges, ship restrictions, clone rules and full fit validation are not inferred.</p>
@@ -193,7 +228,7 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
         <div className="section-heading"><div><p className="eyebrow">BROWSER-LOCAL FIT EVIDENCE</p><h3>Fit workbench</h3></div><span className="source-pill">No fit writes</span></div>
         <p className="source-note">Choose a hull and add public SDE modules to inspect slot, resource and direct skill evidence. This is a read-only browser-local fit; unknown data stays unknown and no clone, legal restriction, charge, drone, mode or Dogma result is inferred.</p>
         <div className="fit-library" aria-label="Browser-local fit library"><label>Fit name<input value={fitName} onChange={(event) => setFitName(event.target.value)} placeholder="e.g. Exploration" maxLength={80} /></label><button type="button" className="character-action secondary" disabled={!fitShip || !fitName.trim()} onClick={saveCurrentFit}>Save local fit</button><label>Saved local fits<select value={savedFitId} onChange={(event) => setSavedFitId(event.target.value)}><option value="">Choose a saved fit…</option>{savedFits.map((fit) => <option value={fit.id} key={fit.id}>{fit.name}</option>)}</select></label><button type="button" className="character-action secondary" disabled={!savedFitId} onClick={loadSavedFit}>Load</button><button type="button" className="text-button" disabled={!savedFitId} onClick={deleteSavedFit}>Delete</button></div>
-        <div className="fit-import"><label>Paste EFT-style fit text<textarea value={fitImportText} onChange={(event) => setFitImportText(event.target.value)} placeholder="[Heron, Exploration]\nCore Probe Launcher I" rows={5} /></label><button type="button" className="character-action secondary" disabled={!catalog || !fitImportText.trim()} onClick={importFitText}>Import into local fit</button>{fitImportMessage && <p className="source-note">{fitImportMessage}</p>}</div>
+        <div className="fit-import"><label>Paste EFT-style fit text<textarea value={fitImportText} onChange={(event) => setFitImportText(event.target.value)} placeholder="[Heron, Exploration]\nCore Probe Launcher I" rows={5} /></label><div className="fit-export-actions"><button type="button" className="character-action secondary" disabled={!catalog || !fitImportText.trim()} onClick={importFitText}>Import into local fit</button><button type="button" className="character-action secondary" disabled={!fitShip} onClick={() => void copyEftFit()}>Copy current fit as EFT</button><button type="button" className="character-action secondary" disabled={!fitShip} onClick={downloadEftFit}>Download current fit</button></div>{fitImportMessage && <p className="source-note">{fitImportMessage}</p>}</div>
         <label>Ship hull (SDE)<select value={fitShipId} onChange={(event) => setFitShipId(event.target.value)}><option value="">Choose a hull…</option>{fitShips.map((ship) => <option value={ship.typeId} key={ship.typeId}>{ship.name} · {ship.faction} · {ship.group} · Tech {ship.techLevel ?? 'Unknown'}</option>)}</select></label>
         {fitShip && fitEligibility && hullEligibility ? <>
           <div className="fit-evidence-grid">

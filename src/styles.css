@@ -338,6 +338,7 @@ td strong { color: #edf3f9; display: block; }
 .fit-import { border-bottom: 1px solid #2c475b; display: grid; gap: .5rem; margin-top: .8rem; padding-bottom: .8rem; }
 .fit-import label { color: #8193a7; display: grid; font-size: .7rem; gap: .3rem; text-transform: uppercase; }
 .fit-import textarea { background: #101b27; border: 1px solid #3b5f77; border-radius: .3rem; color: #e8f0f7; font: inherit; min-height: 6rem; padding: .55rem; resize: vertical; text-transform: none; }
+.fit-export-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .fit-evidence-grid, .fit-resource-grid { display: grid; gap: .5rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: .8rem; }
 .fit-evidence-grid > div, .fit-resource-grid > div { background: #172736; border: 1px solid #2c475b; border-radius: .3rem; display: grid; gap: .35rem; padding: .55rem; }
 .fit-evidence-grid span, .fit-resource-grid span { color: #8193a7; font-size: .65rem; text-transform: uppercase; }
