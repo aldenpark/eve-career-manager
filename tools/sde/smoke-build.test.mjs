@@ -75,6 +75,8 @@ assert.match(bundle, /Module fitting status is prerequisite-only, not fit validi
 assert.match(bundle, /Public module filters are shareable/)
 assert.match(bundle, /Meta group \(SDE\)/)
 assert.match(bundle, /Personal plans are stored in this browser only/)
+assert.match(bundle, /Copy current fit as EFT/)
+assert.match(bundle, /Download current fit/)
 assert.doesNotMatch(bundle, /Refresh character access/)
 assert.match(bundle, /EVE University Wiki/)
 assert.match(bundle, /CCP SDE .*typeBonus/)
