@@ -15,6 +15,7 @@ Exit code `2` from the update check means an update was detected, not that it wa
 ## Backup and restore
 
 - **Source and public data:** keep the last known-good Git commit/tag, `data/sde/manifest.json`, generated public catalogues, curated JSON, Firebase rules template and workflow configuration. Restore by checking out the known-good commit and rerunning the approved release workflow.
+- **Public export guard:** before attaching a public release artifact, run `npm run release:validate-public -- --paths README.md docs packages/domain src tools data/curated apps/script`. It creates a deterministic SHA-256 manifest and fails on private paths, credential-shaped values or unsafe traversal. It is a guard only; it does not back up Firestore, Drive or Apps Script properties.
 - **Firebase Hosting:** use the last known-good source commit and an owner-approved Hosting rollback. Verify the deployed bundle and root HTML cache headers after rollback.
 - **Firestore private data:** do not assume managed backups, PITR, TTL deletion or restore are available on Spark. The app must preserve the last good character snapshot on a sync failure, but that is not a disaster backup. Any private export/restore feature requires a separate owner-approved, private Drive design and a restore test.
 - **Apps Script:** source is recoverable from `apps/script` and clasp deployment history. Script Properties are intentionally not committed or exported to Git; restore requires the owner to re-enter/rotate private EVE and Google configuration and reauthorize before a sync is enabled.

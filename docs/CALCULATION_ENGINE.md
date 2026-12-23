@@ -9,7 +9,7 @@ Supported MVP: explicit verified trait magnitude, fixed and simple linear/scalar
 
 ## Eligibility
 
-The current ship browser implements the first bounded case across the generated 430-record SDE catalogue: direct hull skill prerequisites from pinned SDE `typeDogma` records, checked with active skill levels from the latest complete character snapshot. It does not claim module fitting eligibility, clone eligibility, or transitive prerequisite completeness yet.
+The current ship browser implements the first bounded case across the generated 430-record SDE catalogue: direct hull skill prerequisites from pinned SDE `typeDogma` records, checked with active skill levels from the latest complete character snapshot. The pure fit eligibility contract now combines direct module prerequisites with the existing structural slot/resource validator, but it is not yet wired to a fit-library UI and does not claim clone eligibility, ship/module legal restrictions or full Dogma simulation.
 
 Build DAG from explicit requiredSkill/level relationships verified against SDE. Recursively compute transitive closure, maximum target per skill, detect cycles/missing IDs, memoize. Evaluate active levels and verified account/hull restrictions for current use; use trained/SP for progress and projected level. Distinguish:
 - can fly / missing active skills / clone restricted / unknown;
@@ -22,6 +22,8 @@ Clone evidence now has an explicit local boundary: official evidence is `verifie
 
 ## Skill planning
 For target ship/fit/activity preset, gather all required target levels, dedupe shared prerequisites at maximum required level, topological order with stable deterministic tie-break, compare existing skill queue. Use current SP and documented rank thresholds, attributes, implants/remap assumptions; if attributes unavailable show unknown ETA or explicit user-provided assumptions. Confirm official SP thresholds and training rate (commonly primary + secondary/2 for Omega) and clone modifiers before coding. Queue timestamps authoritative for currently queued estimate, but may be paused/missing; do not double-count queue progress. The current pure estimate helper requires an explicitly validated SP/minute input and otherwise returns `unknown`; it does not calculate an unqueued ETA from assumptions. Display separate unlock estimate vs proficiency improvement and maximum V scenario. No automatic writes to EVE skill queue.
+
+The personal-plan ETA helper now uses an available ESI queue finish timestamp as the current ETA authority. Unqueued estimates require target SP and an explicitly validated SP/minute rate; missing evidence remains `unknown`.
 
 Optional readiness: transparent ratio of explicitly named goal skills/module eligibility, no official career level. Prefer checklist and "X of Y targets" over arbitrary score. Explain marginal benefit per skill rank and assumptions; user chooses tradeoffs rather than black-box optimizer.
 
