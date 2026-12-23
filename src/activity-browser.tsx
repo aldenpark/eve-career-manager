@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
 import officialActivityCatalog from '../data/curated/academy-activities.json'
 import soloActivityCatalog from '../data/curated/solo-activities.json'
+import activityShipGuidance from '../data/curated/activity-ship-guidance.json'
 import shipCatalog from '../data/generated/ship-catalog.json'
 
 type ActivityMode = 'solo' | 'group'
-type ActivityShip = { typeId: number; name: string; faction: string; group: string; techLevel: number | null }
+type ActivityBonus = { text: string }
+type ActivitySkillBonus = { skillName: string; bonuses: ActivityBonus[] }
+type ActivityShip = { typeId: number; name: string; faction: string; group: string; techLevel: number | null; roleBonuses: ActivityBonus[]; miscBonuses: ActivityBonus[]; skillBonuses: ActivitySkillBonus[] }
 type ActivitySource = { label: string; kind: string; url: string }
 type ActivityTier = { label: 'Tier I' | 'Tier II' | 'Tier III'; purpose: string; shipNames: string[] }
+type ActivityShipGuidance = { shipName: string; role: string; pros: string[]; cons: string[] }
 type ActivityModeGuide = { description: string; fitDirection: string; tiers: ActivityTier[] }
 type ActivityGuide = {
   id: string
@@ -16,6 +20,9 @@ type ActivityGuide = {
   exposure: string
   summary: string
   howItWorks: string
+  sessionLoop: string[]
+  valueModel: string
+  decisionFactors: string[]
   requirements: string[]
   watchOutFor: string[]
   pros: string[]
@@ -31,6 +38,7 @@ const activityGuides = soloActivityCatalog.entries as ActivityGuide[]
 const officialActivities = officialActivityCatalog.entries as Array<{ id: string; career: string; label: string; sourceUrl: string }>
 const activityShips = shipCatalog.ships as ActivityShip[]
 const activityShipsByName = new Map(activityShips.map((ship) => [ship.name, ship]))
+const activityShipGuidanceByName = new Map((activityShipGuidance.entries as ActivityShipGuidance[]).map((entry) => [entry.shipName, entry]))
 const careerOptions = ['All careers', 'Explorer', 'Industrialist', 'Enforcer', 'Soldier of Fortune']
 
 function formatSourceKind(kind: string): string {
@@ -39,6 +47,13 @@ function formatSourceKind(kind: string): string {
 
 function ActivityList({ title, entries }: { title: string; entries: string[] }) {
   return <div className="activity-detail-block"><h3>{title}</h3><ul className="activity-detail-list">{entries.map((entry) => <li key={entry}>{entry}</li>)}</ul></div>
+}
+
+function sdeBonusLines(ship: ActivityShip): string[] {
+  const fixed = ship.roleBonuses.map((bonus) => `Role: ${bonus.text}`)
+  const capabilities = ship.miscBonuses.map((bonus) => `Capability: ${bonus.text}`)
+  const perLevel = ship.skillBonuses.flatMap((skill) => skill.bonuses.map((bonus) => `${skill.skillName} per level: ${bonus.text}`))
+  return [...fixed, ...capabilities, ...perLevel]
 }
 
 export function ActivityBrowser({ onOpenShip, onChangeView }: { onOpenShip: (shipId: number) => void; onChangeView: (view: 'characters' | 'fittings' | 'skills' | 'ships') => void }) {
@@ -71,10 +86,11 @@ export function ActivityBrowser({ onOpenShip, onChangeView }: { onOpenShip: (shi
       {selected && modeGuide && <article className="activity-guide-detail">
         <header className="activity-guide-heading"><div><p className="eyebrow">{selected.career.toUpperCase()} · {selected.profile.toUpperCase()}</p><h3>{selected.label}</h3><p>{selected.summary}</p></div><span className="status unknown">Readiness unknown</span></header>
         <div className="activity-context-card"><div><span>Current context</span><strong>{mode === 'solo' ? 'Solo operation' : 'Group operation'}</strong></div><p>{modeGuide.description}</p><strong className="activity-fit-direction">Fit direction: {modeGuide.fitDirection}</strong></div>
-        <div className="activity-detail-grid"><ActivityList title="What you do" entries={[selected.howItWorks]} /><ActivityList title="Requirements" entries={selected.requirements} /></div>
+        <div className="activity-detail-grid"><ActivityList title="What you do" entries={[selected.howItWorks]} /><ActivityList title="Session loop" entries={selected.sessionLoop} /></div>
+        <div className="activity-detail-grid"><ActivityList title="Requirements" entries={selected.requirements} /><div className="activity-detail-block"><h3>Value and decision factors</h3><p>{selected.valueModel}</p><ul className="activity-detail-list">{selected.decisionFactors.map((entry) => <li key={entry}>{entry}</li>)}</ul></div></div>
         <div className="activity-detail-grid"><ActivityList title="Watch out for" entries={selected.watchOutFor} /><div className="activity-detail-block"><h3>Standing gate</h3><p className="activity-gate">{selected.standing.label}</p><small>Missing standings data stays unknown; it is never treated as zero or ready.</small></div></div>
         <div className="activity-detail-grid"><ActivityList title="Pros" entries={selected.pros} /><ActivityList title="Trade-offs" entries={selected.cons} /></div>
-        <section className="activity-detail-block"><h3>Ships to compare for this context</h3><p className="detail-muted">These are curated progression candidates from the SDE catalogue, not an official ranking or universal best-ship list. Tier I, II and III describe increasing investment or specialization; the actual SDE tech level is shown on each hull.</p><div className="activity-tier-list">{modeGuide.tiers.map((tier) => <section className="activity-tier" key={tier.label}><div className="activity-tier-heading"><h4>{tier.label}</h4><span>{tier.purpose}</span></div><div className="activity-related-ships">{tier.shipNames.map((name) => activityShipsByName.get(name)).filter((ship): ship is ActivityShip => Boolean(ship)).map((ship) => <button type="button" key={ship.typeId} onClick={() => onOpenShip(ship.typeId)}><strong>{ship.name}</strong><span>{ship.faction} · {ship.group} · Tech {ship.techLevel ?? 'Unknown'}</span></button>)}</div></section>)}</div></section>
+        <section className="activity-detail-block"><h3>Ships to compare for this context</h3><p className="detail-muted">These are curated progression candidates from the SDE catalogue, not an official ranking or universal best-ship list. Tier I, II and III describe increasing investment or specialization; the actual SDE tech level and role bonuses are shown on each hull.</p><div className="activity-tier-list">{modeGuide.tiers.map((tier) => <section className="activity-tier" key={tier.label}><div className="activity-tier-heading"><h4>{tier.label}</h4><span>{tier.purpose}</span></div><div className="activity-related-ships">{tier.shipNames.map((name) => activityShipsByName.get(name)).filter((ship): ship is ActivityShip => Boolean(ship)).map((ship) => { const guidance = activityShipGuidanceByName.get(ship.name); const bonuses = sdeBonusLines(ship); return <article className="activity-ship-card" key={ship.typeId}><div className="activity-ship-card-heading"><div><strong>{ship.name}</strong><span>{ship.faction} · {ship.group} · Tech {ship.techLevel ?? 'Unknown'}</span></div><button type="button" onClick={() => onOpenShip(ship.typeId)}>Open ship details</button></div><p className="activity-ship-role">{guidance?.role ?? 'Role guidance not yet curated'}</p><div className="activity-ship-card-section"><strong>SDE role bonuses and capabilities</strong><ul>{bonuses.length > 0 ? bonuses.map((bonus) => <li key={bonus}>{bonus}</li>) : <li>No SDE bonus records</li>}</ul></div>{guidance && <div className="activity-ship-tradeoffs"><div><strong>Pros</strong><ul>{guidance.pros.map((entry) => <li key={entry}>{entry}</li>)}</ul></div><div><strong>Cons</strong><ul>{guidance.cons.map((entry) => <li key={entry}>{entry}</li>)}</ul></div></div>}</article> })}</div></section>)}</div></section>
         <section className="activity-detail-block"><h3>Progression and linked workspaces</h3><p>{selected.progression}</p><p><strong>Skill focus:</strong> {selected.skills}</p><div className="activity-link-row"><button type="button" onClick={() => onChangeView('skills')}>Open Skills workspace</button><button type="button" onClick={() => onChangeView('fittings')}>Open Fittings</button><button type="button" onClick={() => onChangeView('characters')}>Check character snapshot</button></div></section>
         <section className="activity-detail-block"><h3>Sources</h3><div className="activity-source-list">{selected.sources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.url}><strong>{source.label}</strong><span>{formatSourceKind(source.kind)} ↗</span></a>)}</div></section>
       </article>}
