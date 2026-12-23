@@ -27,10 +27,11 @@ export function normalizeType(record) {
   }
 }
 
-export function normalizeSkill(record, prerequisites = []) {
+export function normalizeSkill(record, prerequisites = [], groupName = null) {
   return {
     skillId: record.typeID,
     groupId: record.groupID,
+    groupName,
     name: record.name?.en ?? null,
     prerequisites,
   }

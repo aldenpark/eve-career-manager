@@ -118,7 +118,7 @@ function modulePrerequisitesFor(type) {
 }
 
 const skills = skillTypes
-  .map((type) => normalizeSkill(type, prerequisitesFor(type)))
+  .map((type) => normalizeSkill(type, prerequisitesFor(type), groupsById.get(type.groupID)?.name?.en ?? null))
   .sort((left, right) => left.name.localeCompare(right.name) || left.skillId - right.skillId)
 const skillsById = new Map(skills.map((skill) => [skill.skillId, skill]))
 
