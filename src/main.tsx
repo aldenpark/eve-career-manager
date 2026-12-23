@@ -6,6 +6,7 @@ import { firebaseApp } from './firebase'
 import { getSignedInOwner, signInOwner } from './auth'
 import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResult, type ShipPrerequisite } from './ship-eligibility'
 import { buildCharacterQueueRows } from '../packages/domain/character-queue-view.mjs'
+import { selectCharacterId } from '../packages/domain/character-selection.mjs'
 import { buildEveManagementUrl, buildEveSyncUrl, parseEveSyncMessage } from '../packages/domain/eve-sync.mjs'
 import { dateValueMillis } from '../packages/domain/date-value.mjs'
 import { toggleShipComparisonSelection } from '../packages/domain/ship-comparison.mjs'
@@ -262,13 +263,6 @@ function isForwardedSyncMessageOrigin(origin: string): boolean {
   // The popup relay forwards the Apps Script result from the Firebase-origin
   // top-level window, so the opener sees the app origin, not Apps Script.
   return EVE_SYNC_MESSAGE_ORIGINS.has(origin) || origin === window.location.origin
-}
-
-function characterActivityMillis(character: Character): number {
-  const attempt = dateValueMillis(character.lastSyncAttemptAt)
-  if (Number.isFinite(attempt)) return attempt
-  const synced = dateValueMillis(character.syncedAt)
-  return Number.isFinite(synced) ? synced : 0
 }
 
 function CharacterSyncModal({ characters, characterId, snapshot, loading, syncing, syncPending, syncResult, onConnect, onSync, onManage, onSelect, onClose }: { characters: Character[]; characterId: string; snapshot: CharacterSnapshot | null; loading: boolean; syncing: boolean; syncPending: boolean; syncResult: SyncResult | null; onConnect: () => void; onSync: () => void; onManage: () => void; onSelect: (characterId: string) => void; onClose: () => void }) {
@@ -583,7 +577,7 @@ function App() {
   function changeView(nextView: View) { setView(nextView); const url = new URL(window.location.href); if (nextView === 'ships') url.searchParams.delete('view'); else url.searchParams.set('view', nextView); window.history.pushState({}, '', url.pathname + url.search + url.hash) }
   function openShip(shipId: number) { setRequestedShipId(shipId); changeView('ships') }
   function selectCharacter(nextCharacterId: string) { setSnapshot(null); setCharacterId(nextCharacterId) }
-  async function loadCharacters() { const entries = await readOwnerCharacters(); setCharacters(entries); const preferred = initialSyncResult ? [...entries].sort((left, right) => characterActivityMillis(right) - characterActivityMillis(left))[0] : undefined; setCharacterId((current) => current || preferred?.id || entries[0]?.id || ''); return entries }
+  async function loadCharacters() { const entries = await readOwnerCharacters(); setCharacters(entries); const preferredId = initialSyncResult ? selectCharacterId(entries) : ''; setCharacterId((current) => selectCharacterId(entries, current, preferredId)); return entries }
   async function connectCharacter() { setConnecting(true); setConnectionError(''); try { await signInOwner(); await loadCharacters() } catch (error) { setConnectionError(error instanceof Error ? error.message : 'Character lookup failed.') } finally { setConnecting(false) } }
   async function syncCharacter() {
     setSyncing(true); setSyncPending(false); setSyncResult(null); setConnectionError('');
