@@ -49,6 +49,8 @@ Each tier contains multiple candidate hulls. Candidate cards show exact normaliz
 
 Activity details also include a session loop, value model and decision factors. Wormhole hacking and mining additionally show source-labelled community estimates, site/resource breakdowns and caveats. These explain how the activity works and what should drive a solo/group choice without asserting a fixed income rate.
 
+The canonical public record is [`data/curated/ship-activity-guidance.json`](../data/curated/ship-activity-guidance.json). It contains all eight activity definitions and one record for every published SDE ship. A ship with no reviewed mapping is retained with `activityStatus: unknown`; it must not receive invented activities, roles, pros or cons. The React UI resolves the selected ship and activity by SDE type ID, so adding or revising guidance updates one data source rather than creating separate ship pages.
+
 ## Initial solo activity set
 
 | Activity | Official evidence and relationship | Entry gates to model | Standing result from current research | First product treatment |
@@ -100,7 +102,7 @@ The first activity page should not rank activities by a universal ISK/hour numbe
 
 ## Implementation sequence
 
-1. Normalize the eight activity records above with source metadata, career links, requirements, risk flags, and explicit standing state.
+1. Maintain the eight activity records and all 430 ship records in the canonical JSON source with source metadata, career links, requirements, risk flags, and explicit standing state.
 2. Build the `/activities` library and `/activities/{activityId}` detail page using synthetic character/standing fixtures.
 3. Link activity requirements to existing SDE ship, trait, module, skill, fitting, and planner records.
 4. Add an optional standings sync and render agent/FW readiness only after the route, scope, cache headers, and payload schema are verified.
