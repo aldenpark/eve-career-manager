@@ -8,6 +8,7 @@ import { evaluateShipEligibility, type CharacterSkillLevel, type EligibilityResu
 import { buildCharacterQueueRows } from '../packages/domain/character-queue-view.mjs'
 import { selectCharacterId } from '../packages/domain/character-selection.mjs'
 import { buildEveManagementUrl, buildEveSyncUrl, parseEveSyncMessage } from '../packages/domain/eve-sync.mjs'
+import * as eveSyncDomain from '../packages/domain/eve-sync.mjs'
 import { dateValueMillis } from '../packages/domain/date-value.mjs'
 import { toggleShipComparisonSelection } from '../packages/domain/ship-comparison.mjs'
 import { parseShipComparisonState, serializeShipComparisonState } from '../packages/domain/ship-comparison-state.mjs'
@@ -64,7 +65,7 @@ type SnapshotStatus = 'available' | 'unavailable' | 'denied-scope' | 'error' | '
 type ScopeStatus = 'granted' | 'not-granted' | 'unknown'
 type SyncStatus = 'success' | 'failed'
 type SyncResult = 'success' | 'failed'
-type PendingSync = { characterId: string; requestId: string; popup: Window; closedAt?: number }
+type PendingSync = { characterId: string; requestId: string; popup: Window; startedAt: number; closedAt?: number; recovering?: boolean }
 type DateValue = string | { toDate: () => Date }
 type Character = { id: string; name: string; syncedAt?: DateValue; lastSyncAttemptAt?: DateValue; lastSyncStatus?: SyncStatus; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; attributesStatus?: SnapshotStatus; attributesScopeStatus?: ScopeStatus }
 type CharacterQueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
@@ -93,6 +94,10 @@ const EVE_SYNC_URL = import.meta.env.VITE_EVE_SYNC_URL as string | undefined
 const EVE_SYNC_MESSAGE_ORIGINS = new Set(['https://script.google.com', 'https://script.googleusercontent.com'])
 const MAX_SYNC_AGE_MS = 24 * 60 * 60 * 1000
 const SYNC_RESULT_GRACE_MS = 1500
+const SYNC_RESULT_CLOCK_SKEW_MS = 5000
+// The JS domain module is intentionally framework-free and is not included in
+// the app TypeScript project, so keep the narrow boundary type explicit here.
+const recoverClosedSyncResult = (eveSyncDomain as unknown as { recoverClosedSyncResult: (status?: string, attemptMillis?: number, startedMillis?: number) => SyncResult | null }).recoverClosedSyncResult
 const careerLabels = ['Explorer', 'Industrialist', 'Enforcer', 'Soldier of Fortune']
 const communityRoleSource = shipCatalog.communityRoleSource
 
@@ -583,6 +588,7 @@ function App() {
   async function syncCharacter() {
     setSyncing(true); setSyncPending(false); setSyncResult(null); setConnectionError('');
     const requestId = crypto.randomUUID();
+    const startedAt = Date.now();
     const syncWindow = window.open('about:blank', `eve-sync-${requestId}`, 'popup,width=520,height=700');
     if (!syncWindow) { setConnectionError('The secure EVE sync window was blocked. Allow pop-ups for EVE Career Manager and try again.'); setSyncing(false); return }
     syncWindow.document.title = 'EVE Career Manager'
@@ -601,7 +607,7 @@ function App() {
       // blocked after the async Firebase owner check. Its Firebase-origin relay
       // forwards one typed Apps Script result and closes the popup; no browser
       // secret is sent to Apps Script.
-      pendingSync.current = { characterId: selectedCharacterId, requestId, popup: syncWindow };
+      pendingSync.current = { characterId: selectedCharacterId, requestId, popup: syncWindow, startedAt };
       installSyncPopupRelay(syncWindow, syncUrl, requestId, selectedCharacterId);
       setSyncPending(true);
       setSyncing(false);
@@ -632,6 +638,34 @@ function App() {
       void loadCharacters().catch((error) => setConnectionError(error instanceof Error ? error.message : 'Character lookup failed.'))
     }
     window.addEventListener('message', handleEveSyncMessage)
+    async function recoverClosedPopup(pending: PendingSync) {
+      if (pending.recovering || pendingSync.current !== pending) return
+      pending.recovering = true
+      try {
+        // A successful Apps Script write may have happened even when the
+        // browser dropped the final postMessage during popup teardown. Read
+        // only the owner metadata to recover that result; never infer success
+        // from the popup closing by itself.
+        const entries = await loadCharacters()
+        if (pendingSync.current !== pending) return
+        const character = entries.find((entry) => entry.id === pending.characterId)
+        const result = recoverClosedSyncResult(character?.lastSyncStatus, dateValueMillis(character?.lastSyncAttemptAt), pending.startedAt - SYNC_RESULT_CLOCK_SKEW_MS)
+        pendingSync.current = null
+        setSyncPending(false)
+        if (!result) {
+          setConnectionError('The EVE sync window closed before it reported a result, and no new sync attempt was recorded.')
+          return
+        }
+        setConnectionError('')
+        setSyncResult(result)
+        setSnapshotReloadNonce((current) => current + 1)
+      } catch (error) {
+        if (pendingSync.current !== pending) return
+        pendingSync.current = null
+        setSyncPending(false)
+        setConnectionError(error instanceof Error ? error.message : 'Character lookup failed while recovering the sync result.')
+      }
+    }
     const popupWatcher = window.setInterval(() => {
       const pending = pendingSync.current
       if (!pending || !pending.popup.closed) return
@@ -639,9 +673,7 @@ function App() {
       // message to arrive before treating the close as a failed sync.
       if (pending.closedAt == null) { pending.closedAt = Date.now(); return }
       if (Date.now() - pending.closedAt < SYNC_RESULT_GRACE_MS) return
-      pendingSync.current = null
-      setSyncPending(false)
-      setConnectionError('The EVE sync window was closed before it reported a result.')
+      void recoverClosedPopup(pending)
     }, 500)
     return () => { window.removeEventListener('message', handleEveSyncMessage); window.clearInterval(popupWatcher) }
   }, [])

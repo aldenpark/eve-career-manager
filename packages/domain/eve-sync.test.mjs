@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildEveManagementUrl, buildEveSyncUrl, parseEveSyncMessage } from './eve-sync.mjs'
+import { buildEveManagementUrl, buildEveSyncUrl, parseEveSyncMessage, recoverClosedSyncResult } from './eve-sync.mjs'
 
 test('builds the existing Apps Script sync route', () => {
   const result = new URL(buildEveSyncUrl('https://script.google.com/macros/s/deployment-id/exec'))
@@ -34,6 +34,14 @@ test('parses only the expected sync callback payload', () => {
   assert.equal(parseEveSyncMessage({ type: 'other', status: 'success', requestId: 'request-123' }), null)
   assert.equal(parseEveSyncMessage({ type: 'eve-sync-result', status: 'success', requestId: 'request 123' }), null)
   assert.equal(parseEveSyncMessage({ type: 'eve-sync-result', status: 'success', requestId: 'request-123', characterId: 'not-numeric' }), null)
+})
+
+test('recovers a closed-popup result only from a newer sync attempt', () => {
+  assert.equal(recoverClosedSyncResult('success', 200, 100), 'success')
+  assert.equal(recoverClosedSyncResult('failed', 200, 200), 'failed')
+  assert.equal(recoverClosedSyncResult('success', 99, 100), null)
+  assert.equal(recoverClosedSyncResult('unknown', 200, 100), null)
+  assert.equal(recoverClosedSyncResult('success', Number.NaN, 100), null)
 })
 
 test('builds the owner-only management route without character state', () => {

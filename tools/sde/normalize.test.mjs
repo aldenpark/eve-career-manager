@@ -11,8 +11,8 @@ assert.deepEqual(normalizeType({ typeID: 587, groupID: 25, shipTreeGroupID: 8, n
   id: 587, groupId: 25, shipTreeGroupId: 8, name: 'Rifter', description: null, factionId: null, published: true,
   marketGroupId: null, metaGroupId: null, techLevel: null, traits: null,
 })
-assert.deepEqual(normalizeSkill({ typeID: 3329, groupID: 255, name: { en: 'Caldari Frigate' }, published: true }, [{ skillId: 3330, skillName: 'Spaceship Command', level: 3 }]), {
-  skillId: 3329, groupId: 255, name: 'Caldari Frigate', prerequisites: [{ skillId: 3330, skillName: 'Spaceship Command', level: 3 }],
+assert.deepEqual(normalizeSkill({ typeID: 3329, groupID: 255, name: { en: 'Caldari Frigate' }, published: true }, [{ skillId: 3330, skillName: 'Spaceship Command', level: 3 }], 'Frigate'), {
+  skillId: 3329, groupId: 255, groupName: 'Frigate', name: 'Caldari Frigate', prerequisites: [{ skillId: 3330, skillName: 'Spaceship Command', level: 3 }],
 })
 assert.deepEqual(normalizeCloneGrade({ cloneGradeID: 1, name: 'Alpha Caldari', skills: [{ typeID: 3300, level: 5 }] }, new Map([[3300, { name: 'Gunnery' }]])), {
   cloneGradeId: 1, name: 'Alpha Caldari', skills: [{ skillId: 3300, skillName: 'Gunnery', maxLevel: 5 }],

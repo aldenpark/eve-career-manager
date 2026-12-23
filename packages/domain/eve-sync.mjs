@@ -48,6 +48,15 @@ export function parseEveSyncMessage(value) {
   }
 }
 
+// A popup can close before its cross-window message reaches the opener. The
+// owner-scoped character metadata is the safe fallback because it contains only
+// the sync outcome and timestamp, never EVE credentials or private skill data.
+export function recoverClosedSyncResult(lastSyncStatus, lastSyncAttemptAtMillis, startedAtMillis) {
+  if (!['success', 'failed'].includes(lastSyncStatus)) return null
+  if (!Number.isFinite(lastSyncAttemptAtMillis) || !Number.isFinite(startedAtMillis)) return null
+  return lastSyncAttemptAtMillis >= startedAtMillis ? lastSyncStatus : null
+}
+
 export function buildEveManagementUrl(configuredUrl) {
   const url = parseAppsScriptUrl(configuredUrl)
   url.searchParams.set('action', 'manage')

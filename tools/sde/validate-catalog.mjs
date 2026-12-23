@@ -50,6 +50,7 @@ for (const plan of catalog.skillPlans) {
 for (const skill of catalog.skills) {
   assert.ok(Number.isInteger(skill.skillId), 'Skill has no integer ID')
   assert.ok(Number.isInteger(skill.groupId), `Skill ${skill.skillId} has no group ID`)
+  assert.ok(skill.groupName, `Skill ${skill.skillId} has no group name`)
   assert.ok(skill.name, `Skill ${skill.skillId} has no name`)
   assert.ok(Array.isArray(skill.prerequisites), `Skill ${skill.skillId} prerequisites are not an array`)
   for (const requirement of skill.prerequisites) {
