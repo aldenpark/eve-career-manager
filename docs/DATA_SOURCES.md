@@ -87,7 +87,7 @@ Explorer source: [official Explorer page](https://www.eveonline.com/eve-academy/
 
 ## Solo activity evidence snapshot
 
-The 2026-12-23 review added a source-labelled solo activity guide and local Careers & Activities UI in [`SOLO_ACTIVITY_ADVISOR.md`](SOLO_ACTIVITY_ADVISOR.md). It covers Abyssal Deadspace, Factional Warfare, Planetary Industry, exploration, combat sites/escalations, Level 4 security missions, and solo wormhole operations, with separate solo/group fit direction, explicit Tier I/II/III progression bands, and SDE hull links. The tiers are curated planning labels, not official EVE rankings or Tech-level substitutions.
+The 2026-12-23 review added a source-labelled solo activity guide and local Careers & Activities UI in [`SOLO_ACTIVITY_ADVISOR.md`](SOLO_ACTIVITY_ADVISOR.md). It covers Abyssal Deadspace, Factional Warfare, Planetary Industry, exploration, combat sites/escalations, Level 4 security missions, and solo wormhole operations, with separate solo/group fit direction, multiple candidates in explicit Tier I/II/III progression bands, SDE hull links and exact normalized SDE bonus display. The tiers and per-hull pros/cons are curated planning guidance, not official EVE rankings or Tech-level substitutions.
 
 The official evidence supports a standing gate for Level 4 agent missions and individual Factional Warfare enlistment. The reviewed official sources did not identify a faction-standing gate for Abyssal Deadspace, exploration, combat sites/escalations, wormhole operations or Planetary Industry. The app must display those as `no standing gate identified in reviewed sources`, not as proof that no hidden or context-specific requirement can ever exist.
 

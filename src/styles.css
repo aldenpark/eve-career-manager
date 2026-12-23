@@ -241,10 +241,21 @@ td strong { color: #edf3f9; display: block; }
 .activity-tier-heading h4 { color: #e8f1f7; font-size: .8rem; letter-spacing: .04em; margin: 0; text-transform: uppercase; }
 .activity-tier-heading span { color: #84a8bd; font-size: .7rem; text-align: right; }
 .activity-related-ships { display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.activity-related-ships button { background: #162534; border: 1px solid #36566d; border-radius: .35rem; display: grid; gap: .2rem; padding: .6rem; text-align: left; }
-.activity-related-ships button:hover { border-color: #68b7d8; }
-.activity-related-ships strong { color: #edf4f9; font-size: .8rem; }
-.activity-related-ships span { color: #91a7b9; font-size: .68rem; }
+.activity-ship-card { background: #162534; border: 1px solid #36566d; border-radius: .35rem; display: grid; gap: .55rem; padding: .65rem; }
+.activity-ship-card-heading { align-items: start; display: flex; gap: .5rem; justify-content: space-between; }
+.activity-ship-card-heading > div { display: grid; gap: .2rem; min-width: 0; }
+.activity-ship-card-heading strong { color: #edf4f9; font-size: .85rem; }
+.activity-ship-card-heading span { color: #91a7b9; font-size: .68rem; }
+.activity-ship-card-heading button { background: #294e6b; border: 1px solid #4d85aa; border-radius: .3rem; color: #e7f5ff; font-size: .65rem; padding: .35rem .45rem; white-space: nowrap; }
+.activity-ship-card-heading button:hover { border-color: #8ad2ed; }
+.activity-ship-role { color: #72c6e9 !important; font-size: .72rem !important; font-weight: 700; margin: 0 !important; }
+.activity-ship-card-section, .activity-ship-tradeoffs { border-top: 1px solid #2b4659; padding-top: .45rem; }
+.activity-ship-card-section > strong, .activity-ship-tradeoffs strong { color: #b9d4e4; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; }
+.activity-ship-card-section ul, .activity-ship-tradeoffs ul { display: grid; gap: .25rem; list-style: none; margin: .35rem 0 0; padding: 0; }
+.activity-ship-card-section li, .activity-ship-tradeoffs li { color: #b4c4d0; font-size: .68rem; line-height: 1.35; padding-left: .75rem; position: relative; }
+.activity-ship-card-section li::before, .activity-ship-tradeoffs li::before { color: #62cfa0; content: '•'; left: .1rem; position: absolute; }
+.activity-ship-tradeoffs { display: grid; gap: .65rem; grid-template-columns: 1fr 1fr; }
+.activity-ship-tradeoffs > div:last-child li::before { color: #e4a079; }
 .activity-link-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
 .activity-link-row button { background: #294e6b; border: 1px solid #4d85aa; border-radius: .35rem; color: #e7f5ff; font-size: .75rem; padding: .5rem .65rem; }
 .activity-source-list { display: grid; gap: .4rem; }
@@ -478,4 +489,4 @@ td strong { color: #edf3f9; display: block; }
 @media (max-width: 650px) { .ship-card-action-buttons { align-items: stretch; flex-direction: column; width: 100%; } }
 @media (max-width: 650px) { .official-plan-layout { grid-template-columns: 1fr; } .official-plan-requirement { grid-template-columns: minmax(0, 1fr) 5rem 5rem; } }
 @media (max-width: 900px) { .activity-advisor-layout { grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.4fr); } .official-activity-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 650px) { .activity-advisor-toolbar, .activity-advisor-layout, .activity-detail-grid, .activity-related-ships, .official-activity-links { grid-template-columns: 1fr; } .activity-guide-heading { flex-direction: column; } .activity-mode-switch button { flex: 1; } .activity-tier-heading { align-items: start; flex-direction: column; gap: .2rem; } .activity-tier-heading span { text-align: left; } }
+@media (max-width: 650px) { .activity-advisor-toolbar, .activity-advisor-layout, .activity-detail-grid, .activity-related-ships, .official-activity-links { grid-template-columns: 1fr; } .activity-guide-heading { flex-direction: column; } .activity-mode-switch button { flex: 1; } .activity-tier-heading { align-items: start; flex-direction: column; gap: .2rem; } .activity-tier-heading span { text-align: left; } .activity-ship-tradeoffs { grid-template-columns: 1fr; } }

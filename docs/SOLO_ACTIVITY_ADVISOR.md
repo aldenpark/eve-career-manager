@@ -1,6 +1,6 @@
 # Solo activity advisor
 
-Status: static guide data and Careers & Activities UI implemented locally 2026-12-23, including solo/group Tier I/II/III ship-comparison bands. Optional character evidence and profitability modeling remain deferred. This is not a profitability ranking or a claim that every activity is fully modeled.
+Status: static guide data and Careers & Activities UI implemented locally 2026-12-23, including solo/group Tier I/II/III ship-comparison bands, multiple hull candidates per tier, SDE role-bonus display, curated hull trade-offs, and expanded activity decision notes. Optional character evidence and profitability modeling remain deferred. This is not a profitability ranking or a claim that every activity is fully modeled.
 
 ## Goal
 
@@ -44,6 +44,10 @@ The activity page must link to the relevant ships, exact SDE bonuses, fittings, 
 ### Ship comparison tiers
 
 Each operating context exposes curated `Tier I`, `Tier II`, and `Tier III` progression bands. These are planning labels for increasing investment or specialization, not official EVE requirements, Tech I/II/III classifications, or universal rankings. Every hull still displays its actual generated SDE faction, group, and tech level, and the character-specific eligibility decision remains separate. A future revision may leave a tier unknown rather than inventing a recommendation when the evidence is insufficient.
+
+Each tier contains multiple candidate hulls. Candidate cards show exact normalized SDE fixed role bonuses, capabilities and skill-dependent bonus text, followed by separate curated pros/cons. The SDE traits are official static-data records; the pros/cons and activity role labels are planning guidance and must not be presented as CCP requirements.
+
+Activity details also include a session loop, value model and decision factors. These explain how the activity works and what should drive a solo/group choice without asserting a fixed income rate.
 
 ## Initial solo activity set
 
