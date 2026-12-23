@@ -21,8 +21,8 @@
       "progression": "Start with a conservative lower-tier fit, validate clear speed and tank, then increase tier only when the loss case is affordable.",
       "skills": "Prioritize the hull's active prerequisites, weapon application, tank, capacitor and propulsion skills before chasing a higher tier.",
       "modes": {
-        "solo": {"description": "Favor self-sufficient damage, tank and capacitor stability because nobody can cover a failure point.", "fitDirection": "Balanced PvE fit with enough application and tank to finish the timer.", "tiers": [{"label": "Tier I", "purpose": "Lower-cost entry comparison", "shipNames": ["Caracal", "Vexor"]}, {"label": "Tier II", "purpose": "Specialized progression comparison", "shipNames": ["Gila", "Drake"]}, {"label": "Tier III", "purpose": "Higher-investment advanced comparison", "shipNames": ["Cerberus", "Tengu"]}]},
-        "group": {"description": "A group can specialize damage and support, but the site still has strict hull and timer rules.", "fitDirection": "Specialize damage or support only after the group fit and allowed hulls are agreed.", "tiers": [{"label": "Tier I", "purpose": "Accessible damage-hull comparison", "shipNames": ["Caracal", "Vexor"]}, {"label": "Tier II", "purpose": "Alternative damage specialization", "shipNames": ["Gila", "Drake"]}, {"label": "Tier III", "purpose": "Dedicated fleet-support comparison", "shipNames": ["Scimitar", "Basilisk"]}]}
+        "solo": {"description": "Favor self-sufficient damage, tank and capacitor stability because nobody can cover a failure point.", "fitDirection": "Balanced PvE fit with enough application and tank to finish the timer.", "tiers": [{"label": "Tier I", "purpose": "Lower-cost entry comparison", "shipNames": ["Caracal", "Vexor", "Moa"]}, {"label": "Tier II", "purpose": "Specialized progression comparison", "shipNames": ["Gila", "Drake", "Osprey"]}, {"label": "Tier III", "purpose": "Higher-investment advanced comparison", "shipNames": ["Cerberus", "Tengu", "Ishtar"]}]},
+        "group": {"description": "A group can specialize damage and support, but the site still has strict hull and timer rules.", "fitDirection": "Specialize damage or support only after the group fit and allowed hulls are agreed.", "tiers": [{"label": "Tier I", "purpose": "Accessible damage-hull comparison", "shipNames": ["Caracal", "Vexor", "Moa"]}, {"label": "Tier II", "purpose": "Alternative damage specialization", "shipNames": ["Gila", "Drake", "Osprey"]}, {"label": "Tier III", "purpose": "Dedicated fleet-support comparison", "shipNames": ["Scimitar", "Basilisk", "Guardian"]}]}
       },
       "sources": [
         {"label": "EVE Academy: Enforcer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/enforcer"},
@@ -48,8 +48,8 @@
       "progression": "Begin with inexpensive frigates or destroyers, learn one warzone and one escape pattern, then add specialization or a more durable hull.",
       "skills": "Prioritize the chosen weapon system, fitting, propulsion, tackle and the racial frigate or cruiser line used by the character.",
       "modes": {
-        "solo": {"description": "Prioritize mobility, information and a fit you are willing to lose while learning the warzone.", "fitDirection": "Low-cost active or kite fit with escape tools; avoid putting the whole wallet into one hull.", "tiers": [{"label": "Tier I", "purpose": "Low-cost learning hull", "shipNames": ["Rifter", "Merlin"]}, {"label": "Tier II", "purpose": "Cruiser-range solo comparison", "shipNames": ["Stabber", "Vexor"]}, {"label": "Tier III", "purpose": "Advanced mobility comparison", "shipNames": ["Vagabond", "Ishtar"]}]},
-        "group": {"description": "A fleet can assign tackle, damage, scouts and logistics, so your fit should fill a stated role.", "fitDirection": "Role fit for tackle, damage, scouting or logistics; coordinate before undocking.", "tiers": [{"label": "Tier I", "purpose": "Accessible fleet-role hull", "shipNames": ["Rifter", "Incursus"]}, {"label": "Tier II", "purpose": "Specialized cruiser comparison", "shipNames": ["Stabber", "Vexor"]}, {"label": "Tier III", "purpose": "Dedicated logistics comparison", "shipNames": ["Scimitar", "Basilisk"]}]}
+        "solo": {"description": "Prioritize mobility, information and a fit you are willing to lose while learning the warzone.", "fitDirection": "Low-cost active or kite fit with escape tools; avoid putting the whole wallet into one hull.", "tiers": [{"label": "Tier I", "purpose": "Low-cost learning hull", "shipNames": ["Rifter", "Merlin", "Incursus"]}, {"label": "Tier II", "purpose": "Cruiser-range solo comparison", "shipNames": ["Stabber", "Vexor", "Moa"]}, {"label": "Tier III", "purpose": "Advanced mobility comparison", "shipNames": ["Vagabond", "Ishtar", "Drake"]}]},
+        "group": {"description": "A fleet can assign tackle, damage, scouts and logistics, so your fit should fill a stated role.", "fitDirection": "Role fit for tackle, damage, scouting or logistics; coordinate before undocking.", "tiers": [{"label": "Tier I", "purpose": "Accessible fleet-role hull", "shipNames": ["Rifter", "Incursus", "Merlin"]}, {"label": "Tier II", "purpose": "Specialized cruiser comparison", "shipNames": ["Stabber", "Vexor", "Moa"]}, {"label": "Tier III", "purpose": "Dedicated logistics comparison", "shipNames": ["Scimitar", "Basilisk", "Guardian"]}]}
       },
       "sources": [
         {"label": "EVE Academy: Soldier of Fortune", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/soldier-of-fortune"},
@@ -75,8 +75,8 @@
       "progression": "Start with one simple colony and a short export route, validate the cycle, then add planets only when the hauling and market plan is understood.",
       "skills": "Prioritize Planetary Industry, Command Center Upgrades, Interplanetary Consolidation and the hauling or industrial skills that support the chosen route.",
       "modes": {
-        "solo": {"description": "Choose a compact route and a manageable number of colonies so the process stays worth maintaining.", "fitDirection": "Use a cheap hauler for routine exports and a specialized ship only when the route justifies it.", "tiers": [{"label": "Tier I", "purpose": "Basic export-hauling comparison", "shipNames": ["Miasmos", "Iteron Mark V"]}, {"label": "Tier II", "purpose": "Specialized route comparison", "shipNames": ["Bustard", "Occator"]}, {"label": "Tier III", "purpose": "High-capacity logistics comparison", "shipNames": ["Orca", "Epithal"]}]},
-        "group": {"description": "A group or corporation can split extraction, hauling, production and market work.", "fitDirection": "Specialize the character in the missing logistics step instead of duplicating the group's whole chain.", "tiers": [{"label": "Tier I", "purpose": "Shared hauling entry point", "shipNames": ["Miasmos", "Iteron Mark V"]}, {"label": "Tier II", "purpose": "Dedicated hauling comparison", "shipNames": ["Bustard", "Occator"]}, {"label": "Tier III", "purpose": "Fleet logistics comparison", "shipNames": ["Orca", "Epithal"]}]}
+        "solo": {"description": "Choose a compact route and a manageable number of colonies so the process stays worth maintaining.", "fitDirection": "Use a cheap hauler for routine exports and a specialized ship only when the route justifies it.", "tiers": [{"label": "Tier I", "purpose": "Basic export-hauling comparison", "shipNames": ["Miasmos", "Iteron Mark V", "Epithal"]}, {"label": "Tier II", "purpose": "Specialized route comparison", "shipNames": ["Bustard", "Occator", "Viator"]}, {"label": "Tier III", "purpose": "High-capacity logistics comparison", "shipNames": ["Orca", "Epithal", "Porpoise"]}]},
+        "group": {"description": "A group or corporation can split extraction, hauling, production and market work.", "fitDirection": "Specialize the character in the missing logistics step instead of duplicating the group's whole chain.", "tiers": [{"label": "Tier I", "purpose": "Shared hauling entry point", "shipNames": ["Miasmos", "Iteron Mark V", "Epithal"]}, {"label": "Tier II", "purpose": "Dedicated hauling comparison", "shipNames": ["Bustard", "Occator", "Viator"]}, {"label": "Tier III", "purpose": "Fleet logistics comparison", "shipNames": ["Orca", "Epithal", "Porpoise"]}]}
       },
       "sources": [
         {"label": "EVE Academy: Industrialist", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/industrialist"},
@@ -103,8 +103,8 @@
       "progression": "Learn in highsec with a basic frigate, add scanning and hacking strength, then decide whether covert travel or higher-risk space is worth the loss exposure.",
       "skills": "Prioritize Astrometrics, the scan-strength support skills, Archaeology, Hacking and the racial frigate or Covert Ops skills for the chosen hull.",
       "modes": {
-        "solo": {"description": "Carry everything needed to scan and hack, and favor escape over combat unless the site demands otherwise.", "fitDirection": "Probe and hacking fit with speed, align time and a clear escape plan.", "tiers": [{"label": "Tier I", "purpose": "Basic scanning and hacking hull", "shipNames": ["Heron", "Imicus"]}, {"label": "Tier II", "purpose": "Covert scanning comparison", "shipNames": ["Buzzard", "Astero"]}, {"label": "Tier III", "purpose": "Combat-capable exploration comparison", "shipNames": ["Stratios", "Prospect"]}]},
-        "group": {"description": "A group can split scanning, combat, hauling and scouting instead of forcing one hull to do everything.", "fitDirection": "Specialize one hull for scanning or covert travel and another for site combat or cargo.", "tiers": [{"label": "Tier I", "purpose": "Basic scout comparison", "shipNames": ["Heron", "Probe"]}, {"label": "Tier II", "purpose": "Dedicated covert scout comparison", "shipNames": ["Buzzard", "Astero"]}, {"label": "Tier III", "purpose": "Combat and scouting comparison", "shipNames": ["Stratios", "Prospect"]}]}
+        "solo": {"description": "Carry everything needed to scan and hack, and favor escape over combat unless the site demands otherwise.", "fitDirection": "Probe and hacking fit with speed, align time and a clear escape plan.", "tiers": [{"label": "Tier I", "purpose": "Basic scanning and hacking hull", "shipNames": ["Heron", "Imicus", "Probe"]}, {"label": "Tier II", "purpose": "Covert scanning comparison", "shipNames": ["Buzzard", "Astero", "Prospect"]}, {"label": "Tier III", "purpose": "Combat-capable exploration comparison", "shipNames": ["Stratios", "Prospect", "Loki"]}]},
+        "group": {"description": "A group can split scanning, combat, hauling and scouting instead of forcing one hull to do everything.", "fitDirection": "Specialize one hull for scanning or covert travel and another for site combat or cargo.", "tiers": [{"label": "Tier I", "purpose": "Basic scout comparison", "shipNames": ["Heron", "Probe", "Imicus"]}, {"label": "Tier II", "purpose": "Dedicated covert scout comparison", "shipNames": ["Buzzard", "Astero", "Prospect"]}, {"label": "Tier III", "purpose": "Combat and scouting comparison", "shipNames": ["Stratios", "Prospect", "Loki"]}]}
       },
       "sources": [
         {"label": "EVE Academy: Explorer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"}
@@ -129,8 +129,8 @@
       "progression": "Start with known anomalies and a stable fit, record which NPC factions cause problems, then move to harder sites only after the ship and replacement cost are comfortable.",
       "skills": "Prioritize weapon application, tank, capacitor, drones or missiles as appropriate, and the racial hull skills for the selected progression.",
       "modes": {
-        "solo": {"description": "Choose a hull that can apply damage and tank without depending on remote support.", "fitDirection": "Self-sufficient PvE fit with reliable range, tank and capacitor margin.", "tiers": [{"label": "Tier I", "purpose": "Accessible PvE comparison", "shipNames": ["Caracal", "Vexor"]}, {"label": "Tier II", "purpose": "Specialized PvE comparison", "shipNames": ["Gila", "Drake"]}, {"label": "Tier III", "purpose": "Advanced combat comparison", "shipNames": ["Tengu", "Ishtar"]}]},
-        "group": {"description": "A group can split damage and logistics, making specialized fits more useful than generalists.", "fitDirection": "Coordinate damage types and support roles before choosing the hull.", "tiers": [{"label": "Tier I", "purpose": "Accessible fleet damage comparison", "shipNames": ["Caracal", "Vexor"]}, {"label": "Tier II", "purpose": "Specialized damage comparison", "shipNames": ["Raven", "Dominix"]}, {"label": "Tier III", "purpose": "Dedicated logistics comparison", "shipNames": ["Scimitar", "Basilisk"]}]}
+        "solo": {"description": "Choose a hull that can apply damage and tank without depending on remote support.", "fitDirection": "Self-sufficient PvE fit with reliable range, tank and capacitor margin.", "tiers": [{"label": "Tier I", "purpose": "Accessible PvE comparison", "shipNames": ["Caracal", "Vexor", "Moa"]}, {"label": "Tier II", "purpose": "Specialized PvE comparison", "shipNames": ["Gila", "Drake", "Osprey"]}, {"label": "Tier III", "purpose": "Advanced combat comparison", "shipNames": ["Tengu", "Ishtar", "Cerberus"]}]},
+        "group": {"description": "A group can split damage and logistics, making specialized fits more useful than generalists.", "fitDirection": "Coordinate damage types and support roles before choosing the hull.", "tiers": [{"label": "Tier I", "purpose": "Accessible fleet damage comparison", "shipNames": ["Caracal", "Vexor", "Moa"]}, {"label": "Tier II", "purpose": "Specialized damage comparison", "shipNames": ["Raven", "Dominix", "Praxis"]}, {"label": "Tier III", "purpose": "Dedicated logistics comparison", "shipNames": ["Scimitar", "Basilisk", "Guardian"]}]}
       },
       "sources": [
         {"label": "EVE Academy: Explorer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"},
@@ -156,8 +156,8 @@
       "progression": "Use lower-level missions to build the exact corporation or faction standing, inspect the agent's mission area, and keep a replacement-ready fit before moving into Level 4 work.",
       "skills": "Prioritize the selected weapon system, tank, capacitor, fitting and racial battleship or battlecruiser skills; use the character's actual prerequisites instead of a generic mastery label.",
       "modes": {
-        "solo": {"description": "A solo mission fit must handle the whole objective and should be chosen around the character's trained weapon and tank skills.", "fitDirection": "Self-sufficient PvE fit with range or control that matches the mission's NPC faction.", "tiers": [{"label": "Tier I", "purpose": "Entry battleship comparison", "shipNames": ["Praxis", "Drake"]}, {"label": "Tier II", "purpose": "Faction-specialized battleship comparison", "shipNames": ["Raven", "Dominix"]}, {"label": "Tier III", "purpose": "Advanced strategic-cruiser comparison", "shipNames": ["Tengu", "Ishtar"]}]},
-        "group": {"description": "A group can divide damage, application and repair, but mission access and rewards remain character-specific.", "fitDirection": "Coordinate damage and support roles; do not assume a fleet removes the agent standing gate.", "tiers": [{"label": "Tier I", "purpose": "Shared damage-hull comparison", "shipNames": ["Raven", "Dominix"]}, {"label": "Tier II", "purpose": "Alternative damage-hull comparison", "shipNames": ["Drake", "Gila"]}, {"label": "Tier III", "purpose": "Dedicated logistics comparison", "shipNames": ["Scimitar", "Basilisk"]}]}
+        "solo": {"description": "A solo mission fit must handle the whole objective and should be chosen around the character's trained weapon and tank skills.", "fitDirection": "Self-sufficient PvE fit with range or control that matches the mission's NPC faction.", "tiers": [{"label": "Tier I", "purpose": "Entry battleship comparison", "shipNames": ["Praxis", "Drake", "Raven"]}, {"label": "Tier II", "purpose": "Faction-specialized battleship comparison", "shipNames": ["Raven", "Dominix", "Praxis"]}, {"label": "Tier III", "purpose": "Advanced strategic-cruiser comparison", "shipNames": ["Tengu", "Ishtar", "Cerberus"]}]},
+        "group": {"description": "A group can divide damage, application and repair, but mission access and rewards remain character-specific.", "fitDirection": "Coordinate damage and support roles; do not assume a fleet removes the agent standing gate.", "tiers": [{"label": "Tier I", "purpose": "Shared damage-hull comparison", "shipNames": ["Raven", "Dominix", "Praxis"]}, {"label": "Tier II", "purpose": "Alternative damage-hull comparison", "shipNames": ["Drake", "Gila", "Caracal"]}, {"label": "Tier III", "purpose": "Dedicated logistics comparison", "shipNames": ["Scimitar", "Basilisk", "Guardian"]}]}
       },
       "sources": [
         {"label": "EVE Academy: Enforcer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/enforcer"},
@@ -175,6 +175,28 @@
       "howItWorks": "Find and bookmark an entrance, map the chain, identify a site or resource, complete the work, and leave before the route or threat picture changes. Scanning and logistics are part of every session.",
       "sessionLoop": ["Find and bookmark an entrance and a safe return route", "Map the chain and verify the site before committing a ship", "Complete scanning, hacking, combat, gas or industry work", "Recheck connections and leave with the ship and cargo before conditions change"],
       "valueModel": "Value depends on wormhole class, site type, chain access, loot or resource prices and the chance of losing the ship or becoming stranded.",
+      "incomeEvidence": {
+        "label": "Community estimates — not an official benchmark",
+        "summary": "Community reports often put pirate-site hacking around 40–100M+ ISK/hr on average, with occasional 150M+ streaks. Those figures are highly variable and are not validated by this app.",
+        "breakdown": [
+          {"label": "Pirate relic sites (C1–C3)", "estimate": "15–80M+ ISK/site", "notes": "Community-reported range; loot variance and scanning time are not normalized."},
+          {"label": "Pirate data sites (C1–C3)", "estimate": "5–15M ISK/site", "notes": "Community-reported range; generally lower-value than relic sites."},
+          {"label": "Sleeper relic and data sites", "estimate": "Not comparable", "notes": "High combat risk; do not treat these as standard exploration-frigate sites."}
+        ],
+        "caveats": [
+          "Scanning time, route quality, competition, loot variance, losses and selling location change realized ISK/hr.",
+          "Relic sites are generally reported as more valuable than data sites, but that is not a guarantee.",
+          "Wormhole space has no normal Local warning; directional scan and exit planning are mandatory."
+        ],
+        "sources": [
+          {"label": "Official wormhole support", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/203209772-Wormholes"},
+          {"label": "Official Explorer Academy", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"},
+          {"label": "Wormhole hacking discussion", "kind": "community", "url": "https://www.reddit.com/r/Eve/comments/1udwaq0/hacking_in_2026_where_are_the_best_data_and_relic/"},
+          {"label": "EVE Online forum: hackable-container loot", "kind": "community", "url": "https://forums.eveonline.com/t/loot-table-of-hackable-containers/395208"},
+          {"label": "EVE Online forum: running relic and data sites", "kind": "community", "url": "https://forums.eveonline.com/t/how-to-run-relic-and-data-sites-in-wormholes/339456"},
+          {"label": "Exploration relic and data guide", "kind": "community", "url": "https://all-out.github.io/guides/exploration-relic-data/"}
+        ]
+      },
       "decisionFactors": ["Can the character recover from a changed or lost exit?", "Does the selected hull support the site's job without sacrificing escape tools?", "Is a group role safer or more productive than forcing a universal solo fit?"],
       "requirements": ["Probe scanning, bookmarks and safe-travel habits", "A site-specific combat, gas or industrial fit", "An exit plan that does not depend on a single unverified route"],
       "watchOutFor": ["There is no normal local channel to provide the same warning as known space", "Connections and exits can change while you are inside", "A valuable site is also an invitation for another pilot to find you"],
@@ -184,12 +206,62 @@
       "progression": "Practice scanning and safe bookmarks first, run low-risk sites, then expand into higher-class or more specialized work only when the exit and replacement plan is reliable.",
       "skills": "Prioritize scanning, hacking or gas skills for the chosen activity, then add covert travel, combat and fitting skills without assuming one hull covers every site.",
       "modes": {
-        "solo": {"description": "A solo pilot needs scanning, escape and enough site capability in one hull or a carefully staged route.", "fitDirection": "Fast align, scanning capability and survivability take priority over maximum paper DPS.", "tiers": [{"label": "Tier I", "purpose": "Basic scanning and survival hull", "shipNames": ["Heron", "Probe"]}, {"label": "Tier II", "purpose": "Covert operations comparison", "shipNames": ["Astero", "Buzzard"]}, {"label": "Tier III", "purpose": "Advanced combat-exploration comparison", "shipNames": ["Stratios", "Tengu"]}]},
-        "group": {"description": "A group can assign scout, combat, gas, hauling and rescue roles, reducing the need for a universal fit.", "fitDirection": "Specialize the fit around the site's job and coordinate the chain map before committing ships.", "tiers": [{"label": "Tier I", "purpose": "Dedicated scout comparison", "shipNames": ["Buzzard", "Heron"]}, {"label": "Tier II", "purpose": "Combat support comparison", "shipNames": ["Stratios", "Ishtar"]}, {"label": "Tier III", "purpose": "Fleet support comparison", "shipNames": ["Loki", "Scimitar"]}]}
+        "solo": {"description": "A solo pilot needs scanning, escape and enough site capability in one hull or a carefully staged route.", "fitDirection": "Fast align, scanning capability and survivability take priority over maximum paper DPS.", "tiers": [{"label": "Tier I", "purpose": "Basic scanning and survival hull", "shipNames": ["Heron", "Probe", "Imicus"]}, {"label": "Tier II", "purpose": "Covert operations comparison", "shipNames": ["Astero", "Buzzard", "Prospect"]}, {"label": "Tier III", "purpose": "Advanced combat-exploration comparison", "shipNames": ["Stratios", "Tengu", "Loki"]}]},
+        "group": {"description": "A group can assign scout, combat, gas, hauling and rescue roles, reducing the need for a universal fit.", "fitDirection": "Specialize the fit around the site's job and coordinate the chain map before committing ships.", "tiers": [{"label": "Tier I", "purpose": "Dedicated scout comparison", "shipNames": ["Buzzard", "Heron", "Probe"]}, {"label": "Tier II", "purpose": "Combat support comparison", "shipNames": ["Stratios", "Ishtar", "Prospect"]}, {"label": "Tier III", "purpose": "Fleet support comparison", "shipNames": ["Loki", "Scimitar", "Guardian"]}]}
       },
       "sources": [
         {"label": "EVE Academy: Explorer", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/explorer"},
         {"label": "EVE Academy: Industrialist", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/industrialist"}
+      ]
+    },
+    {
+      "id": "mining-and-resource-gathering",
+      "career": "Industrialist",
+      "label": "Mining and resource gathering",
+      "profile": "Solo-capable",
+      "exposure": "Security-space and resource-site risk",
+      "summary": "Extract ore, ice or gas while balancing attention, risk, hauling and the value of feeding your own industry.",
+      "howItWorks": "Choose an ore, ice or gas site, fit the appropriate mining or harvesting modules, manage the hold and move the output to a market, compression point or manufacturing chain.",
+      "sessionLoop": ["Select the resource and space that match the character's risk tolerance", "Scan or travel to the site and check local threats", "Harvest while monitoring yield, hold capacity, rats and directional scan", "Haul, compress, sell or feed the output into an industry plan"],
+      "valueModel": "Solo mining is often selected for low attention, industry supply or multi-account scaling rather than top active ISK/hr. The ranges below are user-provided community estimates, not a measured benchmark.",
+      "incomeEvidence": {
+        "label": "Community estimates — not an official benchmark",
+        "summary": "Highsec ore and ice can be low active ISK/hr, while lowsec, nullsec and gas can pay more but add travel, scanning, rat and loss risk. Mining can still be useful for low-attention play and personal industry inputs.",
+        "breakdown": [
+          {"label": "Highsec belt ore", "estimate": "5–22M ISK/hr", "notes": "Community estimate; yield, skills, ore prices and hauling are not normalized."},
+          {"label": "Highsec ice", "estimate": "25–35M ISK/hr", "notes": "Community estimate; account status, equipment, respawn timing and competition matter."},
+          {"label": "Lowsec and nullsec ore", "estimate": "30–50M ISK/hr", "notes": "Community estimate; security risk, route access and ore availability matter."},
+          {"label": "Lowsec and wormhole gas", "estimate": "50–140M ISK/hr", "notes": "Community estimate; clouds, site rats, scanning, hauling and losses dominate."}
+        ],
+        "caveats": [
+          "These are user-provided community ranges, not measured by the app or guaranteed returns.",
+          "Mining can be attractive for low attention, personal industry inputs and multi-account fleet scaling even when active ISK/hr is low.",
+          "Actual return depends on yield skills, ore or gas prices, compression, hauling, taxes, downtime and losses."
+        ],
+        "sources": [
+          {"label": "Official mining introduction", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/23655785488668-Introduction-to-Mining"},
+          {"label": "Official Mining and Industrial ships", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/ships/mining-ships"},
+          {"label": "Mining income guide", "kind": "community", "url": "https://supercutecollectibles.com/blogs/news/making-isk-in-eve-online-in-2026-a-straightforward-guide-for-new-and-returning-pilots"},
+          {"label": "Highsec mining discussion", "kind": "community", "url": "https://forums.eveonline.com/t/high-sec-mining-in-2026-as-a-returning-player-from-6-years-ago/508384"},
+          {"label": "Solo ice-mining discussion", "kind": "community", "url": "https://www.reddit.com/r/eveonline/comments/ua3kyd/my_ice_mining_iskhr_seems_low_for_me_compared_to/"}
+        ]
+      },
+      "decisionFactors": ["Is low attention or active ISK/hr the actual goal for this session?", "Can the character defend, escape or replace the chosen hull in the selected space?", "Will the output be sold, compressed, hauled or used in an industry chain?"],
+      "requirements": ["A mining, ice-harvesting or gas-harvesting fit for the selected resource", "Skills for the ship, harvesting modules, yield and fitting", "A route and hauling plan that accounts for rats, ganks, site timers and the value of the cargo"],
+      "watchOutFor": ["Highsec convenience does not make ore or ice the best active-income choice", "Gas sites can spawn dangerous rats after harvesting begins", "A larger hold or yield bonus does not replace threat monitoring and hauling discipline"],
+      "pros": ["Low-attention option for solo sessions", "Can supply personal manufacturing and fuel plans", "Scales when several characters or a fleet share boosts, compression and hauling"],
+      "cons": ["Active solo ISK/hr can be poor compared with combat or exploration", "Resource prices, competition and downtime change the result", "Higher-value gas and nullsec resources add meaningful loss and route risk"],
+      "standing": {"status": "not-documented", "label": "No faction-standing gate identified in reviewed official sources"},
+      "progression": "Start with a Venture or basic barge in a space where the replacement cost is comfortable, then compare yield, hold, gas or ice specialization and fleet support before moving into Exhumers or command ships.",
+      "skills": "Prioritize Mining, Astrogeology, the relevant ice or gas skills, fitting and ORE hull skills; add tank, navigation, scanning and hauling skills for the space and resource selected.",
+      "modes": {
+        "solo": {"description": "Favor a replaceable hull, clear threat checks and a resource plan that remains worthwhile when hauling and downtime are included.", "fitDirection": "Balance yield with tank, align time, hold capacity and escape tools instead of maximizing one paper number.", "tiers": [{"label": "Tier I", "purpose": "Low-cost entry and low-attention comparison", "shipNames": ["Venture", "Procurer", "Retriever"]}, {"label": "Tier II", "purpose": "Higher-throughput or specialized comparison", "shipNames": ["Covetor", "Mackinaw", "Prospect"]}, {"label": "Tier III", "purpose": "Advanced yield, gas or fleet-support comparison", "shipNames": ["Hulk", "Endurance", "Orca"]}]},
+        "group": {"description": "A group can split boosts, compression, extraction, gas, hauling and security instead of forcing one hull to perform every job.", "fitDirection": "Choose the missing fleet role: yield, boosts, compression, gas, hauling or security.", "tiers": [{"label": "Tier I", "purpose": "Shared mining entry comparison", "shipNames": ["Venture", "Procurer", "Retriever"]}, {"label": "Tier II", "purpose": "Specialized extraction comparison", "shipNames": ["Covetor", "Mackinaw", "Prospect"]}, {"label": "Tier III", "purpose": "Exhumer and command-support comparison", "shipNames": ["Hulk", "Porpoise", "Orca"]}]}
+      },
+      "sources": [
+        {"label": "Official Industrialist Academy", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/careers/industrialist"},
+        {"label": "Official mining introduction", "kind": "official-support", "url": "https://support.eveonline.com/hc/en-us/articles/23655785488668-Introduction-to-Mining"},
+        {"label": "Official Mining and Industrial ships", "kind": "official-academy", "url": "https://www.eveonline.com/eve-academy/ships/mining-ships"}
       ]
     }
   ]

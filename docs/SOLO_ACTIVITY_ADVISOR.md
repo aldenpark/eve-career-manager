@@ -1,6 +1,6 @@
 # Solo activity advisor
 
-Status: static guide data and Careers & Activities UI implemented locally 2026-12-23, including solo/group Tier I/II/III ship-comparison bands, multiple hull candidates per tier, SDE role-bonus display, curated hull trade-offs, and expanded activity decision notes. Optional character evidence and profitability modeling remain deferred. This is not a profitability ranking or a claim that every activity is fully modeled.
+Status: static guide data and Careers & Activities UI implemented locally 2026-12-23, including eight solo/group Tier I/II/III ship-comparison bands, three hull candidates per tier, SDE role-bonus display, curated hull trade-offs, expanded activity decision notes, and source-labelled income evidence for wormhole hacking and mining. Optional character evidence and profitability modeling remain deferred. This is not a profitability ranking or a claim that every activity is fully modeled.
 
 ## Goal
 
@@ -47,7 +47,7 @@ Each operating context exposes curated `Tier I`, `Tier II`, and `Tier III` progr
 
 Each tier contains multiple candidate hulls. Candidate cards show exact normalized SDE fixed role bonuses, capabilities and skill-dependent bonus text, followed by separate curated pros/cons. The SDE traits are official static-data records; the pros/cons and activity role labels are planning guidance and must not be presented as CCP requirements.
 
-Activity details also include a session loop, value model and decision factors. These explain how the activity works and what should drive a solo/group choice without asserting a fixed income rate.
+Activity details also include a session loop, value model and decision factors. Wormhole hacking and mining additionally show source-labelled community estimates, site/resource breakdowns and caveats. These explain how the activity works and what should drive a solo/group choice without asserting a fixed income rate.
 
 ## Initial solo activity set
 
@@ -59,9 +59,10 @@ Activity details also include a session loop, value model and decision factors. 
 | Exploration | Explorer Academy activity: probe scanning, relic/data hacking, Sleeper caches, wormhole routes and escalations | Probe/hacking fit, skills, route/site environment, PvP awareness | No standing gate identified in the reviewed official sources | Link scanning, hacking, ship bonuses and progression; label nullsec/wormhole reward claims as risk-dependent |
 | Combat sites and escalations | Explorer/Enforcer Academy content: combat anomalies, escalation chains and DED-style sites | Combat ship/fit, site difficulty, damage/tank readiness, location and escalation evidence | No standing gate identified in the reviewed official sources | Separate direct site access from escalation chance; do not turn site difficulty into an ISK guarantee |
 | Level 4 security missions | Enforcer Academy mission path; official standings support defines agent-level requirements | Chosen agent/corporation/faction, combat fit, skills, clone state and agent access | Level 4 agents require minimum standing 5; the support rule also requires no relevant “Standings With You” relationship at -2 or lower | Show the exact selected agent and the standing calculation inputs instead of a generic faction badge |
-| Solo wormhole operations | Explorer Academy describes C1–C6 wormholes, Sleeper sites and higher rewards with higher danger; industrialist material also covers gas | Scan/safe-travel fit, site class, combat or gas fit, exit plan, PvP risk | No standing gate identified in the reviewed official sources | Split scanning, combat, gas and PI/industry into linked sub-activities; make logistics and exit planning first-class requirements |
+| Solo wormhole operations | Explorer Academy describes C1–C6 wormholes, Sleeper sites and higher rewards with higher danger; industrialist material also covers gas | Scan/safe-travel fit, site class, combat or gas fit, exit plan, PvP risk | No standing gate identified in the reviewed official sources | Show relic/data site ranges only as community estimates with scan-time, loot and loss caveats; split scanning, combat, gas and PI/industry into linked sub-activities |
+| Mining and resource gathering | Industrialist Academy and official mining support describe Venture entry, barges, Exhumers, expedition frigates, and industrial command ships with fleet/compression roles | Resource type, space, harvesting fit, skills, hauling/compression plan, account state and loss boundary | No standing gate identified in the reviewed official sources | Show low active-income trade-offs, highsec/ice/ore/gas comparison ranges as user-provided community estimates, and preserve low-attention and industry value |
 
-The user-provided "top money makers" list is retained as discovery input. Its ISK/hour ranges, community ship rankings, and claims such as a specific hull being the best are not official evidence and must remain unverified community/personal notes until a separate market-and-fit methodology exists.
+The user-provided "top money makers" list is retained as discovery input. Its ISK/hour ranges, community ship rankings, and claims such as a specific hull being the best are not official evidence and remain explicitly labelled community/personal estimates until a separate market-and-fit methodology exists.
 
 ## Standing model
 
@@ -99,7 +100,7 @@ The first activity page should not rank activities by a universal ISK/hour numbe
 
 ## Implementation sequence
 
-1. Normalize the seven activity records above with source metadata, career links, requirements, risk flags, and explicit standing state.
+1. Normalize the eight activity records above with source metadata, career links, requirements, risk flags, and explicit standing state.
 2. Build the `/activities` library and `/activities/{activityId}` detail page using synthetic character/standing fixtures.
 3. Link activity requirements to existing SDE ship, trait, module, skill, fitting, and planner records.
 4. Add an optional standings sync and render agent/FW readiness only after the route, scope, cache headers, and payload schema are verified.
