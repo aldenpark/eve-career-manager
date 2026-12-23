@@ -37,6 +37,31 @@ export function normalizeSkill(record, prerequisites = [], groupName = null) {
   }
 }
 
+export function normalizeCloneGrade(record, skillsById = new Map()) {
+  return {
+    cloneGradeId: record.cloneGradeID,
+    name: record.name ?? null,
+    skills: (record.skills ?? []).map((entry) => ({
+      skillId: entry.typeID,
+      skillName: skillsById.get(entry.typeID)?.name ?? null,
+      maxLevel: entry.level,
+    })),
+  }
+}
+
+export function normalizeSkillPlan(record, normalizeRequirements = (entries) => entries ?? [], normalizeMilestones = (entries) => entries ?? []) {
+  return {
+    skillPlanId: record.skillPlanID,
+    careerPathId: record.careerPathID ?? null,
+    factionId: record.factionID ?? null,
+    internalName: record.internalName ?? null,
+    name: record.name?.en ?? null,
+    description: record.description?.en ? stripEveMarkup(record.description.en) : null,
+    milestones: normalizeMilestones(record.milestones, `Skill plan ${record.skillPlanID} milestones`),
+    skillRequirements: normalizeRequirements(record.skillRequirements, `Skill plan ${record.skillPlanID} requirements`),
+  }
+}
+
 export function normalizeTypeBonus(record) {
   return {
     typeId: record.typeID,

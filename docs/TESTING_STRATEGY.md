@@ -35,6 +35,7 @@ Use Vitest or equivalent for pure TS, React Testing Library, Firebase Local Emul
 | T29 | Reference-sheet imports reject unknown tabs, missing/duplicate stable keys, unsafe URLs and private-looking fields; canonical revision is unchanged by row/property reordering | R13,R15 |
 | T30 | SDE manifest comparison reports release/table drift without mutating the pinned manifest; release checklist covers rollback, Spark/quota, security and source-license evidence | R14,R15,R18 |
 | T31 | Readiness keeps missing skills/invalid fit/clone restriction as blockers, missing evidence as unknown, and only estimates training time from an explicitly validated rate | R08,R10,R12 |
+| T32 | Pinned SDE `skillPlans` and `cloneGrades` retain source IDs, named skill requirements, generic type milestones, valid levels and explicit unknown account-policy boundaries; the Skills workspace renders official plans read-only and never treats missing ESI levels as zero | R03,R06,R14,R16 |
 
 ## Implemented local checks
 

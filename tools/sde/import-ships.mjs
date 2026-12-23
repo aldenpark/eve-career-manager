@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { normalizeBonus, normalizeDogmaAttribute, normalizeDogmaAttributeDefinition, normalizeDogmaEffect, normalizeDogmaEffectDefinition, normalizeShipTreeFaction, normalizeSkill } from './normalize.mjs'
+import { normalizeBonus, normalizeCloneGrade, normalizeDogmaAttribute, normalizeDogmaAttributeDefinition, normalizeDogmaEffect, normalizeDogmaEffectDefinition, normalizeShipTreeFaction, normalizeSkill, normalizeSkillPlan } from './normalize.mjs'
 
 const manifestPath = 'data/sde/manifest.json'
 const outputPath = 'data/generated/ship-catalog.json'
@@ -20,6 +20,8 @@ const requiredTables = [
   'shipTreeElements',
   'shipTreeFactions',
   'shipTreeGroups',
+  'cloneGrades',
+  'skillPlans',
 ]
 
 function tableUrl(name) {
@@ -121,6 +123,47 @@ const skills = skillTypes
   .map((type) => normalizeSkill(type, prerequisitesFor(type), groupsById.get(type.groupID)?.name?.en ?? null))
   .sort((left, right) => left.name.localeCompare(right.name) || left.skillId - right.skillId)
 const skillsById = new Map(skills.map((skill) => [skill.skillId, skill]))
+
+function namedSkillRequirements(entries, sourceLabel) {
+  return (entries ?? []).map((entry) => {
+    const skillId = Number(entry.typeID)
+    const skill = skillsById.get(skillId)
+    if (!skill) throw new Error(`${sourceLabel} references unknown published skill ${skillId}`)
+    const level = Number(entry.level)
+    if (!Number.isInteger(level) || level < 1 || level > 5) throw new Error(`${sourceLabel} has invalid skill level for ${skillId}`)
+    return { skillId, skillName: skill.name, level }
+  })
+}
+
+function namedMilestones(entries, sourceLabel) {
+  return (entries ?? []).map((entry) => {
+    const typeId = Number(entry.typeID)
+    const type = typesById.get(typeId)
+    if (!type?.name?.en) throw new Error(`${sourceLabel} references unknown published type ${typeId}`)
+    const level = entry.level == null ? null : Number(entry.level)
+    if (level != null && (!Number.isInteger(level) || level < 1 || level > 5)) throw new Error(`${sourceLabel} has invalid level for ${typeId}`)
+    return { typeId, typeName: type.name.en, level }
+  })
+}
+
+// These are public SDE records. They are kept separate from private ESI
+// character state so an official plan never becomes an account claim.
+const cloneGrades = tables.cloneGrades
+  .map((record) => normalizeCloneGrade(record, skillsById))
+  .sort((left, right) => left.cloneGradeId - right.cloneGradeId)
+for (const grade of cloneGrades) {
+  for (const skill of grade.skills) {
+    if (!skill.skillName) throw new Error(`Clone grade ${grade.cloneGradeId} references unknown published skill ${skill.skillId}`)
+    if (!Number.isInteger(skill.maxLevel) || skill.maxLevel < 1 || skill.maxLevel > 5) throw new Error(`Clone grade ${grade.cloneGradeId} has invalid level for ${skill.skillId}`)
+  }
+}
+const skillPlans = tables.skillPlans
+  .map((record) => normalizeSkillPlan(
+    record,
+    (entries, label) => namedSkillRequirements(entries, label),
+    (entries, label) => namedMilestones(entries, label),
+  ))
+  .sort((left, right) => left.skillPlanId - right.skillPlanId)
 
 function bonusesFor(type) {
   const source = bonusesByShipId.get(type.typeID)
@@ -304,6 +347,12 @@ const output = {
   communityRoleSource: communityRoles.source,
   communityRoleCoverage: communityRoles.coverage,
   communityRoleRetrievedAt: communityRoles.retrievedAt,
+  cloneGradeSource: 'https://developers.eveonline.com/docs/guides/staticdata/',
+  cloneGradeNote: 'Alpha clone skill ceilings are copied from the pinned SDE cloneGrades table. Account subscription state and non-skill restrictions remain unknown.',
+  skillPlanSource: manifest.tables.skillPlans.jsonlUrl,
+  skillPlanNote: 'Official SDE skill plans are source-labelled records. Career-path and faction IDs remain separate from personal or corporation plans.',
+  cloneGrades,
+  skillPlans,
   skills,
   dogmaAttributes: dogmaAttributeDefinitions,
   dogmaEffects: dogmaEffectDefinitions,

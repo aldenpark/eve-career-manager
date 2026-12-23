@@ -18,13 +18,21 @@ type SkillPrerequisite = { skillId: number; skillName: string; level: number }
 type SdeSkill = { skillId: number; groupId: number; groupName?: string | null; name: string; prerequisites?: SkillPrerequisite[] }
 type SkillGraphNode = { skillId: number; skillName: string; requiredLevel?: number; prerequisites: SkillGraphNode[]; status: 'known' | 'unknown' | 'cycle' }
 type SdeFaction = { factionId: number; name: string }
+type OfficialSkillPlanRequirement = { skillId: number; skillName: string; level: number }
+type OfficialSkillPlanMilestone = { typeId: number; typeName: string; level: number | null }
+type OfficialSkillPlan = { skillPlanId: number; careerPathId: number | null; factionId: number | null; internalName: string | null; name: string; description: string | null; milestones: OfficialSkillPlanMilestone[]; skillRequirements: OfficialSkillPlanRequirement[] }
 type PlanTab = 'certified' | 'personal' | 'corporation'
 type PersonalSkillPlan = { id: string; name: string; createdAt: string | null; skills: Array<{ skillId: number; targetLevel: number }> }
 
 const sdeSkills = shipCatalog.skills as SdeSkill[]
 const skillsById = new Map(sdeSkills.map((skill) => [skill.skillId, skill]))
 const sdeFactions = shipCatalog.shipTreeFactions as SdeFaction[]
+const sdeSkillPlans = (shipCatalog.skillPlans ?? []) as OfficialSkillPlan[]
+const sdeSkillPlanSource = (shipCatalog as { skillPlanSource?: string }).skillPlanSource ?? 'https://sde.evetech.net/tranquility/latest/skillPlans.jsonl'
 const personalPlansStorageKey = 'eve-career-manager.personal-skill-plans.v1'
+// The SDE exposes careerPathID values but not display labels in skillPlans.
+// Keep this small, source-reviewed mapping at the UI boundary; raw IDs remain in the generated data.
+const officialCareerPathIds: Record<string, number> = { Explorer: 4, Industrialist: 5, Enforcer: 6, 'Soldier of Fortune': 7 }
 
 function readPersonalSkillPlans(): PersonalSkillPlan[] {
   if (typeof localStorage === 'undefined') return []
@@ -88,6 +96,13 @@ function levelLabel(level?: number): string {
 
 function getSkillState(snapshot: SkillsSnapshot | null, skillId: number): CharacterSkill | undefined {
   return snapshot?.skills?.find((skill) => Number(skill.skillId) === skillId)
+}
+
+function officialPlanStatus(snapshot: SkillsSnapshot | null, requirement: OfficialSkillPlanRequirement): string {
+  if (snapshot?.skillsStatus !== 'available') return 'Unknown'
+  const state = getSkillState(snapshot, requirement.skillId)
+  if (state?.activeLevel == null) return 'Unknown'
+  return state.activeLevel >= requirement.level ? 'Met' : 'Below target'
 }
 
 function prerequisiteStatus(node: SkillGraphNode, snapshot: SkillsSnapshot | null): string {
@@ -162,6 +177,25 @@ function SkillCatalogue({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   </div>
 }
 
+function OfficialSkillPlans({ snapshot, career, factionId }: { snapshot: SkillsSnapshot | null; career: string; factionId: string }) {
+  const [selectedPlanId, setSelectedPlanId] = useState<number | null>(null)
+  const careerPathId = officialCareerPathIds[career]
+  const filteredPlans = sdeSkillPlans.filter((plan) => {
+    if (career === 'AIR / Other' && plan.careerPathId != null) return false
+    if (careerPathId != null && plan.careerPathId !== careerPathId) return false
+    return factionId === 'all' || String(plan.factionId) === factionId
+  })
+  const selectedPlan = filteredPlans.find((plan) => plan.skillPlanId === selectedPlanId) ?? filteredPlans[0]
+  const factionName = (plan: OfficialSkillPlan) => plan.factionId == null ? 'All factions' : sdeFactions.find((entry) => entry.factionId === plan.factionId)?.name ?? `Faction ${plan.factionId}`
+  return <div className="official-plans-content">
+    <p className="source-note"><strong>Official SDE plans.</strong> These are read-only public records from the pinned CCP Static Data Export. Career paths and faction IDs are source fields; they are not character eligibility or training-queue claims. <a href={sdeSkillPlanSource} target="_blank" rel="noreferrer">View pinned source ↗</a></p>
+    {filteredPlans.length === 0 ? <div className="skills-plan-empty"><span className="skills-plan-icon">◈</span><h3>No official plans match this filter.</h3><p>Try All factions or another career path. A missing plan is not evidence that the career or faction has no in-game plan.</p></div> : <div className="official-plan-layout">
+      <div className="official-plan-list" aria-label="Official skill plans">{filteredPlans.map((plan) => <button type="button" className={selectedPlan?.skillPlanId === plan.skillPlanId ? 'selected' : ''} key={plan.skillPlanId} onClick={() => setSelectedPlanId(plan.skillPlanId)}><strong>{plan.name}</strong><span>{factionName(plan)} · {plan.skillRequirements.length} skills</span></button>)}</div>
+      {selectedPlan && <section className="official-plan-detail" aria-label="Official skill plan details"><div className="section-heading"><div><p className="eyebrow">OFFICIAL CCP SDE · PLAN #{selectedPlan.skillPlanId}</p><h3>{selectedPlan.name}</h3></div><span className="source-pill">Read-only</span></div><p className="official-plan-meta">{factionName(selectedPlan)} · {selectedPlan.skillRequirements.length} required skills · {selectedPlan.milestones.length} milestones</p>{selectedPlan.description && <p className="source-note">{selectedPlan.description}</p>}<h4>Skill requirements</h4><div className="official-plan-requirements">{selectedPlan.skillRequirements.map((requirement) => { const state = getSkillState(snapshot, requirement.skillId); const active = snapshot?.skillsStatus === 'available' ? state?.activeLevel : undefined; const trained = snapshot?.skillsStatus === 'available' ? state?.trainedLevel : undefined; return <div className="official-plan-requirement" key={`${selectedPlan.skillPlanId}-${requirement.skillId}`}><div><strong>{requirement.skillName}</strong><small>Target level {requirement.level}/5 · {officialPlanStatus(snapshot, requirement)}</small></div><span>Active {levelLabel(active)}/5</span><span>Trained {levelLabel(trained)}/5</span></div> })}</div><h4>Milestones</h4><ul className="official-plan-milestones">{selectedPlan.milestones.map((milestone, index) => <li key={`${selectedPlan.skillPlanId}-${milestone.typeId}-${index}`}><strong>{milestone.typeName}</strong><span>{milestone.level == null ? 'Level not specified by SDE' : `Level ${milestone.level}`}</span></li>)}</ul><p className="source-note">Character skill state is private ESI snapshot data. No plan skill is treated as zero, can-fly, or queued when the snapshot does not provide a matching level.</p></section>}
+    </div>}
+  </div>
+}
+
 function SkillPlans({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   const [tab, setTab] = useState<PlanTab>('certified')
   const [career, setCareer] = useState('Explorer')
@@ -172,7 +206,6 @@ function SkillPlans({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   const [newSkillId, setNewSkillId] = useState(String(sdeSkills[0]?.skillId ?? ''))
   const [newSkillLevel, setNewSkillLevel] = useState('5')
   const labels: Record<PlanTab, string> = { certified: 'Certified plans', personal: 'Personal plans', corporation: 'Corporation plans' }
-  const factionName = factionId === 'all' ? 'all factions' : sdeFactions.find((entry) => String(entry.factionId) === factionId)?.name ?? 'selected faction'
   const selectedPlan = personalPlans.find((plan) => plan.id === selectedPlanId) ?? personalPlans[0]
   const expandedPlan = selectedPlan ? expandPersonalSkillPlan(selectedPlan, sdeSkills) : []
   const selectedPlanStates = selectedPlan ? personalPlanSkillStates(selectedPlan, snapshot?.skills ?? [], snapshot?.queue ?? [], snapshot?.skillsStatus === 'available', snapshot?.queueStatus === 'available') : []
@@ -217,11 +250,11 @@ function SkillPlans({ snapshot }: { snapshot: SkillsSnapshot | null }) {
   }
 
   const planContent = tab === 'certified'
-    ? <div className="skills-plan-empty"><span className="skills-plan-icon">◈</span><h3>Certified plan skill lists are source-gated.</h3><p>{career} / {factionName} plan labels are recognized, but no skill rows are shown until a permitted source and redistribution status are verified.</p><p className="source-note"><a href="https://support.eveonline.com/hc/en-us/articles/4406388028178-Skill-Plans-and-How-They-Work" target="_blank" rel="noreferrer">Read EVE's Skill Plans guide ↗</a> · Personal plans remain browser-local.</p></div>
+    ? <OfficialSkillPlans snapshot={snapshot} career={career} factionId={factionId} />
     : tab === 'corporation'
       ? <div className="skills-plan-empty"><span className="skills-plan-icon">◈</span><h3>Corporation plans are not connected to this owner-only app.</h3><p>Corporation plans are a future source integration, not a fabricated local list.</p></div>
       : <div className="personal-plans-content"><div className="personal-plan-create"><label>New personal plan<input aria-label="New personal plan name" value={draftPlanName} onChange={(event) => setDraftPlanName(event.target.value)} placeholder="e.g. Exploration frigate" maxLength={80} /></label><button type="button" className="character-action" onClick={createPlan}>Create personal plan</button></div><p className="source-note">Personal plans are stored in this browser only. They contain SDE skill IDs and target levels; they do not upload character data or claim official AIR/faction content.</p>{personalPlans.length === 0 ? <div className="skills-plan-empty"><span className="skills-plan-icon">◈</span><h3>No personal skill plans have been created.</h3><p>Create a private plan, then add SDE skills and target levels.</p></div> : <div className="personal-plan-layout"><aside className="personal-plan-list" aria-label="Personal plans">{personalPlans.map((plan) => { const progress = personalPlanProgress(plan, snapshot?.skills ?? [], snapshot?.skillsStatus === 'available'); return <button type="button" className={selectedPlan?.id === plan.id ? 'selected' : ''} key={plan.id} onClick={() => setSelectedPlanId(plan.id)}><strong>{plan.name}</strong><span>{progress.completed == null ? 'Progress unknown' : `${progress.completed}/${progress.total} complete`}</span></button> })}</aside>{selectedPlan && <section className="personal-plan-detail"><div className="section-heading"><div><p className="eyebrow">BROWSER-LOCAL PLAN</p><h3>{selectedPlan.name}</h3></div><button type="button" className="text-button" onClick={() => deletePlan(selectedPlan.id)}>Delete plan</button></div><div className="personal-plan-summary"><div><span>Targets</span><strong>{planSummary.total}</strong></div><div><span>Complete</span><strong>{planSummary.complete}</strong></div><div><span>Queued</span><strong>{planSummary.queued}</strong></div><div><span>Unknown</span><strong>{planSummary.progressUnknown + planSummary.queueUnknown}</strong></div></div><div className="personal-plan-add"><label>Add skill<select aria-label="Add skill to personal plan" value={newSkillId} onChange={(event) => setNewSkillId(event.target.value)}>{sdeSkills.map((skill) => <option value={skill.skillId} key={skill.skillId}>{skill.name}</option>)}</select></label><label>Target level<select aria-label="Target skill level" value={newSkillLevel} onChange={(event) => setNewSkillLevel(event.target.value)}>{[1, 2, 3, 4, 5].map((level) => <option value={level} key={level}>{level}</option>)}</select></label><button type="button" className="character-action" onClick={addSkill}>Add skill</button></div>{selectedPlan.skills.length === 0 ? <p className="skills-empty">No skills in this plan yet.</p> : <><div className="personal-plan-skills">{selectedPlanStates.map((entry) => { const status = entry.complete == null ? 'Progress unknown' : entry.complete ? 'Complete' : entry.queueStatus === 'queued' ? `Queued #${(entry.queuePosition ?? 0) + 1}` : entry.queueStatus === 'unknown' ? 'Queue status unknown' : 'Not queued'; const finish = entry.finishDate ? ` · finishes ${formatDate(entry.finishDate)}` : ''; const eta = trainingEtaLabel(trainingEstimates.get(entry.skillId)); return <div className="personal-plan-skill" key={entry.skillId}><div><strong>{skillName(entry.skillId)}</strong><small>Target {entry.targetLevel}/5 · Current {entry.currentLevel == null ? 'unknown' : `${entry.currentLevel}/5`} · {status}{finish}{eta}</small></div><button type="button" className="text-button" onClick={() => removeSkill(entry.skillId)}>Remove</button></div> })}</div><section className="personal-plan-order" aria-label="Deterministic training order"><div className="section-heading"><h4>Training order preview</h4><span className="source-pill">{expandedPlan.length} targets</span></div><p className="source-note">Direct SDE prerequisites are expanded and shared targets are merged at the highest required level. Queue ETAs use ESI finish timestamps; unqueued time remains unknown until target SP, attributes and clone policy are validated.</p><ol>{expandedPlan.map((entry) => { const state = getSkillState(snapshot, entry.skillId); const current = snapshot?.skillsStatus === 'available' ? state?.trainedLevel ?? 0 : null; const status = entry.status === 'unknown' ? 'Unknown SDE skill' : entry.status === 'cycle' ? 'SDE prerequisite cycle' : entry.source === 'prerequisite' ? 'Prerequisite' : 'Plan target'; return <li key={`${entry.skillId}-${entry.source}`}><div><strong>{entry.skillName}</strong><small>Target {entry.targetLevel}/5 · Current {current == null ? 'unknown' : `${current}/5`} · {status}</small></div></li> })}</ol></section></>}</section>}</div>}</div>
-  return <section className="skills-plans"><div className="skills-tabs" role="tablist" aria-label="Skill plan type">{(['certified', 'personal', 'corporation'] as PlanTab[]).map((entry) => <button type="button" role="tab" aria-selected={tab === entry} className={tab === entry ? 'active' : ''} key={entry} onClick={() => setTab(entry)}>{labels[entry]}</button>)}</div>{tab === 'certified' && <div className="skills-plan-filters"><span>Plan family</span>{['Explorer', 'Enforcer', 'Industrialist', 'Soldier'].map((entry) => <button type="button" className={career === entry ? 'active' : ''} key={entry} onClick={() => setCareer(entry)}>{entry}</button>)}<label>Faction context<select aria-label="Faction plan context" value={factionId} onChange={(event) => setFactionId(event.target.value)}><option value="all">All factions</option>{sdeFactions.map((entry) => <option value={entry.factionId} key={entry.factionId}>{entry.name}</option>)}</select></label></div>}{planContent}</section>
+  return <section className="skills-plans"><div className="skills-tabs" role="tablist" aria-label="Skill plan type">{(['certified', 'personal', 'corporation'] as PlanTab[]).map((entry) => <button type="button" role="tab" aria-selected={tab === entry} className={tab === entry ? 'active' : ''} key={entry} onClick={() => setTab(entry)}>{labels[entry]}</button>)}</div>{tab === 'certified' && <div className="skills-plan-filters"><span>Plan family</span>{['All official', 'Explorer', 'Enforcer', 'Industrialist', 'Soldier of Fortune', 'AIR / Other'].map((entry) => <button type="button" className={career === entry || (entry === 'All official' && career === 'All official') ? 'active' : ''} key={entry} onClick={() => setCareer(entry)}>{entry}</button>)}<label>Faction context<select aria-label="Faction plan context" value={factionId} onChange={(event) => setFactionId(event.target.value)}><option value="all">All factions</option>{sdeFactions.map((entry) => <option value={entry.factionId} key={entry.factionId}>{entry.name}</option>)}</select></label></div>}{planContent}</section>
 }
 
 export function SkillsWorkspace({ character, snapshot }: { character?: CharacterSummary; snapshot: SkillsSnapshot | null }) {

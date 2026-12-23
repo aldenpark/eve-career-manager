@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { normalizeBonus, normalizeCategory, normalizeDogmaAttribute, normalizeDogmaAttributeDefinition, normalizeDogmaEffect, normalizeDogmaEffectDefinition, normalizeGroup, normalizeShipTreeFaction, normalizeSkill, normalizeType, normalizeTypeBonus } from './normalize.mjs'
+import { normalizeBonus, normalizeCategory, normalizeCloneGrade, normalizeDogmaAttribute, normalizeDogmaAttributeDefinition, normalizeDogmaEffect, normalizeDogmaEffectDefinition, normalizeGroup, normalizeShipTreeFaction, normalizeSkill, normalizeSkillPlan, normalizeType, normalizeTypeBonus } from './normalize.mjs'
 
 assert.deepEqual(normalizeCategory({ categoryID: 6, name: { en: 'Ship' }, published: true }), {
   id: 6, name: 'Ship', published: true,
@@ -13,6 +13,12 @@ assert.deepEqual(normalizeType({ typeID: 587, groupID: 25, shipTreeGroupID: 8, n
 })
 assert.deepEqual(normalizeSkill({ typeID: 3329, groupID: 255, name: { en: 'Caldari Frigate' }, published: true }, [{ skillId: 3330, skillName: 'Spaceship Command', level: 3 }], 'Frigate'), {
   skillId: 3329, groupId: 255, groupName: 'Frigate', name: 'Caldari Frigate', prerequisites: [{ skillId: 3330, skillName: 'Spaceship Command', level: 3 }],
+})
+assert.deepEqual(normalizeCloneGrade({ cloneGradeID: 1, name: 'Alpha Caldari', skills: [{ typeID: 3300, level: 5 }] }, new Map([[3300, { name: 'Gunnery' }]])), {
+  cloneGradeId: 1, name: 'Alpha Caldari', skills: [{ skillId: 3300, skillName: 'Gunnery', maxLevel: 5 }],
+})
+assert.deepEqual(normalizeSkillPlan({ skillPlanID: 4, careerPathID: 7, factionID: 500002, internalName: 'Minmatar Soldier - Faction Militia', name: { en: 'Minmatar Militia Fighter' }, description: { en: '<b>Combat</b> plan' }, milestones: [{ typeID: 3329, level: 3 }], skillRequirements: [{ typeID: 3300, level: 5 }] }, (entries) => entries.map((entry) => ({ skillId: entry.typeID, level: entry.level })), (entries) => entries.map((entry) => ({ typeId: entry.typeID, typeName: 'Caldari Frigate', level: entry.level ?? null }))), {
+  skillPlanId: 4, careerPathId: 7, factionId: 500002, internalName: 'Minmatar Soldier - Faction Militia', name: 'Minmatar Militia Fighter', description: 'Combat plan', milestones: [{ typeId: 3329, typeName: 'Caldari Frigate', level: 3 }], skillRequirements: [{ skillId: 3300, level: 5 }],
 })
 assert.deepEqual(normalizeTypeBonus({ typeID: 587, roleBonuses: [{ bonus: 5 }], miscBonuses: [{ bonusText: { en: 'mode bonus' } }], types: [{ typeID: 3329, bonuses: [{ bonus: 7.5 }] }] }), {
   typeId: 587, roleBonuses: [{ bonus: 5 }], miscBonuses: [{ bonusText: { en: 'mode bonus' } }], types: [{ typeId: 3329, bonuses: [{ bonus: 7.5 }] }],

@@ -307,7 +307,7 @@ td strong { color: #edf3f9; display: block; }
 .skills-rail-footer strong { color: #edf3f8; }
 .skills-plans { background: #0d151f; border: 1px solid #263949; border-radius: .55rem; min-height: 48rem; padding: 1rem; }
 .skills-tabs { border-bottom: 1px solid #2b4053; display: flex; gap: .25rem; }
-.skills-plan-filters { display: grid; gap: .4rem; grid-template-columns: auto repeat(4, minmax(6rem, 1fr)) minmax(11rem, 1.3fr); margin-top: 1rem; }
+.skills-plan-filters { display: grid; gap: .4rem; grid-template-columns: auto repeat(6, minmax(6rem, 1fr)) minmax(11rem, 1.3fr); margin-top: 1rem; }
 .skills-plan-filters > span { align-self: center; color: #8193a7; font-size: .72rem; text-transform: uppercase; }
 .skills-plan-filters button { background: #162534; border: 1px solid #2e475c; border-radius: .3rem; color: #aebdcb; padding: .55rem .65rem; }
 .skills-plan-filters button.active { background: #254760; border-color: #66a9ca; color: #fff; }
@@ -318,6 +318,24 @@ td strong { color: #edf3f9; display: block; }
 .skills-plan-empty h3 { color: #edf3f8; font-size: 1rem; margin: .75rem 0 .35rem; }
 .skills-plan-empty p { color: #a3b4c4; font-size: .8rem; line-height: 1.55; margin: 0 0 1rem; }
 .skills-plan-empty button:disabled { cursor: not-allowed; opacity: .55; }
+.official-plans-content { margin-top: 1rem; }
+.official-plan-layout { display: grid; gap: 1rem; grid-template-columns: 14rem minmax(0, 1fr); margin-top: 1rem; }
+.official-plan-list { align-content: start; display: grid; gap: .35rem; }
+.official-plan-list button { background: #162534; border: 1px solid #2e475c; border-radius: .35rem; color: #c5d2de; display: grid; gap: .25rem; padding: .65rem; text-align: left; }
+.official-plan-list button.selected { background: #254760; border-color: #66a9ca; color: #fff; }
+.official-plan-list button span, .official-plan-meta { color: #8fa5b7; font-size: .68rem; }
+.official-plan-detail { background: #101b27; border: 1px solid #31536a; border-radius: .45rem; padding: .8rem; }
+.official-plan-detail h3 { color: #edf4fa; font-size: .95rem; margin: .2rem 0 0; }
+.official-plan-detail h4 { border-top: 1px solid #2c475b; color: #e8f0f7; font-size: .82rem; margin: 1rem 0 .55rem; padding-top: .8rem; }
+.official-plan-requirements { display: grid; gap: .35rem; }
+.official-plan-requirement { align-items: center; background: #172736; border: 1px solid #2c475b; border-radius: .3rem; display: grid; gap: .7rem; grid-template-columns: minmax(0, 1fr) 6rem 6rem; padding: .5rem .6rem; }
+.official-plan-requirement strong, .official-plan-requirement small { display: block; }
+.official-plan-requirement strong { color: #e8f0f7; font-size: .75rem; }
+.official-plan-requirement small, .official-plan-requirement > span { color: #91a7b9; font-size: .66rem; }
+.official-plan-milestones { display: grid; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+.official-plan-milestones li { align-items: center; background: #172736; border: 1px solid #2c475b; border-radius: .3rem; display: flex; justify-content: space-between; padding: .5rem .6rem; }
+.official-plan-milestones strong { color: #e8f0f7; font-size: .75rem; }
+.official-plan-milestones span { color: #91a7b9; font-size: .66rem; }
 .personal-plans-content { margin-top: 1rem; }
 .personal-plan-create { align-items: end; display: grid; gap: .7rem; grid-template-columns: minmax(0, 1fr) auto; }
 .personal-plan-create label, .personal-plan-add label { color: #8193a7; display: grid; font-size: .7rem; gap: .3rem; text-transform: uppercase; }
@@ -391,3 +409,4 @@ td strong { color: #edf3f9; display: block; }
 @media (max-width: 900px) { .sidebar { flex-basis: 190px; } .workspace { padding: 1rem; } .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .activity-catalog { grid-template-columns: repeat(2, 1fr); } .tree-node-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fitting-grid, .fit-evidence-grid, .fit-resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) { .app-shell { display: block; } .sidebar { min-height: auto; padding: .7rem; } .brand { padding-bottom: .7rem; } .sidebar nav { display: flex; flex-wrap: wrap; } .nav-label, .sidebar-foot { display: none; } .nav-item { width: auto; } .nav-item span { display: none; } .workspace { padding: .8rem; } .topbar { align-items: start; flex-direction: column; } .character-button { max-width: 100%; } .panel { padding: 1rem; } .two-columns, .filter-grid, .activity-catalog, .characteristic-filter-controls, .tree-toolbar, .attribute-grid, .fitting-grid, .character-toolbar, .character-summary, .status-grid, .skills-summary, .skills-catalogue-toolbar, .skills-plan-filters, .personal-plan-create, .personal-plan-add, .fit-library { grid-template-columns: 1fr; } .skills-header-actions { align-items: start; flex-direction: column; } .skills-catalogue-heading, .skills-selected-group-heading { align-items: start; flex-direction: column; } .skills-group-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .skills-skill-grid { grid-template-columns: 1fr; } .catalogue-skill { grid-template-columns: minmax(0, 1fr) auto; } .catalogue-skill .skill-detail-button { grid-column: 1 / -1; justify-self: start; } .skills-queue-list { grid-template-columns: 1fr; } .skills-workspace-tabs button, .skills-tabs button { flex: 1; } .eligibility-row, .bonus-filter-row, .record-footer, .tree-selection { align-items: start; flex-direction: column; } .text-button { margin-left: 0; } .ship-card-meta, .activity-grid, .bonus-row { grid-template-columns: 1fr; } .bonus-values { grid-template-columns: repeat(3, 1fr); } .ship-card-actions { align-items: start; flex-direction: column; } .tree-node-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) { .ship-card-action-buttons { align-items: stretch; flex-direction: column; width: 100%; } }
+@media (max-width: 650px) { .official-plan-layout { grid-template-columns: 1fr; } .official-plan-requirement { grid-template-columns: minmax(0, 1fr) 5rem 5rem; } }
