@@ -80,7 +80,26 @@ The Skill Planner route will become an EVE-inspired skills workspace rather than
 The visual direction may borrow the information architecture of the supplied EVE screenshots—catalogue/plans tabs, skill-group navigation, faction or career plan selectors, and a persistent queue rail—but the implementation remains an original UI. Faction or career association is metadata for sourced plans, not an inference about the character's current faction or membership. Corporate plans and complete official-plan coverage remain unresolved until source and rights research is complete.
 
 ## Career and character views
-Career cards display official top-level and actual validated activity headings; distinguish AIR from Academy, PvE/PvP orientation not restriction. Activity detail shows ship-independent activities, prerequisites and environment/site constraints; fits and eligible alternatives. The current Characters panel lists active character, SP, snapshot freshness, a read-only SDE-named skill inventory with active/trained levels and per-skill SP, ESI attributes, and a queue with ESI SP progress, finish timestamps and derived countdowns. Unknown/unavailable/error states stay explicit; queue time is not treated as proof of skill completion. Skill planning, training-time formula recalculation, and clone policy remain separate work.
+Career cards display official top-level and actual validated activity headings; distinguish AIR from Academy, PvE/PvP orientation not restriction. Add a dedicated `/activities` library and `/activities/{activityId}` detail page. The library filters by career, solo profile, exposure, entry state and character gate; the detail page links to how-it-works, requirements, watch-outs, pros/cons, progression, related ships/bonuses/fits/plans, and source evidence. Standing-gated activities must show the selected entity, threshold, current source value and last checked time; activities with no standing gate identified in reviewed sources must say so. Missing standings or other optional evidence stay unknown. The current Characters panel lists active character, SP, snapshot freshness, a read-only SDE-named skill inventory with active/trained levels and per-skill SP, ESI attributes, and a queue with ESI SP progress, finish timestamps and derived countdowns. Unknown/unavailable/error states stay explicit; queue time is not treated as proof of skill completion. Skill planning, training-time formula recalculation, and clone policy remain separate work.
+
+### Solo activity detail wireframe
+
+```text
+┌ Activity: Level 4 Security Missions ─────────────── Character ▼ ┐
+│ Enforcer · Solo-capable · Highsec / agent access                 │
+│ What it is                                                     │
+│ How a session works                                             │
+│ Requirements             │ Watch out for                        │
+│ Standing: 5.0  [unknown]│ Declines / standings loss             │
+│ Clone: Omega    [ready]│ Travel, ship loss, NPC damage          │
+│ Ship + fit       [missing skills]                               │
+│ Pros / cons             │ Progression                          │
+│ Related ships · bonuses · fits · skill plan                    │
+│ Sources: official support · Academy · reviewed date             │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+This is an original information layout, not a copy of the EVE client. Profitability is shown as payout inputs and owner-labelled assumptions until a separate market model is approved.
 
 ## Fitting / plans / comparisons
 Fit filter by activity/hull/source/eligibility; structured high/mid/low/rig/subsystem/charges/drones/cargo, raw EFT copy, errors and patch. Plans show dependency order, target level, required SP, ETA assumptions, queued vs unqueued training and marginal benefits. Compare 2–4 ships side-by-side aligned on same units and context, not color alone. Unknown and unsupported displayed explicitly.
