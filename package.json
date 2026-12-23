@@ -18,6 +18,7 @@
     "test:sde": "node tools/sde/normalize.test.mjs",
     "test:manifest-diff": "node tools/sde/manifest-diff.test.mjs",
     "sde:validate": "node tools/sde/validate-manifest.mjs",
+    "release:validate-public": "node tools/release/validate-public-export.mjs",
     "test:catalog-validate": "node tools/sde/validate-catalog.mjs",
     "test:module-catalog": "node tools/sde/validate-module-catalog.mjs",
     "test:module-catalog-fixture": "node tools/sde/module-catalog.test.mjs",
@@ -33,6 +34,7 @@
     "test:bonus": "node packages/domain/bonus-encyclopedia.test.mjs",
     "test:snapshot": "node packages/domain/character-snapshot.test.mjs",
     "test:script": "node apps/script/Code.test.mjs",
+    "test:release": "node tools/release/validate-public-export.test.mjs",
     "test:script-reference": "node apps/script/reference-sheets.test.mjs",
     "test:sync": "node packages/domain/eve-sync.test.mjs",
     "test:date": "node packages/domain/date-value.test.mjs",
@@ -55,7 +57,7 @@
     "test:unit:coverage": "c8 --reporter=text --reporter=json-summary --reports-dir=coverage/unit --temp-directory=coverage/unit-tmp --include='packages/domain/**/*.{mjs,ts}' --include='tools/sde/normalize.mjs' --include='tools/sde/community-ship-roles.mjs' --include='src/ship-eligibility.ts' --include='src/module-filter.ts' --exclude='**/*.test.mjs' --check-coverage --lines=95 --functions=95 --branches=80 --statements=95 npm run test:unit",
     "test:smoke": "npm run build && node tools/sde/smoke-build.test.mjs",
     "test:smoke:coverage": "npm run build && c8 --reporter=text --reporter=json-summary --reports-dir=coverage/smoke --temp-directory=coverage/smoke-tmp --exclude='**/node_modules/**' --include='tools/sde/smoke-build.test.mjs' --check-coverage --lines=95 --functions=95 --branches=80 --statements=95 node tools/sde/smoke-build.test.mjs",
-    "test:coverage": "npm run test:unit:coverage && npm run test:smoke:coverage"
+    "test:coverage": "npm run test:release && npm run test:unit:coverage && npm run test:smoke:coverage"
   },
   "dependencies": {
     "firebase": "^13.5.1",
