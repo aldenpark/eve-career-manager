@@ -65,6 +65,20 @@ export function personalPlanSkillStates(plan, characterSkills, queue, skillsAvai
   })
 }
 
+/** Keep plan progress and optional queue state visibly separate. */
+export function summarizePersonalPlanStates(states) {
+  const normalized = Array.isArray(states) ? states : []
+  return {
+    total: normalized.length,
+    complete: normalized.filter((entry) => entry.complete === true).length,
+    incomplete: normalized.filter((entry) => entry.complete === false).length,
+    progressUnknown: normalized.filter((entry) => entry.complete == null).length,
+    queued: normalized.filter((entry) => entry.queueStatus === 'queued').length,
+    notQueued: normalized.filter((entry) => entry.queueStatus === 'not-queued').length,
+    queueUnknown: normalized.filter((entry) => entry.queueStatus === 'unknown').length,
+  }
+}
+
 /**
  * Expand plan targets into a deterministic prerequisite-first order. This is
  * only an SDE requirement preview: without verified attributes and clone rules

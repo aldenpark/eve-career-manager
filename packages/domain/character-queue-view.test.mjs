@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { buildCharacterQueueRows } from './character-queue-view.mjs'
+import { buildCharacterQueueRows, summarizeCharacterQueueRows } from './character-queue-view.mjs'
 
 const snapshot = {
   skills: [
@@ -26,5 +26,21 @@ assert.equal(unknownRow.skill, null)
 assert.equal(unknownRow.progress, null)
 assert.equal(unknownRow.finishMillis, null)
 assert.equal(unknownRow.remainingMillis, null)
+assert.deepEqual(summarizeCharacterQueueRows(rows), {
+  count: 2,
+  activeQueuePosition: 0,
+  queuedSp: 1500,
+  nextFinishMillis: Date.parse('2026-12-22T12:00:00.000Z'),
+  unknownSpRows: 0,
+  unknownEtaRows: 0,
+})
+assert.deepEqual(summarizeCharacterQueueRows([unknownRow]), {
+  count: 1,
+  activeQueuePosition: 0,
+  queuedSp: null,
+  nextFinishMillis: null,
+  unknownSpRows: 1,
+  unknownEtaRows: 1,
+})
 
 console.log('Character queue view fixtures passed')
