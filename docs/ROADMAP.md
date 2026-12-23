@@ -40,6 +40,8 @@ Resume in this order:
 3. Finish P5.6: inspect the now-available queue payload and its SP/ETA fields. Keep the certified-plan empty state until a permitted AIR/faction skill-list source is found; if one is found, add only source-verified records and preserve official SDE, ESI, AIR/faction-plan, community, and personal evidence boundaries.
 4. Continue P6–P9 in order: clone policy; fitting/module eligibility; validated plan ETAs; Docs/Sheets export; update/release and backup checklist. The reference-sheet contract is now ready for a separately approved Apps Script service adapter.
 
+The release slice now includes a CI public-export guard and deterministic SHA-256 manifest helper. It does not export Firestore data or Apps Script properties; private backup/restore remains owner-controlled and documented only.
+
 The queue-diagnostics and automatic scope-status patches are merged and the production GitHub workflow has completed its full deployment. The owner-authenticated sync now reports the queue available; the remaining queue work is row-level/SP verification, followed by the already-scoped multi-character and revoke gates. Refresh scheduling is manual-first under D09 and no background trigger is enabled. Do not add another data source or weaken the read-only boundary.
 
 ## Codex task template

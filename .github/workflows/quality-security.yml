@@ -31,6 +31,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Validate public export inputs
+        run: npm run release:validate-public -- --paths README.md docs packages/domain src tools data/curated apps/script
+
       - name: Run unit and smoke coverage checks
         run: npm run test:coverage
 
