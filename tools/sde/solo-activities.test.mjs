@@ -12,7 +12,7 @@ const guidanceByName = new Map(guidance.entries.map((entry) => [entry.shipName, 
 const ids = catalog.entries.map((entry) => entry.id)
 
 assert.equal(catalog.schemaVersion, 2)
-assert.equal(catalog.entries.length, 7)
+assert.equal(catalog.entries.length, 8)
 assert.equal(new Set(ids).size, ids.length)
 for (const entry of catalog.entries) {
   assert.ok(entry.career)
@@ -32,16 +32,30 @@ for (const entry of catalog.entries) {
     assert.deepEqual(tiers.map((tier) => tier.label), ['Tier I', 'Tier II', 'Tier III'])
     for (const tier of tiers) {
       assert.ok(tier.purpose)
-      assert.ok(tier.shipNames.length > 1)
+      assert.ok(tier.shipNames.length >= 3)
       for (const shipName of tier.shipNames) {
         assert.ok(sdeShipNames.has(shipName), `${entry.id} ${mode} references missing SDE ship: ${shipName}`)
         assert.ok(guidanceByName.has(shipName), `${entry.id} ${mode} references ship without curated guidance: ${shipName}`)
       }
     }
   }
+  if (entry.incomeEvidence) {
+    assert.ok(entry.incomeEvidence.label)
+    assert.ok(entry.incomeEvidence.summary)
+    assert.ok(entry.incomeEvidence.breakdown.length > 0)
+    assert.ok(entry.incomeEvidence.caveats.length > 0)
+    for (const row of entry.incomeEvidence.breakdown) {
+      assert.ok(row.label)
+      assert.ok(row.estimate)
+      assert.ok(row.notes)
+    }
+    for (const source of entry.incomeEvidence.sources) assert.match(source.url, /^https:\/\//)
+  }
   assert.ok(entry.sources.length > 0)
   for (const source of entry.sources) assert.match(source.url, /^https:\/\//)
 }
+assert.ok(catalog.entries.find((entry) => entry.id === 'wormhole-operations')?.incomeEvidence)
+assert.ok(catalog.entries.find((entry) => entry.id === 'mining-and-resource-gathering')?.incomeEvidence)
 assert.equal(guidance.entries.length, guidanceByName.size)
 for (const entry of guidance.entries) {
   assert.ok(sdeShipNames.has(entry.shipName), `guidance references missing SDE ship: ${entry.shipName}`)

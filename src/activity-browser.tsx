@@ -9,6 +9,8 @@ type ActivityBonus = { text: string }
 type ActivitySkillBonus = { skillName: string; bonuses: ActivityBonus[] }
 type ActivityShip = { typeId: number; name: string; faction: string; group: string; techLevel: number | null; roleBonuses: ActivityBonus[]; miscBonuses: ActivityBonus[]; skillBonuses: ActivitySkillBonus[] }
 type ActivitySource = { label: string; kind: string; url: string }
+type ActivityIncomeBreakdown = { label: string; estimate: string; notes: string }
+type ActivityIncomeEvidence = { label: string; summary: string; breakdown: ActivityIncomeBreakdown[]; caveats: string[]; sources: ActivitySource[] }
 type ActivityTier = { label: 'Tier I' | 'Tier II' | 'Tier III'; purpose: string; shipNames: string[] }
 type ActivityShipGuidance = { shipName: string; role: string; pros: string[]; cons: string[] }
 type ActivityModeGuide = { description: string; fitDirection: string; tiers: ActivityTier[] }
@@ -22,6 +24,7 @@ type ActivityGuide = {
   howItWorks: string
   sessionLoop: string[]
   valueModel: string
+  incomeEvidence?: ActivityIncomeEvidence
   decisionFactors: string[]
   requirements: string[]
   watchOutFor: string[]
@@ -42,7 +45,7 @@ const activityShipGuidanceByName = new Map((activityShipGuidance.entries as Acti
 const careerOptions = ['All careers', 'Explorer', 'Industrialist', 'Enforcer', 'Soldier of Fortune']
 
 function formatSourceKind(kind: string): string {
-  return kind === 'official-support' ? 'Official support' : kind === 'official-academy' ? 'Official Academy' : kind
+  return kind === 'official-support' ? 'Official support' : kind === 'official-academy' ? 'Official Academy' : kind === 'community' ? 'Community source' : kind
 }
 
 function ActivityList({ title, entries }: { title: string; entries: string[] }) {
@@ -88,6 +91,7 @@ export function ActivityBrowser({ onOpenShip, onChangeView }: { onOpenShip: (shi
         <div className="activity-context-card"><div><span>Current context</span><strong>{mode === 'solo' ? 'Solo operation' : 'Group operation'}</strong></div><p>{modeGuide.description}</p><strong className="activity-fit-direction">Fit direction: {modeGuide.fitDirection}</strong></div>
         <div className="activity-detail-grid"><ActivityList title="What you do" entries={[selected.howItWorks]} /><ActivityList title="Session loop" entries={selected.sessionLoop} /></div>
         <div className="activity-detail-grid"><ActivityList title="Requirements" entries={selected.requirements} /><div className="activity-detail-block"><h3>Value and decision factors</h3><p>{selected.valueModel}</p><ul className="activity-detail-list">{selected.decisionFactors.map((entry) => <li key={entry}>{entry}</li>)}</ul></div></div>
+        {selected.incomeEvidence && <section className="activity-detail-block activity-income-evidence"><h3>Income evidence and variability</h3><p className="activity-income-label">{selected.incomeEvidence.label}</p><p>{selected.incomeEvidence.summary}</p><div className="activity-income-table-wrap"><table className="activity-income-table"><thead><tr><th scope="col">Site or resource</th><th scope="col">Estimate</th><th scope="col">What changes it</th></tr></thead><tbody>{selected.incomeEvidence.breakdown.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.estimate}</td><td>{row.notes}</td></tr>)}</tbody></table></div><h4>Caveats</h4><ul className="activity-detail-list">{selected.incomeEvidence.caveats.map((entry) => <li key={entry}>{entry}</li>)}</ul><div className="activity-income-sources"><strong>Evidence links</strong><div className="activity-source-list">{selected.incomeEvidence.sources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.url}><strong>{source.label}</strong><span>{formatSourceKind(source.kind)} ↗</span></a>)}</div></div></section>}
         <div className="activity-detail-grid"><ActivityList title="Watch out for" entries={selected.watchOutFor} /><div className="activity-detail-block"><h3>Standing gate</h3><p className="activity-gate">{selected.standing.label}</p><small>Missing standings data stays unknown; it is never treated as zero or ready.</small></div></div>
         <div className="activity-detail-grid"><ActivityList title="Pros" entries={selected.pros} /><ActivityList title="Trade-offs" entries={selected.cons} /></div>
         <section className="activity-detail-block"><h3>Ships to compare for this context</h3><p className="detail-muted">These are curated progression candidates from the SDE catalogue, not an official ranking or universal best-ship list. Tier I, II and III describe increasing investment or specialization; the actual SDE tech level and role bonuses are shown on each hull.</p><div className="activity-tier-list">{modeGuide.tiers.map((tier) => <section className="activity-tier" key={tier.label}><div className="activity-tier-heading"><h4>{tier.label}</h4><span>{tier.purpose}</span></div><div className="activity-related-ships">{tier.shipNames.map((name) => activityShipsByName.get(name)).filter((ship): ship is ActivityShip => Boolean(ship)).map((ship) => { const guidance = activityShipGuidanceByName.get(ship.name); const bonuses = sdeBonusLines(ship); return <article className="activity-ship-card" key={ship.typeId}><div className="activity-ship-card-heading"><div><strong>{ship.name}</strong><span>{ship.faction} · {ship.group} · Tech {ship.techLevel ?? 'Unknown'}</span></div><button type="button" onClick={() => onOpenShip(ship.typeId)}>Open ship details</button></div><p className="activity-ship-role">{guidance?.role ?? 'Role guidance not yet curated'}</p><div className="activity-ship-card-section"><strong>SDE role bonuses and capabilities</strong><ul>{bonuses.length > 0 ? bonuses.map((bonus) => <li key={bonus}>{bonus}</li>) : <li>No SDE bonus records</li>}</ul></div>{guidance && <div className="activity-ship-tradeoffs"><div><strong>Pros</strong><ul>{guidance.pros.map((entry) => <li key={entry}>{entry}</li>)}</ul></div><div><strong>Cons</strong><ul>{guidance.cons.map((entry) => <li key={entry}>{entry}</li>)}</ul></div></div>}</article> })}</div></section>)}</div></section>
