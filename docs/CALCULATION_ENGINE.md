@@ -21,6 +21,8 @@ Site entry/encounter readiness separate from boarding. Alpha/Omega cannot be inf
 ## Skill planning
 For target ship/fit/activity preset, gather all required target levels, dedupe shared prerequisites at maximum required level, topological order with stable deterministic tie-break, compare existing skill queue. Use current SP and documented rank thresholds, attributes, implants/remap assumptions; if attributes unavailable show unknown ETA or explicit user-provided assumptions. Confirm official SP thresholds and training rate (commonly primary + secondary/2 for Omega) and clone modifiers before coding. Queue timestamps authoritative for currently queued estimate, but may be paused/missing; do not double-count queue progress. The current pure estimate helper requires an explicitly validated SP/minute input and otherwise returns `unknown`; it does not calculate an unqueued ETA from assumptions. Display separate unlock estimate vs proficiency improvement and maximum V scenario. No automatic writes to EVE skill queue.
 
+The personal-plan ETA helper now uses an available ESI queue finish timestamp as the current ETA authority. Unqueued estimates require target SP and an explicitly validated SP/minute rate; missing evidence remains `unknown`.
+
 Optional readiness: transparent ratio of explicitly named goal skills/module eligibility, no official career level. Prefer checklist and "X of Y targets" over arbitrary score. Explain marginal benefit per skill rank and assumptions; user chooses tradeoffs rather than black-box optimizer.
 
 ## Contracts / validation
