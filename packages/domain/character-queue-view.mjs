@@ -25,3 +25,22 @@ export function buildCharacterQueueRows(snapshot, now = Date.now()) {
       }
     })
 }
+
+/** Summarize only values present in the current ESI queue rows. */
+export function summarizeCharacterQueueRows(rows) {
+  const normalized = Array.isArray(rows) ? [...rows].sort((left, right) => left.queuePosition - right.queuePosition) : []
+  const queuedSpValues = normalized.map((row) => {
+    const start = Number(row?.progress?.levelStartSp)
+    const end = Number(row?.progress?.levelEndSp)
+    return Number.isFinite(start) && Number.isFinite(end) && end >= start ? end - start : null
+  })
+  const finishTimes = normalized.map((row) => row?.finishMillis).filter(Number.isFinite)
+  return {
+    count: normalized.length,
+    activeQueuePosition: normalized[0]?.queuePosition ?? null,
+    queuedSp: queuedSpValues.every((value) => value != null) ? queuedSpValues.reduce((total, value) => total + value, 0) : null,
+    nextFinishMillis: finishTimes.length > 0 ? Math.min(...finishTimes) : null,
+    unknownSpRows: queuedSpValues.filter((value) => value == null).length,
+    unknownEtaRows: normalized.length - finishTimes.length,
+  }
+}

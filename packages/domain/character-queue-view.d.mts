@@ -15,10 +15,18 @@ export type CharacterQueueViewSnapshot = {
 }
 
 export type CharacterQueueViewRow = NonNullable<CharacterQueueViewSnapshot['queue']>[number] & {
-  skill: CharacterQueueViewSnapshot['skills'] extends Array<infer Skill> ? Skill | null : null
+  skill: { skillId: number | string; activeLevel?: number; trainedLevel?: number; skillPoints?: number } | null
   progress: { currentSp: number; levelStartSp: number; levelEndSp: number; percent: number } | null
   finishMillis: number | null
   remainingMillis: number | null
 }
 
 export declare function buildCharacterQueueRows(snapshot?: CharacterQueueViewSnapshot | null, now?: number): CharacterQueueViewRow[]
+export declare function summarizeCharacterQueueRows(rows: CharacterQueueViewRow[]): {
+  count: number
+  activeQueuePosition: number | null
+  queuedSp: number | null
+  nextFinishMillis: number | null
+  unknownSpRows: number
+  unknownEtaRows: number
+}
