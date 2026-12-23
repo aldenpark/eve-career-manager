@@ -11,7 +11,7 @@ type SnapshotStatus = 'available' | 'unavailable' | 'denied-scope' | 'error' | '
 type ScopeStatus = 'granted' | 'not-granted' | 'unknown'
 type CharacterSkill = { skillId: number | string; activeLevel?: number; trainedLevel?: number; skillPoints?: number }
 type QueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
-type QueueRow = QueueEntry & { skill: CharacterSkill | null; progress: { currentSp: number; levelStartSp: number; levelEndSp: number; percent: number } | null; finishMillis: number | null; remainingMillis: number | null }
+type QueueRow = QueueEntry & { skill: CharacterSkill | null; progress: { currentSp: number; levelStartSp: number; levelEndSp: number; percent: number } | null; remainingSp: number | null; finishMillis: number | null; remainingMillis: number | null }
 type SkillsSnapshot = { totalSp?: number; skillCount?: number; skillsStatus?: SnapshotStatus; skills?: CharacterSkill[]; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; queue?: QueueEntry[]; syncedAt?: DateValue }
 type CharacterSummary = { name: string; totalSp?: number; skillCount?: number }
 type SkillPrerequisite = { skillId: number; skillName: string; level: number }
@@ -106,7 +106,8 @@ function SkillPrerequisiteTree({ node, snapshot }: { node: SkillGraphNode; snaps
 
 function queueProgress(entry: QueueRow): string {
   if (!entry.progress) return entry.levelEndSp == null ? 'Unknown SP' : `Target ${formatSkillPoints(entry.levelEndSp)} SP`
-  return `${Math.round(entry.progress.percent)}% · ${formatSkillPoints(entry.progress.currentSp)} / ${formatSkillPoints(entry.progress.levelEndSp)}`
+  const remaining = entry.remainingSp == null ? 'remaining unknown' : `${formatSkillPoints(entry.remainingSp)} SP left`
+  return `${Math.round(entry.progress.percent)}% · ${formatSkillPoints(entry.progress.currentSp)} / ${formatSkillPoints(entry.progress.levelEndSp)} · ${remaining}`
 }
 
 function LevelBoxes({ level }: { level?: number }) {

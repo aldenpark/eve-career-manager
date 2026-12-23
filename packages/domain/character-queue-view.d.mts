@@ -17,6 +17,7 @@ export type CharacterQueueViewSnapshot = {
 export type CharacterQueueViewRow = NonNullable<CharacterQueueViewSnapshot['queue']>[number] & {
   skill: { skillId: number | string; activeLevel?: number; trainedLevel?: number; skillPoints?: number } | null
   progress: { currentSp: number; levelStartSp: number; levelEndSp: number; percent: number } | null
+  remainingSp: number | null
   finishMillis: number | null
   remainingMillis: number | null
 }
