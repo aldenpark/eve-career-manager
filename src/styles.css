@@ -235,6 +235,11 @@ td strong { color: #edf3f9; display: block; }
 .activity-detail-list li { color: #c4d1dc; font-size: .77rem; line-height: 1.45; padding-left: 1rem; position: relative; }
 .activity-detail-list li::before { color: #52c996; content: '•'; left: .15rem; position: absolute; }
 .activity-gate { background: #142c27; border: 1px solid #2d7458; border-radius: .35rem; color: #70d9a6; font-size: .78rem; line-height: 1.4; padding: .6rem .7rem; }
+.activity-tier-list { display: grid; gap: .8rem; }
+.activity-tier { background: #101c28; border: 1px solid #263f52; border-radius: .4rem; padding: .65rem; }
+.activity-tier-heading { align-items: baseline; display: flex; gap: .6rem; justify-content: space-between; margin-bottom: .5rem; }
+.activity-tier-heading h4 { color: #e8f1f7; font-size: .8rem; letter-spacing: .04em; margin: 0; text-transform: uppercase; }
+.activity-tier-heading span { color: #84a8bd; font-size: .7rem; text-align: right; }
 .activity-related-ships { display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .activity-related-ships button { background: #162534; border: 1px solid #36566d; border-radius: .35rem; display: grid; gap: .2rem; padding: .6rem; text-align: left; }
 .activity-related-ships button:hover { border-color: #68b7d8; }
@@ -473,4 +478,4 @@ td strong { color: #edf3f9; display: block; }
 @media (max-width: 650px) { .ship-card-action-buttons { align-items: stretch; flex-direction: column; width: 100%; } }
 @media (max-width: 650px) { .official-plan-layout { grid-template-columns: 1fr; } .official-plan-requirement { grid-template-columns: minmax(0, 1fr) 5rem 5rem; } }
 @media (max-width: 900px) { .activity-advisor-layout { grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.4fr); } .official-activity-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 650px) { .activity-advisor-toolbar, .activity-advisor-layout, .activity-detail-grid, .activity-related-ships, .official-activity-links { grid-template-columns: 1fr; } .activity-guide-heading { flex-direction: column; } .activity-mode-switch button { flex: 1; } }
+@media (max-width: 650px) { .activity-advisor-toolbar, .activity-advisor-layout, .activity-detail-grid, .activity-related-ships, .official-activity-links { grid-template-columns: 1fr; } .activity-guide-heading { flex-direction: column; } .activity-mode-switch button { flex: 1; } .activity-tier-heading { align-items: start; flex-direction: column; gap: .2rem; } .activity-tier-heading span { text-align: left; } }
