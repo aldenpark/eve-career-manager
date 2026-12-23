@@ -1,6 +1,14 @@
 import { calculateQueueSkillProgress } from './character-queue.mjs'
 import { dateValueMillis } from './date-value.mjs'
 
+function remainingQueueSkillPoints(progress) {
+  const current = Number(progress?.currentSp)
+  const start = Number(progress?.levelStartSp)
+  const end = Number(progress?.levelEndSp)
+  if (![current, start, end].every(Number.isFinite) || end < start) return null
+  return Math.max(0, end - Math.max(start, current))
+}
+
 /**
  * Join the ESI queue entries to the matching skills in the same snapshot.
  * Keeping this transformation pure makes the row-level SP and ETA display
@@ -20,6 +28,7 @@ export function buildCharacterQueueRows(snapshot, now = Date.now()) {
         ...entry,
         skill: skill ?? null,
         progress,
+        remainingSp: remainingQueueSkillPoints(progress),
         finishMillis: Number.isFinite(finishMillis) ? finishMillis : null,
         remainingMillis: Number.isFinite(finishMillis) ? finishMillis - now : null,
       }
@@ -29,11 +38,7 @@ export function buildCharacterQueueRows(snapshot, now = Date.now()) {
 /** Summarize only values present in the current ESI queue rows. */
 export function summarizeCharacterQueueRows(rows) {
   const normalized = Array.isArray(rows) ? [...rows].sort((left, right) => left.queuePosition - right.queuePosition) : []
-  const queuedSpValues = normalized.map((row) => {
-    const start = Number(row?.progress?.levelStartSp)
-    const end = Number(row?.progress?.levelEndSp)
-    return Number.isFinite(start) && Number.isFinite(end) && end >= start ? end - start : null
-  })
+  const queuedSpValues = normalized.map((row) => Number.isFinite(row?.remainingSp) ? row.remainingSp : null)
   const finishTimes = normalized.map((row) => row?.finishMillis).filter(Number.isFinite)
   return {
     count: normalized.length,

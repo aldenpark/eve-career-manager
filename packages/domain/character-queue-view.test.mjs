@@ -17,6 +17,7 @@ assert.deepEqual(rows.map((row) => row.queuePosition), [0, 2])
 assert.equal(rows[0].skill.activeLevel, 3)
 assert.equal(rows[0].skill.trainedLevel, 4)
 assert.deepEqual(rows[0].progress, { currentSp: 1500, levelStartSp: 1000, levelEndSp: 2000, percent: 50 })
+assert.equal(rows[0].remainingSp, 500)
 assert.equal(rows[0].finishMillis, Date.parse('2026-12-22T12:00:00.000Z'))
 assert.equal(rows[0].remainingMillis, 12 * 60 * 60 * 1000)
 assert.equal(snapshot.queue[0].queuePosition, 2)
@@ -24,12 +25,13 @@ assert.equal(snapshot.queue[0].queuePosition, 2)
 const unknownRow = buildCharacterQueueRows({ skills: [], queue: [{ queuePosition: 0, skillId: 9999, finishedLevel: 1, finishDate: 'not-a-date' }] })[0]
 assert.equal(unknownRow.skill, null)
 assert.equal(unknownRow.progress, null)
+assert.equal(unknownRow.remainingSp, null)
 assert.equal(unknownRow.finishMillis, null)
 assert.equal(unknownRow.remainingMillis, null)
 assert.deepEqual(summarizeCharacterQueueRows(rows), {
   count: 2,
   activeQueuePosition: 0,
-  queuedSp: 1500,
+  queuedSp: 600,
   nextFinishMillis: Date.parse('2026-12-22T12:00:00.000Z'),
   unknownSpRows: 0,
   unknownEtaRows: 0,

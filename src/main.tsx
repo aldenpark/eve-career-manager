@@ -68,7 +68,7 @@ type PendingSync = { characterId: string; requestId: string; popup: Window; clos
 type DateValue = string | { toDate: () => Date }
 type Character = { id: string; name: string; syncedAt?: DateValue; lastSyncAttemptAt?: DateValue; lastSyncStatus?: SyncStatus; skillCount?: number; totalSp?: number; queueCount?: number; queueStatus?: SnapshotStatus; queueScopeStatus?: ScopeStatus; attributesStatus?: SnapshotStatus; attributesScopeStatus?: ScopeStatus }
 type CharacterQueueEntry = { queuePosition: number; skillId: number | string; finishedLevel: number; startDate?: DateValue; finishDate?: DateValue; levelEndSp?: number; levelStartSp?: number; trainingStartSp?: number }
-type CharacterQueueRow = CharacterQueueEntry & { progress: { currentSp: number; levelStartSp: number; levelEndSp: number; percent: number } | null; finishMillis: number | null; remainingMillis: number | null }
+type CharacterQueueRow = CharacterQueueEntry & { progress: { currentSp: number; levelStartSp: number; levelEndSp: number; percent: number } | null; remainingSp: number | null; finishMillis: number | null; remainingMillis: number | null }
 type CharacterAttributes = { charisma?: number; intelligence?: number; memory?: number; perception?: number; willpower?: number; bonusRemaps?: number; accruedRemapCooldownDate?: string; lastRemapDate?: string }
 type CharacterSnapshot = {
   revision?: number
@@ -217,7 +217,8 @@ function formatSkillPoints(value?: number): string {
 
 function formatQueueProgress(entry: CharacterQueueRow): string {
   if (!entry.progress) return entry.levelEndSp == null ? 'Unknown' : `Target ${formatSkillPoints(entry.levelEndSp)} SP`
-  return `${Math.round(entry.progress.percent)}% · ${formatSkillPoints(entry.progress.currentSp)} / ${formatSkillPoints(entry.progress.levelEndSp)} SP`
+  const remaining = entry.remainingSp == null ? 'remaining SP unknown' : `${formatSkillPoints(entry.remainingSp)} SP remaining`
+  return `${Math.round(entry.progress.percent)}% · ${formatSkillPoints(entry.progress.currentSp)} / ${formatSkillPoints(entry.progress.levelEndSp)} SP · ${remaining}`
 }
 
 function getSkillLevels(snapshot: CharacterSnapshot | null, skillId: number): { active?: number; trained?: number } {
