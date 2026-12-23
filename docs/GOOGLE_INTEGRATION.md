@@ -18,7 +18,7 @@ The pure contract in `packages/domain/reference-sheet.mjs` is the boundary for t
 - Generated tabs are replaceable outputs. Editable tabs retain stable keys and must pass validation before a diff is published.
 - Character exports are outside this public reference contract; any private export needs a separate owner-approved schema and explicit Drive permissions.
 
-The remaining P8 work is Apps Script service wiring, private-folder selection, row-level Sheets validation/error reporting, and idempotent Docs/Sheets writes. Those require owner-session verification and are not performed by this PR.
+The Apps Script-compatible planning boundary is now in `apps/script/reference-sheets.js`; `prepareReferenceSheetExport_()` produces changed/skipped tab plans using the same schema rules before any service call. The remaining P8 work is Drive/Sheets service wiring, private-folder selection, row-level service error reporting, and actual idempotent Docs/Sheets writes. Those require owner-session verification and are not performed by this PR.
 
 ## Docs
 Create/update "EVE Online – Ship & Career Reference" in chosen Drive folder, with proposed tabs:

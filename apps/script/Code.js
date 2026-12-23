@@ -52,6 +52,12 @@ function doGet(event) {
     .setMimeType(ContentService.MimeType.TEXT);
 }
 
+// Called by the future private Drive/Sheets service adapter after the owner
+// selects a folder. It only prepares validated work; it performs no I/O.
+function prepareReferenceSheetExport_(desiredRowsByTab, currentRevisions) {
+  return buildReferenceSheetWritePlan_(desiredRowsByTab, currentRevisions);
+}
+
 function renderSyncResultPage_(success, details, requestId, characterId) {
   const status = success ? 'success' : 'failed';
   const heading = success ? 'EVE sync completed' : 'EVE sync failed';
