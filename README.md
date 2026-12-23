@@ -27,6 +27,7 @@ React + TypeScript + Vite, Firebase Hosting (classic Spark, not App Hosting), Fi
 - [Data model](docs/DATA_MODEL.md) — ownership, schemas, indexes
 - [Data sources](docs/DATA_SOURCES.md) — research ledger and extraction
 - [UI design](docs/UI_DESIGN.md) — agreed browser/dashboard wireframes and interactions
+- [Solo activity advisor](docs/SOLO_ACTIVITY_ADVISOR.md) — source-backed solo activity guides, readiness gates and standing plan
 - [Ship classification](docs/SHIP_CLASSIFICATION.md) — hierarchy and career mapping
 - [Bonus taxonomy](docs/BONUS_TAXONOMY.md) — deferred supplemental mapping; current encyclopedia uses direct SDE traits
 - [Calculation engine](docs/CALCULATION_ENGINE.md) — bonus, eligibility and skill plans

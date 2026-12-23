@@ -15,7 +15,9 @@ All EVE identifiers use source numeric IDs (or canonical decimal strings consist
 | Requirement | ownerTypeId + skillId | level, source, kind (hull/module/skill) |
 | Module | typeId | category/group, slot, charges, fitting attrs, restrictions, requirements, effects |
 | Source | sourceId | URL, publisher, retrievedAt, build/revision, classification, evidence locator, rights, completeness |
-| Career / Activity | careerId / activityId | name, official label, source, parent, description summary, requiresShip, evidence |
+| Career / Activity | careerId / activityId | name, official label, source, parent, description summary, requiresShip, solo profile, exposure, payout type, evidence |
+| Activity Gate | activityId + gateId | kind (standing/clone/subscription/skill/ship/fit/site/risk), target ID, comparison, threshold, source, status and explanation |
+| Activity Guide Section | activityId + sectionId | section kind (how-it-works/requirements/watch-outs/pros-cons/progression), source-labelled content, links, review status |
 | BonusCategory / BonusDefinition | bonusId | family, label, aliases, mechanics, units/direction, uses, caveats, links |
 | TraitBonusMap | traitId + bonusId | mapping method, confidence, review status, source |
 | ActivityCapability | activityId + bonusId/capabilityId | required/preferred/optional, explanation, site constraints |
@@ -32,6 +34,7 @@ Store compact SDE attribute values by numeric attribute ID and keep matching att
 - `owners/{uid}/fits/{fitId}`: personal fit, revision, modules, notes and provenance.
 - `owners/{uid}/plans/{planId}`: target, desired skills, assumptions, ordering, timestamps.
 - `owners/{uid}/syncRuns/{runId}`: redacted status, timings, count, endpoint class, error code, next retry; no raw credentials.
+- `owners/{uid}/characters/{id}/activityEvidence/{revision}`: optional standings, loyalty balances and PI colony summaries; route/scope status, retrievedAt, source compatibility date and nullable values. This is read-only evidence, not a payout ledger or a claim of activity success.
 - `owners/{uid}/favorites/{key}`: hull/activity/fit identifiers.
 Client can read own snapshots only, not edit ESI data; allowed personal writes validated by rules. Script privileged writer restricted by IAM and application allowlist. Avoid one-document-per-calculated-bonus; compute lazily. Choose shard bounds with Firestore 1 MiB document limit in mind; avoid indexed large arrays/notes as appropriate. Query by selected character; no global scans.
 

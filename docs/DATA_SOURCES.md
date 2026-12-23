@@ -1,6 +1,6 @@
 # Source verification and ingestion ledger
 
-Reviewed 2026-12-20 using official web documentation; the pinned SDE skill-plan and clone-grade tables were revalidated 2026-12-23. This is documentation research, not a live authenticated integration test. Recheck at implementation. Source links are authoritative starting points; EVE developer docs are collaborative third-party developer documentation on CCP's developer site. Do not copy lengthy descriptions or distribute assets without confirming rights.
+Reviewed 2026-12-20 and extended 2026-12-23 using official web documentation; the pinned SDE skill-plan, clone-grade and solo-activity evidence were revalidated 2026-12-23. This is documentation research, not a live authenticated integration test. Recheck at implementation. Source links are authoritative starting points; EVE developer docs are collaborative third-party developer documentation on CCP's developer site. Do not copy lengthy descriptions or distribute assets without confirming rights.
 
 | ID | Official source | Verified finding |
 |---|---|---|
@@ -15,6 +15,12 @@ Reviewed 2026-12-20 using official web documentation; the pinned SDE skill-plan 
 | E8 | [ESI overview](https://developers.eveonline.com/docs/services/esi/overview/) | API Explorer defines exact route/scopes; compatibility date mechanism documented. |
 | E9 | [EVE SSO](https://developers.eveonline.com/docs/services/sso/) | Registered redirect, authorization-code and PKCE flows, JWT JWKS validation, refresh tokens. |
 | E10 | [ESI rate limits](https://developers.eveonline.com/docs/services/esi/rate-limiting/) | Rolling limits, response headers, 429 Retry-After, legacy 420 error limits. |
+| E12 | [Standings support](https://support.eveonline.com/hc/en-us/articles/203217152-Standings) | Level 2–5 agents require minimum standings; level 4 is 5.0, and the support article documents the -2 access cutoff and standing skill effects. |
+| E13 | [Abyssal Deadspace support](https://support.eveonline.com/hc/en-us/articles/360000852629-Abyssal-Deadspace) | Filament/tier/weather entry, solo cruiser and cooperative frigate/destroyer variants, trace exposure, timer/loss conditions; no standing gate was identified in the reviewed source. |
+| E14 | [Factional Warfare support](https://support.eveonline.com/hc/en-us/articles/203209072-Factional-Warfare) | Individual militia enlistment requires chosen-faction standing not to be negative; warzone state controls LP reward context and opposing-faction PvP exposure. |
+| E15 | [Planetary Interaction support](https://support.eveonline.com/hc/en-us/articles/203269871-Planetary-Interaction) and [Alpha/Omega support](https://support.eveonline.com/hc/en-us/articles/213020969-Alpha-and-Omega-Clone) | PI uses colonies, extraction/processing and customs-office export; Omega is required for usable PI export, while Alpha cannot export from colonies. |
+| E16 | [Explorer Academy](https://www.eveonline.com/eve-academy/careers/explorer) and [Enforcer Academy](https://www.eveonline.com/eve-academy/careers/enforcer) | Official activity evidence for scanning, hacking, relic/data sites, wormholes, combat sites, escalations and missions; no standing gate was identified in the reviewed exploration/combat-site pages. |
+| E17 | [Industrialist Academy](https://www.eveonline.com/eve-academy/careers/industrialist) and [Soldier of Fortune Academy](https://www.eveonline.com/eve-academy/careers/soldier-of-fortune) | Official activity evidence for Planetary Industry, trade, production, mining, gas, Factional Warfare and solo/fleet combat; recommendations remain source-labelled and are not profitability rankings. |
 | G1 | [Firebase plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) | Spark without billing for eligible products; attaching billing upgrades project. |
 | G2 | [Hosting limits](https://firebase.google.com/docs/hosting/usage-quotas-pricing) | Storage/transfer limits; existing releases count. |
 | G3 | [Firestore limits](https://firebase.google.com/docs/firestore/quotas) | One free database/project; daily reads/writes/deletes and monthly egress; managed backup/TTL not free. |
@@ -78,6 +84,14 @@ The official Academy pages expose activity labels and career guidance, but also 
 Official pages: [Enforcer](https://www.eveonline.com/eve-academy/careers/enforcer), [Industrialist](https://www.eveonline.com/eve-academy/careers/industrialist), [Soldier of Fortune](https://www.eveonline.com/eve-academy/careers/soldier-of-fortune). Fit recommendations and community tutorial links are evidence, not automatically redistributable fitting payloads.
 
 Explorer source: [official Explorer page](https://www.eveonline.com/eve-academy/careers/explorer). AIR Career Program labels are tracked separately from Academy page activities; the official support page lists navigation, scanning, hacking, and Project Discovery for AIR, so those labels must not be silently merged with the Academy catalog.
+
+## Solo activity evidence snapshot
+
+The 2026-12-23 review added a source-labelled solo activity planning slice in [`SOLO_ACTIVITY_ADVISOR.md`](SOLO_ACTIVITY_ADVISOR.md). It covers Abyssal Deadspace, Factional Warfare, Planetary Industry, exploration, combat sites/escalations, Level 4 security missions, and solo wormhole operations.
+
+The official evidence supports a standing gate for Level 4 agent missions and individual Factional Warfare enlistment. The reviewed official sources did not identify a faction-standing gate for Abyssal Deadspace, exploration, combat sites/escalations, wormhole operations or Planetary Industry. The app must display those as `no standing gate identified in reviewed sources`, not as proof that no hidden or context-specific requirement can ever exist.
+
+The owner-provided list also contains community profitability ranges and ship recommendations. Those are useful discovery notes but are not official EVE mechanics, do not establish a best ship, and must not be imported as deterministic ranking data. A future profitability feature needs a separate market-price, loss-cost, success-rate, LP-conversion and source-rights methodology.
 
 P3.4 catalog checks now reject duplicate IDs, missing labels, unsupported career values, and non-HTTPS source URLs. Coverage is intentionally a verified seed, not a claim that it contains every Academy activity or fitting.
 

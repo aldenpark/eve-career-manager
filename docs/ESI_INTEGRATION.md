@@ -10,7 +10,7 @@ The routes and scopes below were checked against the current API Explorer/OpenAP
 | Queue | GET /characters/{character_id}/skillqueue/ | esi-skills.read_skillqueue.v1 |
 | Attributes | GET /characters/{character_id}/attributes/ | esi-skills.read_skills.v1 |
 | Implants | optional, deferred | separately verify |
-| Character assets, wallet, ship, location, standings | deferred | none requested in MVP |
+| Character assets, wallet, ship, location, standings | deferred | none requested in current MVP |
 
 Confirm route version, parameters, optional fields, scopes, cache headers, paging, error contracts before implementing. Preserve trained_skill_level, active_skill_level, skillpoints_in_skill and IDs if present; total/unallocated SP nullable as schema permits. Queue position, target level, SP fields, optional timestamps; UTC. Public name/corp/alliance if supported. No access to email, wallet, inventory, location or EVE login password. No game-state mutations.
 
@@ -63,3 +63,15 @@ If the Characters panel shows `Unavailable` for attributes or the skill queue, t
 ## Certified skill-plan source boundary
 
 The official [Skill Plans and How They Work](https://support.eveonline.com/hc/en-us/articles/4406388028178-Skill-Plans-and-How-They-Work) article identifies Certified Plans as plans designed by EVE Academy and names the Explorer, Enforcer, Industrialist and Soldier of Fortune career paths plus faction-specific plans. The pinned official [Static Data guide](https://developers.eveonline.com/docs/guides/staticdata/) release also exposes a `skillPlans` table, so the app imports its 40 source-labelled records and renders them read-only under D47. The official [ESI overview](https://developers.eveonline.com/docs/services/esi/overview/) describes authenticated character REST routes and scopes; no skill-plan route is documented in the reviewed ESI material. The app does not infer character eligibility from a plan, keeps private ESI active/trained comparisons separate, preserves personal plans separately, and leaves corporation plans unconnected.
+
+## Optional activity evidence
+
+The solo activity advisor is intentionally a separate, optional capability. The current skills consent must not silently grow. After the activity page and consent explanation are approved, the private Apps Script adapter may add these read-only routes, each with its own unavailable/denied/unknown state:
+
+| Evidence | Route | Scope | Use |
+|---|---|---|---|
+| NPC standings | `GET /characters/{character_id}/standings/` | `esi-characters.read_standings.v1` | Agent and Factional Warfare gates |
+| Loyalty points | `GET /characters/{character_id}/loyalty/points/` | `esi-characters.read_loyalty.v1` | LP balance context for FW and missions; not a payout estimate |
+| Planetary colonies | `GET /characters/{character_id}/planets/` and `GET /characters/{character_id}/planets/{planet_id}/` | `esi-planets.manage_planets.v1` | Existing PI colony/layout context |
+
+The route and scope contract must be rechecked in the [current ESI API Explorer](https://developers.eveonline.com/api-explorer), with a fixed compatibility date, cache headers/ETags, payload validation and a synthetic fixture before any scope is added to the EVE application. No wallet, market, asset, location or write scope is part of this slice. See [`SOLO_ACTIVITY_ADVISOR.md`](SOLO_ACTIVITY_ADVISOR.md) for the standing and profitability boundaries.
