@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { evaluateFitEligibility } from '../packages/domain/fit-eligibility.mjs'
 import { normalizeFitSelection, resolveFitModules, updateFitSelection } from '../packages/domain/fit-workbench.mjs'
+import { normalizeFitLibrary, removeSavedFit, upsertSavedFit } from '../packages/domain/fit-library.mjs'
 import { parseEftFit } from '../packages/domain/eft-fit.mjs'
 import { parseModuleFilterState, serializeModuleFilterState } from '../packages/domain/module-filter-state.mjs'
 import { moduleSlotType } from '../packages/domain/fit-structure.mjs'
@@ -23,8 +24,23 @@ type ModuleRecord = {
 type ModuleCatalog = { coverage: string; sdeRelease: string; modules: ModuleRecord[] }
 type CharacterSnapshot = { skillsStatus?: 'available' | 'unavailable' | 'denied-scope' | 'error' | 'unknown'; skills?: CharacterSkillLevel[] }
 type FitShip = { typeId: number; name: string; faction: string; group: string; techLevel: number | null; prerequisites: ShipPrerequisite[]; fitting: { cpuOutput: number | null; powergridOutput: number | null; calibration: number | null; highSlots: number | null; mediumSlots: number | null; lowSlots: number | null; rigSlots: number | null; turretHardpoints: number | null; launcherHardpoints: number | null } }
+type SavedFit = { id: string; name: string; shipTypeId: number; selection: Array<{ typeId: number; quantity: number }>; createdAt: string | null }
 
 const fitShips = shipCatalog.ships as FitShip[]
+const fitLibraryStorageKey = 'eve-career-manager.fit-library.v1'
+
+function readSavedFits(): SavedFit[] {
+  if (typeof localStorage === 'undefined') return []
+  try {
+    return normalizeFitLibrary(JSON.parse(localStorage.getItem(fitLibraryStorageKey) ?? 'null')) as SavedFit[]
+  } catch {
+    return []
+  }
+}
+
+function writeSavedFits(fits: SavedFit[]) {
+  if (typeof localStorage !== 'undefined') localStorage.setItem(fitLibraryStorageKey, JSON.stringify(fits))
+}
 
 function formatValue(value: number | null): string {
   return value == null ? 'Unknown' : Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, '')
@@ -72,6 +88,9 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
   const [fitSelection, setFitSelection] = useState<Array<{ typeId: number; quantity: number }>>([])
   const [fitImportText, setFitImportText] = useState('')
   const [fitImportMessage, setFitImportMessage] = useState('')
+  const [fitName, setFitName] = useState('')
+  const [savedFitId, setSavedFitId] = useState('')
+  const [savedFits, setSavedFits] = useState<SavedFit[]>(readSavedFits)
 
   useEffect(() => {
     let cancelled = false
@@ -126,6 +145,7 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
     const unresolved = parsed.modules.filter((entry) => !modulesByName.has(normalizedCatalogName(entry.name))).map((entry) => entry.name)
     const ship = parsed.shipName ? fitShips.find((candidate) => normalizedCatalogName(candidate.name) === normalizedCatalogName(parsed.shipName ?? '')) : null
     if (ship) setFitShipId(String(ship.typeId))
+    if (parsed.fitName) setFitName(parsed.fitName)
     setFitSelection(normalizeFitSelection(selected))
     const details = [`Imported ${selected.length}/${parsed.modules.length} module rows`]
     if (ship) details.push(`hull: ${ship.name}`)
@@ -133,6 +153,34 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
     if (unresolved.length > 0) details.push(`unresolved: ${[...new Set(unresolved)].join(', ')}`)
     if (parsed.warnings.length > 0) details.push(`warnings: ${parsed.warnings.join(' · ')}`)
     setFitImportMessage(details.join(' · '))
+  }
+
+  function saveCurrentFit() {
+    if (!fitShip || !fitName.trim()) return
+    const fit = { id: `fit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name: fitName, shipTypeId: fitShip.typeId, selection: fitSelection, createdAt: new Date().toISOString() }
+    const next = upsertSavedFit(savedFits, fit) as SavedFit[]
+    setSavedFits(next)
+    writeSavedFits(next)
+    setSavedFitId(fit.id)
+    setFitImportMessage(`Saved browser-local fit: ${fitName.trim()}`)
+  }
+
+  function loadSavedFit() {
+    const fit = savedFits.find((entry) => entry.id === savedFitId)
+    if (!fit) return
+    setFitShipId(String(fit.shipTypeId))
+    setFitName(fit.name)
+    setFitSelection(normalizeFitSelection(fit.selection))
+    setFitImportMessage(`Loaded browser-local fit: ${fit.name}`)
+  }
+
+  function deleteSavedFit() {
+    if (!savedFitId) return
+    const next = removeSavedFit(savedFits, savedFitId) as SavedFit[]
+    setSavedFits(next)
+    writeSavedFits(next)
+    setSavedFitId('')
+    setFitImportMessage('Deleted browser-local fit')
   }
 
   return <section className="panel module-browser" aria-label="Module browser">
@@ -144,6 +192,7 @@ export function ModuleBrowser({ snapshot }: { snapshot: CharacterSnapshot | null
       <section className="fit-workbench" aria-label="Read-only fit workbench">
         <div className="section-heading"><div><p className="eyebrow">BROWSER-LOCAL FIT EVIDENCE</p><h3>Fit workbench</h3></div><span className="source-pill">No fit writes</span></div>
         <p className="source-note">Choose a hull and add public SDE modules to inspect slot, resource and direct skill evidence. This is a read-only browser-local fit; unknown data stays unknown and no clone, legal restriction, charge, drone, mode or Dogma result is inferred.</p>
+        <div className="fit-library" aria-label="Browser-local fit library"><label>Fit name<input value={fitName} onChange={(event) => setFitName(event.target.value)} placeholder="e.g. Exploration" maxLength={80} /></label><button type="button" className="character-action secondary" disabled={!fitShip || !fitName.trim()} onClick={saveCurrentFit}>Save local fit</button><label>Saved local fits<select value={savedFitId} onChange={(event) => setSavedFitId(event.target.value)}><option value="">Choose a saved fit…</option>{savedFits.map((fit) => <option value={fit.id} key={fit.id}>{fit.name}</option>)}</select></label><button type="button" className="character-action secondary" disabled={!savedFitId} onClick={loadSavedFit}>Load</button><button type="button" className="text-button" disabled={!savedFitId} onClick={deleteSavedFit}>Delete</button></div>
         <div className="fit-import"><label>Paste EFT-style fit text<textarea value={fitImportText} onChange={(event) => setFitImportText(event.target.value)} placeholder="[Heron, Exploration]\nCore Probe Launcher I" rows={5} /></label><button type="button" className="character-action secondary" disabled={!catalog || !fitImportText.trim()} onClick={importFitText}>Import into local fit</button>{fitImportMessage && <p className="source-note">{fitImportMessage}</p>}</div>
         <label>Ship hull (SDE)<select value={fitShipId} onChange={(event) => setFitShipId(event.target.value)}><option value="">Choose a hull…</option>{fitShips.map((ship) => <option value={ship.typeId} key={ship.typeId}>{ship.name} · {ship.faction} · {ship.group} · Tech {ship.techLevel ?? 'Unknown'}</option>)}</select></label>
         {fitShip && fitEligibility && hullEligibility ? <>
