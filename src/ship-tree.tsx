@@ -42,6 +42,23 @@ function eligibilityLabel(status: string): string {
   return status === 'eligible' ? 'Can fly' : status === 'ineligible' ? 'Missing skills' : 'Unknown'
 }
 
+function treeSkillLevels(snapshot: TreeSnapshot | null, skillId: number): { active?: number; trained?: number } {
+  if (!snapshot?.skills) return {}
+  const skill = snapshot.skills.find((entry) => Number(entry.skillId) === skillId)
+  if (!skill) return snapshot.skillsStatus === 'available' ? { active: 0, trained: 0 } : {}
+  return { active: skill.activeLevel, trained: skill.trainedLevel }
+}
+
+function hullRequirementState(requirement: ShipPrerequisite, snapshot: TreeSnapshot | null): 'met' | 'missing' | 'unknown' {
+  const active = treeSkillLevels(snapshot, requirement.skillId).active
+  if (snapshot?.skillsStatus !== 'available' || active == null) return 'unknown'
+  return active >= requirement.level ? 'met' : 'missing'
+}
+
+function treeSkillLevel(level?: number): string {
+  return level == null ? 'Unknown' : `${level}/5`
+}
+
 function eveImageUrl(category: 'types' | 'corporations', id: number, variation: 'render' | 'logo', size: number): string {
   return `https://images.evetech.net/${category}/${id}/${variation}?size=${size}`
 }
@@ -75,7 +92,7 @@ function groupReadiness(group: ShipTreeGroup | undefined, factionId: number, sna
   if (skills.length === 0 || snapshot?.skillsStatus !== 'available') return { status: 'unknown', completed: 0, required: skills.length, label: skills.length === 0 ? 'No SDE gate listed' : 'Character skills unavailable' }
   const levels = new Map((snapshot.skills ?? []).map((skill) => [Number(skill.skillId), skill.trainedLevel]))
   const completed = skills.filter((skill) => (levels.get(skill.skillId) ?? 0) >= skill.level).length
-  return { status: completed === skills.length ? 'eligible' : 'ineligible', completed, required: skills.length, label: `${completed}/${skills.length} group skills met` }
+  return { status: completed === skills.length ? 'eligible' : 'ineligible', completed, required: skills.length, label: `${completed}/${skills.length} Ship Tree gate skills met` }
 }
 
 function mapPath(edge: LayoutEdge): string {
@@ -141,6 +158,19 @@ function GroupMapNode({ node, group, groupShips, factionId, snapshot, selectedSh
       return <ShipMapNode key={ship.typeId} ship={ship} x={x} y={y} snapshot={snapshot} selected={selectedShipId === ship.typeId} onSelect={() => onOpenShip(ship.typeId)} />
     })}
   </g>
+}
+
+function HullSkillRequirements({ ship, snapshot }: { ship: TreeShip; snapshot: TreeSnapshot | null }) {
+  return <section className="tree-selection-skills" aria-label="Hull skill requirements">
+    <div className="tree-selection-skills-heading"><strong>Hull skill requirements</strong><span>Direct SDE requirements</span></div>
+    {ship.prerequisites.length === 0 ? <p>No direct hull skill requirements are present in this SDE record.</p> : <div className="tree-selection-skill-list">{ship.prerequisites.map((requirement) => {
+      const levels = treeSkillLevels(snapshot, requirement.skillId)
+      const state = hullRequirementState(requirement, snapshot)
+      const status = state === 'met' ? 'Requirement met' : state === 'missing' ? 'Missing' : 'Skill data unavailable'
+      return <div className={'tree-selection-skill ' + state} key={requirement.skillId}><div><strong>{requirement.skillName}</strong><small>Required {requirement.level}/5 · Active {treeSkillLevel(levels.active)} · Trained {treeSkillLevel(levels.trained)}</small></div><em>{status}</em></div>
+    })}</div>}
+    <small className="tree-selection-skills-note">The group bar above shows Ship Tree gate progress. It is not used as this hull's skill requirement list.</small>
+  </section>
 }
 
 export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | null; onOpenShip: (shipId: number) => void }) {
@@ -226,9 +256,9 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
             <g className="eve-isis-nodes">{layout.nodes.map((node, index) => node.groupId != null ? <GroupMapNode key={`${node.groupId}-${index}`} node={node} group={treeGroupsById.get(node.groupId)} groupShips={factionShipsByGroup.get(node.groupId) ?? []} factionId={faction.factionId} snapshot={snapshot} selectedShipId={selectedShipId} onOpenShip={(shipId) => { setSelectedShipId(shipId); onOpenShip(shipId) }} /> : node.factionId != null ? <FactionMapNode key={`${node.factionId}-${index}`} faction={shipTreeFactions.find((entry) => entry.factionId === node.factionId)} x={node.x} y={node.y} /> : null)}</g>
           </svg>
         </div>
-        <div className="eve-tree-legend"><span><i className="legend-dot can-fly" />Can fly</span><span><i className="legend-dot missing-skills" />Missing skills</span><span><i className="legend-dot unknown" />Eligibility unknown</span><span><i className="legend-tech tech-1" />Tech I</span><span><i className="legend-tech tech-2" />Tech II</span><span><i className="legend-tech tech-3" />Tech III</span><span>Group bars = SDE gate progress</span></div>
+        <div className="eve-tree-legend"><span><i className="legend-dot can-fly" />Can fly</span><span><i className="legend-dot missing-skills" />Missing skills</span><span><i className="legend-dot unknown" />Eligibility unknown</span><span><i className="legend-tech tech-1" />Tech I</span><span><i className="legend-tech tech-2" />Tech II</span><span><i className="legend-tech tech-3" />Tech III</span><span>Group bars = Ship Tree gate progress</span></div>
         {unplacedShips.length > 0 && <details className="eve-tree-unplaced"><summary>{unplacedShips.length} hull{unplacedShips.length === 1 ? '' : 's'} not placed by the community ISIS layout</summary><div>{unplacedShips.map((ship) => <button type="button" key={ship.typeId} onClick={() => { setSelectedShipId(ship.typeId); onOpenShip(ship.typeId) }}>{ship.name}</button>)}</div></details>}
-        {selectedShip && <aside className="tree-selection"><div><p className="eyebrow">SELECTED HULL</p><h3>{selectedShip.name}</h3><p>{selectedShip.faction} · {selectedShip.shipTreeGroup ?? selectedShip.group} · Tech {formatTechLevel(selectedShip.techLevel)}</p></div><button type="button" onClick={() => onOpenShip(selectedShip.typeId)}>Open ship details</button></aside>}
+        {selectedShip && <aside className="tree-selection"><div><p className="eyebrow">SELECTED HULL</p><h3>{selectedShip.name}</h3><p>{selectedShip.faction} · {selectedShip.shipTreeGroup ?? selectedShip.group} · Tech {formatTechLevel(selectedShip.techLevel)}</p></div><button type="button" onClick={() => onOpenShip(selectedShip.typeId)}>Open ship details</button><HullSkillRequirements ship={selectedShip} snapshot={snapshot} /></aside>}
       </div>
     </div>
   </section>
