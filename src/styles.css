@@ -607,3 +607,45 @@ td strong { color: #edf3f9; display: block; }
 @media (max-width: 650px) { .eve-tree-main { padding: .7rem; } .eve-tree-canvas { margin-left: -.1rem; margin-right: -.1rem; min-height: 28rem; padding: .65rem; } .eve-tree-node-list { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 500px) { .eve-tree-controls { align-items: stretch; flex-direction: column; } .eve-tree-controls label { flex-basis: auto; } }
 @media (max-width: 650px) { .eve-tree-filters { grid-template-columns: 1fr; } .eve-tree-filter-actions, .bonus-filter-actions { align-items: start; flex-direction: column; gap: .45rem; } .bonus-filter-actions .text-button { margin-left: 0; } }
+.eve-tree-faction-logo { align-items: center; background: #132332; border: 1px solid #496378; border-radius: .2rem; color: #b9d6e7; display: flex; font-size: .55rem; font-weight: 800; height: 2.35rem; justify-content: center; overflow: hidden; position: relative; width: 2.35rem; }
+.eve-tree-faction-logo img { height: 100%; object-fit: contain; position: absolute; width: 100%; z-index: 1; }
+.eve-tree-map-toolbar { align-items: center; color: #7e9aad; display: flex; font-size: .68rem; justify-content: space-between; margin-top: .75rem; }
+.eve-tree-map-toolbar div { display: inline-flex; gap: .3rem; }
+.eve-tree-map-toolbar button { background: #122333; border: 1px solid #3a6175; border-radius: .2rem; color: #c4dce7; min-width: 2.15rem; padding: .28rem .45rem; }
+.eve-tree-map-toolbar button:hover { background: #1e4053; border-color: #72c1df; }
+.eve-tree-canvas { background-color: #071018; background-image: linear-gradient(rgba(78, 122, 145, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(78, 122, 145, .07) 1px, transparent 1px), radial-gradient(circle at 50% 50%, rgba(43, 102, 128, .14), transparent 58%); background-size: 1.25rem 1.25rem, 1.25rem 1.25rem, auto; border: 1px solid #263f51; border-radius: .4rem; margin-top: .45rem; min-height: 42rem; overflow: auto; padding: 1rem; }
+.eve-isis-map { display: block; max-width: none; }
+.eve-isis-links path { fill: none; stroke: #3f7188; stroke-linecap: square; stroke-width: 2; }
+.eve-isis-group-core { fill: #102331; stroke: #527e91; stroke-width: 2; }
+.eve-isis-group.eligible .eve-isis-group-core { fill: #173348; stroke: #8bc8df; }
+.eve-isis-group.ineligible .eve-isis-group-core { stroke: #a37d58; }
+.eve-isis-group-glyph { fill: #9bc8d9; font-size: 13px; font-weight: 800; }
+.eve-isis-group-label { fill: #91adbc; font-size: 10px; font-weight: 700; }
+.eve-isis-group-bar-bg { fill: #0b151e; stroke: #315366; stroke-width: 1; }
+.eve-isis-group-bar { fill: #1b2d3a; }
+.eve-isis-group-bar.eligible { fill: #61b9d2; }
+.eve-isis-group-bar.ineligible { fill: #b47b4d; }
+.eve-isis-group-bar.unknown { fill: #647583; }
+.eve-isis-ship { cursor: pointer; outline: none; }
+.eve-isis-ship-frame { fill: #101e2a; stroke: #3e6273; stroke-width: 1.5; }
+.eve-isis-ship:hover .eve-isis-ship-frame, .eve-isis-ship:focus .eve-isis-ship-frame, .eve-isis-ship.selected .eve-isis-ship-frame { fill: #1a3b4d; stroke: #7ec9e7; stroke-width: 2; }
+.eve-isis-ship-fallback { fill: #6f9aad; font-size: 12px; font-weight: 800; }
+.eve-isis-ship image { pointer-events: none; }
+.eve-isis-tech { stroke: #0a1118; stroke-width: .8; }
+.eve-isis-tech.tech-1 { fill: #58abc1; }
+.eve-isis-tech.tech-2 { fill: #729ed0; }
+.eve-isis-tech.tech-3 { fill: #d3a44f; }
+.eve-isis-tech.tech-unknown { fill: #657681; }
+.eve-isis-tech-label { fill: #08131a; font-size: 8px; font-weight: 900; }
+.eve-isis-ship-label { fill: #b5cbd5; font-size: 9px; pointer-events: none; }
+.eve-isis-ship-status { fill: #8294a0; }
+.eve-isis-ship-status.eligible { fill: #52cf91; }
+.eve-isis-ship-status.ineligible { fill: #d3a46e; }
+.eve-isis-linked-faction rect { fill: #111f2b; stroke: #486b7b; stroke-width: 1.5; }
+.eve-isis-linked-faction image { pointer-events: none; }
+.eve-isis-faction-fallback { fill: #89b8ca; font-size: 10px; font-weight: 800; }
+.eve-tree-unplaced { border: 1px solid #2d4a5b; border-radius: .35rem; color: #9fb3bf; font-size: .72rem; margin-top: .75rem; padding: .55rem .7rem; }
+.eve-tree-unplaced summary { cursor: pointer; }
+.eve-tree-unplaced div { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+.eve-tree-unplaced button { background: #142636; border: 1px solid #345568; border-radius: .2rem; color: #c1d5de; padding: .3rem .45rem; }
+@media (max-width: 650px) { .eve-tree-map-toolbar { align-items: start; flex-direction: column; gap: .45rem; } .eve-tree-canvas { min-height: 30rem; } }
