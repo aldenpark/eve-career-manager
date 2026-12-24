@@ -13,12 +13,12 @@ import { toggleShipComparisonSelection } from '../packages/domain/ship-compariso
 import { parseShipComparisonState, serializeShipComparisonState } from '../packages/domain/ship-comparison-state.mjs'
 import { projectShipBonus } from '../packages/domain/ship-bonus-projection.mjs'
 import { parseShipFilterState, serializeShipFilterState } from '../packages/domain/ship-filter-state.mjs'
-import { parseShipTreeState, serializeShipTreeState } from '../packages/domain/ship-tree-state.mjs'
 import { buildSkillReadiness } from '../packages/domain/skill-readiness.mjs'
 import { allShipTraits, buildSdeBonusRecords, getShipCharacteristicOptions, getShipCharacteristicValue, getShipFilterOptions, shipCharacteristicSpecs, shipHasCharacteristic, shipMatchesFilters } from '../packages/domain/ship-catalog'
 import { ModuleBrowser } from './module-browser'
 import { SkillsWorkspace } from './skills-workspace'
 import { ActivityBrowser } from './activity-browser'
+import { ShipTree as EveStyleShipTree } from './ship-tree'
 import './styles.css'
 import shipCatalog from '../data/generated/ship-catalog.json'
 import shipActivityCatalog from '../data/curated/ship-activity-guidance.json'
@@ -30,9 +30,6 @@ type SkillBonus = { skillId: number; skillName: string; bonuses: ShipBonus[] }
 type CommunityRoleEvidence = { role: string; sourceId: string; text: string }
 type ShipEffect = { effectId: number; isDefault: boolean }
 type ShipFitting = { powergridOutput: number | null; cpuOutput: number | null; calibration: number | null; highSlots: number | null; mediumSlots: number | null; lowSlots: number | null; rigSlots: number | null; turretHardpoints: number | null; launcherHardpoints: number | null; droneCapacity: number | null; droneBandwidth: number | null }
-type ShipTreeElement = { position: number; elementId: number; name: string }
-type ShipTreeFaction = { factionId: number; name: string; description: string; icon?: string; elements: ShipTreeElement[] }
-type ShipTreeGroup = { id: number; name: string; description: string; elements: ShipTreeElement[] }
 type ShipActivityCatalogEntry = { id: string; label: string; career: string }
 type ShipActivityRecord = { typeId: number; activityStatus: 'curated' | 'unknown'; activities: Array<{ activityId: string }> }
 type DogmaAttributeDefinition = { attributeId: number; displayName: string; unitDisplayName?: string | null }
@@ -108,8 +105,6 @@ const communityRoleSource = shipCatalog.communityRoleSource
 const sdeBonusRecords = buildSdeBonusRecords(ships)
 const characteristicOptions = getShipCharacteristicOptions(ships)
 const shipsByName = new Map(ships.map((ship) => [ship.name, ship]))
-const shipTreeFactions = shipCatalog.shipTreeFactions as ShipTreeFaction[]
-const shipTreeGroups = shipCatalog.shipTreeGroups as ShipTreeGroup[]
 const dogmaAttributeDefinitions = new Map((shipCatalog.dogmaAttributes as DogmaAttributeDefinition[]).map((attribute) => [String(attribute.attributeId), attribute]))
 const fittingFields: Array<{ key: keyof ShipFitting; label: string }> = [
   { key: 'powergridOutput', label: 'Powergrid Output' },
@@ -516,52 +511,6 @@ function ShipBrowser({ snapshot, initialShipId }: { snapshot: CharacterSnapshot 
   </section>
 }
 
-function ShipTree({ snapshot, onOpenShip }: { snapshot: CharacterSnapshot | null; onOpenShip: (shipId: number) => void }) {
-  const [initialTreeState] = useState(() => parseShipTreeState(window.location.search))
-  const [factionId, setFactionId] = useState(() => {
-    const requestedFactionId = Number(initialTreeState.factionId)
-    return shipTreeFactions.some((entry) => entry.factionId === requestedFactionId) ? requestedFactionId : (shipTreeFactions[0]?.factionId ?? 0)
-  })
-  const [selectedShipId, setSelectedShipId] = useState<number | null>(null)
-  const [search, setSearch] = useState('')
-
-  useEffect(() => {
-    // Only the public SDE faction choice is shareable; character eligibility
-    // remains in the private snapshot and is never written to the URL.
-    const url = new URL(window.location.href)
-    url.searchParams.delete('treeFaction')
-    for (const [key, value] of serializeShipTreeState({ factionId: factionId > 0 ? String(factionId) : '' })) url.searchParams.set(key, value)
-    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
-  }, [factionId])
-
-  const faction = shipTreeFactions.find((entry) => entry.factionId === factionId) ?? shipTreeFactions[0]
-  const factionShips = ships.filter((ship) => ship.factionId === faction?.factionId)
-  const normalizedSearch = search.trim().toLocaleLowerCase()
-  const filteredFactionShips = factionShips.filter((ship) => !normalizedSearch || ship.name.toLocaleLowerCase().includes(normalizedSearch) || ship.group.toLocaleLowerCase().includes(normalizedSearch) || (ship.shipTreeGroup ?? '').toLocaleLowerCase().includes(normalizedSearch))
-  const groupedShips = new Map<number | null, Ship[]>()
-  filteredFactionShips.forEach((ship) => groupedShips.set(ship.shipTreeGroupId, [...(groupedShips.get(ship.shipTreeGroupId) ?? []), ship]))
-  const groups = [...groupedShips.entries()].sort((left, right) => {
-    const leftIndex = left[0] == null ? Number.MAX_SAFE_INTEGER : shipTreeGroups.findIndex((group) => group.id === left[0])
-    const rightIndex = right[0] == null ? Number.MAX_SAFE_INTEGER : shipTreeGroups.findIndex((group) => group.id === right[0])
-    return (leftIndex < 0 ? Number.MAX_SAFE_INTEGER : leftIndex) - (rightIndex < 0 ? Number.MAX_SAFE_INTEGER : rightIndex)
-  })
-  const selectedShip = ships.find((ship) => ship.typeId === selectedShipId)
-  const selectedGroup = selectedShip?.shipTreeGroupId == null ? undefined : shipTreeGroups.find((group) => group.id === selectedShip.shipTreeGroupId)
-  const selectedEligibility = selectedShip ? evaluateShipEligibility(selectedShip.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available') : null
-  const selectFaction = (nextFactionId: number) => { setFactionId(nextFactionId); setSelectedShipId(null); setSearch('') }
-
-  return <section className="panel ship-tree" aria-label="Ship Tree">
-    <div className="section-heading"><div><p className="eyebrow">OFFICIAL SDE SHIP TREE DATA</p><h2>Ship Tree</h2></div><span className="source-pill">{shipTreeFactions.length} faction layouts · {shipTreeGroups.length} classes</span></div>
-    <div className="tree-faction-tabs" aria-label="Ship Tree factions">{shipTreeFactions.map((entry) => <button type="button" className={'tree-faction-tab ' + (entry.factionId === faction?.factionId ? 'selected' : '')} aria-pressed={entry.factionId === faction?.factionId} key={entry.factionId} onClick={() => selectFaction(entry.factionId)}><span className="tree-faction-emblem" aria-hidden="true">{entry.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}</span><strong>{entry.name.replace(' Empire', '')}</strong><small>{ships.filter((ship) => ship.factionId === entry.factionId).length} hulls</small></button>)}</div>
-    <div className="tree-toolbar"><label>Faction (SDE)<select value={String(faction?.factionId ?? '')} onChange={(event) => selectFaction(Number(event.target.value))}>{shipTreeFactions.map((entry) => <option value={entry.factionId} key={entry.factionId}>{entry.name} ({ships.filter((ship) => ship.factionId === entry.factionId).length})</option>)}</select></label><label>Find a hull or class<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Hecate, frigate, logistics…" /></label><div><span className="tree-toolbar-label">Faction characteristics</span><div className="tree-elements">{[...(faction?.elements ?? [])].sort((left, right) => left.position - right.position).map((element) => <span className="filter-chip" key={element.elementId}>{element.name}</span>)}</div></div></div>
-    <p className="source-note">{faction?.description || 'No SDE faction description is available.'} Select any hull node to inspect it without leaving the tree. The map uses published SDE Ship Tree classes and faction joins; CCP does not publish the complete proprietary in-game branch/order graph in the SDE, so this is an SDE-backed visual tree rather than an exact recreation.</p>
-    <div className="tree-workspace">
-      <div className="tree-map" aria-label={`${faction?.name ?? 'Faction'} ship classes`}><div className="tree-map-label"><span>SHIP TREE MAP</span><strong>{filteredFactionShips.length} of {factionShips.length} hulls</strong></div>{groups.map(([groupId, groupShips]) => { const group = groupId == null ? undefined : shipTreeGroups.find((entry) => entry.id === groupId); return <section className="tree-lane" key={String(groupId)}><div className="tree-lane-heading"><div><h3>{group?.name ?? 'Unassigned in SDE'}</h3><span>{group?.elements.map((element) => element.name).join(' · ') || 'No Ship Tree class join'}</span></div><b>{groupShips.length}</b></div><div className="tree-node-grid">{[...groupShips].sort((left, right) => (left.techLevel ?? 99) - (right.techLevel ?? 99) || left.name.localeCompare(right.name)).map((ship) => { const eligibility = evaluateShipEligibility(ship.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available'); return <button className={'tree-node ' + (selectedShipId === ship.typeId ? 'selected' : '')} aria-pressed={selectedShipId === ship.typeId} type="button" key={ship.typeId} onClick={() => setSelectedShipId(ship.typeId)}><span className="tree-node-tech">Tech {formatTechLevel(ship.techLevel)}</span><strong>{ship.name}</strong><span>{ship.group}</span><small>{allShipTraits(ship).slice(0, 2).map((trait) => formatTrait(trait)).join(' · ') || 'No SDE trait records'}</small><em className={eligibility.status}>{eligibility.status === 'eligible' ? 'Can fly' : eligibility.status === 'ineligible' ? 'Missing skills' : 'Eligibility unknown'}</em></button> })}</div></section> })}{groups.length === 0 && <p className="empty-state">No SDE hulls match this search.</p>}</div>
-      <aside className="tree-inspector" aria-live="polite">{selectedShip && selectedEligibility ? <><div className="tree-inspector-heading"><div><p className="eyebrow">SELECTED HULL · SDE {selectedShip.typeId}</p><h3>{selectedShip.name}</h3><p>{selectedShip.faction} · {selectedShip.shipTreeGroup ?? selectedShip.group} · Tech {formatTechLevel(selectedShip.techLevel)}</p></div><button type="button" className="text-button" aria-label="Clear selected hull" onClick={() => setSelectedShipId(null)}>Clear</button></div><span className={'status ' + selectedEligibility.status}>{selectedEligibility.status === 'eligible' ? 'Can fly' : selectedEligibility.status === 'ineligible' ? `Missing ${selectedEligibility.missing.length} skill${selectedEligibility.missing.length === 1 ? '' : 's'}` : 'Eligibility unknown'}</span><div className="tree-inspector-facts"><div><span>Ship Tree class</span><strong>{selectedShip.shipTreeGroup ?? 'Unassigned in SDE'}</strong></div><div><span>Inventory group</span><strong>{selectedShip.group}</strong></div><div><span>Community roles</span><strong>{selectedShip.communityRoles.length > 0 ? selectedShip.communityRoles.join(' · ') : 'Unknown'}</strong></div></div><section><h4>Class profile</h4><p>{selectedGroup?.description ?? 'No SDE class description is available.'}</p></section><section><h4>Ship characteristics</h4><div className="tree-elements">{(selectedGroup?.elements ?? []).map((element) => <span className="filter-chip" key={element.elementId}>{element.name}</span>)}</div></section><section><h4>Role bonuses</h4><ul>{allShipTraits(selectedShip).slice(0, 4).map((trait, index) => <li key={`${trait.kind}-${trait.text}-${index}`}>{formatTrait(trait)}</li>)}{allShipTraits(selectedShip).length === 0 && <li>No SDE trait records</li>}</ul></section><button type="button" className="tree-inspector-open" onClick={() => onOpenShip(selectedShip.typeId)}>Open full ship details</button></> : <div className="tree-inspector-empty"><span className="tree-inspector-crosshair" aria-hidden="true">＋</span><h3>Select a hull</h3><p>Click any ship node to see its hierarchy, characteristics, role bonuses and character flight status here.</p></div>}</aside>
-    </div>
-  </section>
-}
-
 async function readOwnerCharacters() {
   // Firebase Auth protects this owner-scoped read. EVE credentials never enter
   // the browser; the private Apps Script deployment writes these documents.
@@ -705,7 +654,7 @@ function App() {
 
   const navigation: Array<{ id: View; label: string; icon: string }> = [{ id: 'ships', label: 'Ship Browser', icon: '▤' }, { id: 'tree', label: 'Ship Tree', icon: '⌘' }, { id: 'bonuses', label: 'Ship Bonuses', icon: '◈' }, { id: 'fittings', label: 'Fittings', icon: '⌁' }, { id: 'activities', label: 'Careers & Activities', icon: '◇' }]
   const pageTitle = view === 'ships' ? 'Ship browser' : view === 'tree' ? 'Ship Tree' : view === 'bonuses' ? 'Ship bonus encyclopedia' : view === 'characters' ? 'Characters' : view === 'skills' ? 'Skill Planner' : view === 'fittings' ? 'Module catalogue' : 'Careers & Activities'
-  return <div className="app-shell"><aside className="sidebar"><div className="brand"><span className="brand-mark">◉</span><span>EVE Career Manager</span></div><nav aria-label="Main navigation"><button type="button" className="nav-item" onClick={() => changeView('ships')}><span>⌂</span>Dashboard</button><button type="button" className={'nav-item ' + (view === 'characters' ? 'active' : '')} onClick={() => { changeView('characters'); openCharacterModal() }}><span>♙</span>Characters</button><p className="nav-label">CAREERS</p>{careerLabels.map((entry) => <button type="button" className="nav-item" key={entry} onClick={() => changeView('activities')}><span>·</span>{entry}</button>)}<p className="nav-label">REFERENCE</p>{navigation.map((entry) => <button type="button" className={'nav-item ' + (view === entry.id ? 'active' : '')} key={entry.id} onClick={() => changeView(entry.id)}><span>{entry.icon}</span>{entry.label}</button>)}</nav><div className="sidebar-foot"><span className="online-dot" />Classic Firebase Hosting · Spark</div></aside><div className="workspace"><header className="topbar"><div><p className="eyebrow">PERSONAL EVE REFERENCE</p><h1>{pageTitle}</h1></div><button className="character-button" type="button" aria-label={character ? `Open character sync for ${character.name}` : 'Open character sync'} onClick={openCharacterModal}><span className="account-mark">♙</span><span>{connecting ? 'Connecting…' : character?.name ?? 'Characters'}</span><span>⌄</span></button></header>{connectionError && <p className="connection-error">{connectionError}</p>}{view === 'ships' ? <ShipBrowser snapshot={snapshot} initialShipId={requestedShipId} /> : view === 'tree' ? <ShipTree snapshot={snapshot} onOpenShip={openShip} /> : view === 'bonuses' ? <BonusEncyclopedia /> : view === 'characters' ? <CharacterPanel characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} onSelect={selectCharacter} /> : view === 'skills' ? <SkillsWorkspace character={character} snapshot={snapshot} /> : view === 'fittings' ? <ModuleBrowser snapshot={snapshot} /> : <ActivityBrowser onOpenShip={openShip} onChangeView={changeView} />}</div>{characterModalOpen && <CharacterSyncModal characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} syncing={syncing} syncPending={syncPending} syncResult={syncResult} onConnect={() => void connectCharacter()} onSync={syncCharacter} onManage={manageEveAuthorization} onSelect={selectCharacter} onClose={() => { setCharacterModalOpen(false); setSyncResult(null) }} />}</div>
+  return <div className="app-shell"><aside className="sidebar"><div className="brand"><span className="brand-mark">◉</span><span>EVE Career Manager</span></div><nav aria-label="Main navigation"><button type="button" className="nav-item" onClick={() => changeView('ships')}><span>⌂</span>Dashboard</button><button type="button" className={'nav-item ' + (view === 'characters' ? 'active' : '')} onClick={() => { changeView('characters'); openCharacterModal() }}><span>♙</span>Characters</button><p className="nav-label">CAREERS</p>{careerLabels.map((entry) => <button type="button" className="nav-item" key={entry} onClick={() => changeView('activities')}><span>·</span>{entry}</button>)}<p className="nav-label">REFERENCE</p>{navigation.map((entry) => <button type="button" className={'nav-item ' + (view === entry.id ? 'active' : '')} key={entry.id} onClick={() => changeView(entry.id)}><span>{entry.icon}</span>{entry.label}</button>)}</nav><div className="sidebar-foot"><span className="online-dot" />Classic Firebase Hosting · Spark</div></aside><div className="workspace"><header className="topbar"><div><p className="eyebrow">PERSONAL EVE REFERENCE</p><h1>{pageTitle}</h1></div><button className="character-button" type="button" aria-label={character ? `Open character sync for ${character.name}` : 'Open character sync'} onClick={openCharacterModal}><span className="account-mark">♙</span><span>{connecting ? 'Connecting…' : character?.name ?? 'Characters'}</span><span>⌄</span></button></header>{connectionError && <p className="connection-error">{connectionError}</p>}{view === 'ships' ? <ShipBrowser snapshot={snapshot} initialShipId={requestedShipId} /> : view === 'tree' ? <EveStyleShipTree snapshot={snapshot} onOpenShip={openShip} /> : view === 'bonuses' ? <BonusEncyclopedia /> : view === 'characters' ? <CharacterPanel characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} onSelect={selectCharacter} /> : view === 'skills' ? <SkillsWorkspace character={character} snapshot={snapshot} /> : view === 'fittings' ? <ModuleBrowser snapshot={snapshot} /> : <ActivityBrowser onOpenShip={openShip} onChangeView={changeView} />}</div>{characterModalOpen && <CharacterSyncModal characters={characters} characterId={characterId} snapshot={snapshot} loading={snapshotLoading} syncing={syncing} syncPending={syncPending} syncResult={syncResult} onConnect={() => void connectCharacter()} onSync={syncCharacter} onManage={manageEveAuthorization} onSelect={selectCharacter} onClose={() => { setCharacterModalOpen(false); setSyncResult(null) }} />}</div>
 }
 
 
