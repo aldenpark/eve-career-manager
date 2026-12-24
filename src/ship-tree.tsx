@@ -3,6 +3,7 @@ import { evaluateShipEligibility, type CharacterSkillLevel, type ShipPrerequisit
 import { parseShipTreeState, serializeShipTreeState } from '../packages/domain/ship-tree-state.mjs'
 import { getShipTreeLayout, layoutGroupIds } from '../packages/domain/ship-tree-layout.mjs'
 import { allShipTraits, getShipFilterOptions, shipMatchesFilters, type ShipRecord } from '../packages/domain/ship-catalog'
+import { filledSkillBoxes, primaryHullRequirement, shipTreeSkillProgress, skillLevelLabel } from './ship-tree-skills.ts'
 import shipCatalog from '../data/generated/ship-catalog.json'
 
 type ShipTreeElement = { position: number; elementId: number; name: string }
@@ -18,6 +19,7 @@ type TreeLayout = { nodes: LayoutNode[]; edges: LayoutEdge[] }
 const ships = shipCatalog.ships as TreeShip[]
 const shipTreeFactions = shipCatalog.shipTreeFactions as ShipTreeFaction[]
 const shipTreeGroups = shipCatalog.shipTreeGroups as ShipTreeGroup[]
+const sdeSkillsById = new Map(shipCatalog.skills.map((skill) => [skill.skillId, skill.name]))
 const treeGroupsById = new Map(shipTreeGroups.map((group) => [group.id, group]))
 const bandOrder = ['Small', 'Medium', 'Large', 'X-Large', 'Unclassified']
 const bandLabels: Record<string, string> = { Small: 'Small hulls', Medium: 'Medium hulls', Large: 'Large hulls', 'X-Large': 'X-Large hulls', Unclassified: 'Unclassified' }
@@ -88,11 +90,13 @@ function groupShipLayout(node: LayoutNode, groupShips: TreeShip[]) {
 }
 
 function groupReadiness(group: ShipTreeGroup | undefined, factionId: number, snapshot: TreeSnapshot | null) {
-  const skills = group?.prerequisites?.find((entry) => entry.factionId === factionId)?.skills.filter((entry) => entry.display !== false) ?? []
-  if (skills.length === 0 || snapshot?.skillsStatus !== 'available') return { status: 'unknown', completed: 0, required: skills.length, label: skills.length === 0 ? 'No SDE gate listed' : 'Character skills unavailable' }
-  const levels = new Map((snapshot.skills ?? []).map((skill) => [Number(skill.skillId), skill.trainedLevel]))
-  const completed = skills.filter((skill) => (levels.get(skill.skillId) ?? 0) >= skill.level).length
-  return { status: completed === skills.length ? 'eligible' : 'ineligible', completed, required: skills.length, label: `${completed}/${skills.length} Ship Tree gate skills met` }
+  const skills = group?.prerequisites?.find((entry) => entry.factionId === factionId)?.skills
+    .filter((entry) => entry.display !== false)
+    .map((entry) => ({ ...entry, skillName: sdeSkillsById.get(entry.skillId) ?? `SDE skill ${entry.skillId}` })) ?? []
+  const progress = shipTreeSkillProgress(skills, snapshot?.skills, snapshot?.skillsStatus === 'available')
+  if (skills.length === 0 || snapshot?.skillsStatus !== 'available') return { status: 'unknown', completed: 0, required: skills.length, label: skills.length === 0 ? 'No SDE gate listed' : 'Character skills unavailable', progress }
+  const completed = progress.filter((skill) => skill.state === 'met').length
+  return { status: completed === skills.length ? 'eligible' : 'ineligible', completed, required: skills.length, label: `${completed}/${skills.length} Ship Tree gate skills met`, progress }
 }
 
 function mapPath(edge: LayoutEdge): string {
@@ -107,16 +111,20 @@ function mapPath(edge: LayoutEdge): string {
 
 function ShipMapNode({ ship, x, y, snapshot, selected, onSelect }: { ship: TreeShip; x: number; y: number; snapshot: TreeSnapshot | null; selected: boolean; onSelect: () => void }) {
   const eligibility = evaluateShipEligibility(ship.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available')
+  const hullRequirement = primaryHullRequirement(ship.prerequisites)
+  const hullSkill = hullRequirement ? shipTreeSkillProgress([hullRequirement], snapshot?.skills, snapshot?.skillsStatus === 'available')[0] : undefined
+  const currentHullLevel = skillLevelLabel(hullSkill?.trainedLevel)
   const traits = allShipTraits(ship).slice(0, 2).map((trait) => trait.text).join(' · ')
   const size = shipSize(ship)
   const handleKeyDown = (event: React.KeyboardEvent<SVGGElement>) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect() } }
-  return <g className={'eve-isis-ship ' + (selected ? 'selected' : '') + ' ' + eligibility.status} role="button" tabIndex={0} aria-label={`${ship.name}. ${eligibilityLabel(eligibility.status)}.`} onClick={onSelect} onKeyDown={handleKeyDown}>
-    <title>{ship.name} · {ship.shipTreeGroup ?? ship.group} · {eligibilityLabel(eligibility.status)}{traits ? ` · ${traits}` : ''}</title>
+  return <g className={'eve-isis-ship ' + (selected ? 'selected' : '') + ' ' + eligibility.status} role="button" tabIndex={0} aria-label={`${ship.name}. ${eligibilityLabel(eligibility.status)}${currentHullLevel ? `. Current hull skill ${currentHullLevel}.` : ''}`} onClick={onSelect} onKeyDown={handleKeyDown}>
+    <title>{ship.name} · {ship.shipTreeGroup ?? ship.group} · {eligibilityLabel(eligibility.status)}{hullSkill?.skillName && currentHullLevel ? ` · ${hullSkill.skillName} ${currentHullLevel}` : ''}{traits ? ` · ${traits}` : ''}</title>
     <rect className="eve-isis-ship-frame" x={x} y={y} width={size} height={size + 25} rx="2" />
     <text className="eve-isis-ship-fallback" x={x + size / 2} y={y + size / 2 + 4} textAnchor="middle">{ship.name.slice(0, 2).toUpperCase()}</text>
     <image href={eveImageUrl('types', ship.typeId, 'render', 64)} x={x + 3} y={y + 3} width={size - 6} height={size - 6} preserveAspectRatio="xMidYMid meet" />
     <rect className={'eve-isis-tech tech-' + (ship.techLevel ?? 'unknown')} x={x + 4} y={y + 4} width="19" height="13" rx="1" />
     <text className="eve-isis-tech-label" x={x + 13.5} y={y + 13} textAnchor="middle">T{formatTechLevel(ship.techLevel)}</text>
+    {currentHullLevel && <text className="eve-isis-ship-skill-level" x={x + size - 5} y={y + 13} textAnchor="end">{currentHullLevel}</text>}
     <text className="eve-isis-ship-label" x={x + size / 2} y={y + size + 17} textAnchor="middle">{ship.name}</text>
     <rect className={'eve-isis-ship-status ' + eligibility.status} x={x + 4} y={y + size + 20} width={size - 8} height="2" rx="1" />
   </g>
@@ -142,14 +150,20 @@ function GroupMapNode({ node, group, groupShips, factionId, snapshot, selectedSh
   const groupY = layout.groupY
   const iconX = groupX - groupBoxSize / 2
   const iconY = groupY - groupBoxSize / 2
-  const completedBars = readiness.required === 0 ? 0 : Math.round(readiness.completed / readiness.required * 5)
   return <g className={'eve-isis-group ' + readiness.status} aria-label={`${group.name} ship group`}>
-    <title>{group.name}: {readiness.label}</title>
+    <title>{group.name}: {readiness.label}. {readiness.progress.map((skill) => `${skill.skillName} ${skillLevelLabel(skill.trainedLevel) || '0'}/5`).join('; ')}</title>
     <rect className="eve-isis-group-core" x={iconX} y={iconY} width={groupBoxSize} height={groupBoxSize} rx="3" />
     <text className="eve-isis-group-glyph" x={groupX} y={groupY + 6} textAnchor="middle">{group.name.slice(0, 2).toUpperCase()}</text>
     <text className="eve-isis-group-label" x={iconX} y={iconY - 8}>{group.name}</text>
-    <rect className="eve-isis-group-bar-bg" x={iconX} y={iconY + groupBoxSize + 6} width={groupBoxSize} height="6" rx="1" />
-    {Array.from({ length: 5 }, (_, index) => <rect className={'eve-isis-group-bar ' + (index < completedBars ? readiness.status : '')} key={index} x={iconX + index * 10 + 1} y={iconY + groupBoxSize + 7} width="8" height="4" />)}
+    {readiness.progress.map((skill, row) => {
+      const rowY = iconY + groupBoxSize + 6 + row * 9
+      const filled = filledSkillBoxes(skill.trainedLevel)
+      return <g key={skill.skillId} aria-label={`${skill.skillName} ${skillLevelLabel(skill.trainedLevel) || '0'}/5`}>
+        <title>{skill.skillName}: trained {skill.trainedLevel == null ? 'unknown' : `${skill.trainedLevel}/5`} · required {skill.level}/5</title>
+        <rect className="eve-isis-group-bar-bg" x={iconX} y={rowY} width={groupBoxSize} height="6" rx="1" />
+        {Array.from({ length: 5 }, (_, index) => <rect className={'eve-isis-group-bar ' + (index < filled ? skill.state : '')} key={index} x={iconX + index * 10 + 1} y={rowY + 1} width="8" height="4" />)}
+      </g>
+    })}
     {groupShips.map((ship, index) => {
       const column = index % maxShipsPerRow
       const row = Math.floor(index / maxShipsPerRow)
@@ -169,7 +183,7 @@ function HullSkillRequirements({ ship, snapshot }: { ship: TreeShip; snapshot: T
       const status = state === 'met' ? 'Requirement met' : state === 'missing' ? 'Missing' : 'Skill data unavailable'
       return <div className={'tree-selection-skill ' + state} key={requirement.skillId}><div><strong>{requirement.skillName}</strong><small>Required {requirement.level}/5 · Active {treeSkillLevel(levels.active)} · Trained {treeSkillLevel(levels.trained)}</small></div><em>{status}</em></div>
     })}</div>}
-    <small className="tree-selection-skills-note">The group bar above shows Ship Tree gate progress. It is not used as this hull's skill requirement list.</small>
+    <small className="tree-selection-skills-note">The group rows show each displayed SDE Ship Tree skill at its trained level. They are separate from this hull's direct requirements.</small>
   </section>
 }
 
@@ -256,7 +270,7 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
             <g className="eve-isis-nodes">{layout.nodes.map((node, index) => node.groupId != null ? <GroupMapNode key={`${node.groupId}-${index}`} node={node} group={treeGroupsById.get(node.groupId)} groupShips={factionShipsByGroup.get(node.groupId) ?? []} factionId={faction.factionId} snapshot={snapshot} selectedShipId={selectedShipId} onOpenShip={(shipId) => { setSelectedShipId(shipId); onOpenShip(shipId) }} /> : node.factionId != null ? <FactionMapNode key={`${node.factionId}-${index}`} faction={shipTreeFactions.find((entry) => entry.factionId === node.factionId)} x={node.x} y={node.y} /> : null)}</g>
           </svg>
         </div>
-        <div className="eve-tree-legend"><span><i className="legend-dot can-fly" />Can fly</span><span><i className="legend-dot missing-skills" />Missing skills</span><span><i className="legend-dot unknown" />Eligibility unknown</span><span><i className="legend-tech tech-1" />Tech I</span><span><i className="legend-tech tech-2" />Tech II</span><span><i className="legend-tech tech-3" />Tech III</span><span>Group bars = Ship Tree gate progress</span></div>
+        <div className="eve-tree-legend"><span><i className="legend-dot can-fly" />Can fly</span><span><i className="legend-dot missing-skills" />Missing skills</span><span><i className="legend-dot unknown" />Eligibility unknown</span><span><i className="legend-tech tech-1" />Tech I</span><span><i className="legend-tech tech-2" />Tech II</span><span><i className="legend-tech tech-3" />Tech III</span><span>Group rows = SDE skill levels</span></div>
         {unplacedShips.length > 0 && <details className="eve-tree-unplaced"><summary>{unplacedShips.length} hull{unplacedShips.length === 1 ? '' : 's'} not placed by the community ISIS layout</summary><div>{unplacedShips.map((ship) => <button type="button" key={ship.typeId} onClick={() => { setSelectedShipId(ship.typeId); onOpenShip(ship.typeId) }}>{ship.name}</button>)}</div></details>}
         {selectedShip && <aside className="tree-selection"><div><p className="eyebrow">SELECTED HULL</p><h3>{selectedShip.name}</h3><p>{selectedShip.faction} · {selectedShip.shipTreeGroup ?? selectedShip.group} · Tech {formatTechLevel(selectedShip.techLevel)}</p></div><button type="button" onClick={() => onOpenShip(selectedShip.typeId)}>Open ship details</button><HullSkillRequirements ship={selectedShip} snapshot={snapshot} /></aside>}
       </div>
