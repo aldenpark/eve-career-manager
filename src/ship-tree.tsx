@@ -9,7 +9,7 @@ type ShipTreeFaction = { factionId: number; name: string; description: string; i
 type ShipTreeGroup = { id: number; name: string; description: string; elements: ShipTreeElement[] }
 type TreeShip = ShipRecord & { typeId: number; prerequisites: ShipPrerequisite[] }
 type TreeSnapshot = { skills?: CharacterSkillLevel[]; skillsStatus?: string }
-type TreeBand = { id: string; label: string; groups: Array<{ group: ShipTreeGroup | undefined; groupId: number | null; ships: TreeShip[] }> }
+type TreeLane = { group: ShipTreeGroup | undefined; groupId: number | null; ships: TreeShip[] }
 
 const ships = shipCatalog.ships as TreeShip[]
 const shipTreeFactions = shipCatalog.shipTreeFactions as ShipTreeFaction[]
@@ -18,6 +18,8 @@ const treeGroupsById = new Map(shipTreeGroups.map((group) => [group.id, group]))
 const bandOrder = ['Small', 'Medium', 'Large', 'X-Large', 'Unclassified']
 const bandLabels: Record<string, string> = { Small: 'Small hulls', Medium: 'Medium hulls', Large: 'Large hulls', 'X-Large': 'X-Large hulls', Unclassified: 'Unclassified' }
 const groupOrder = ['Frigate', 'Destroyer', 'Cruiser', 'Battlecruiser', 'Battleship', 'Capital', 'Carrier', 'Dreadnought', 'Titan']
+const treeLaneWidth = 250
+const treeLaneGap = 70
 
 function formatTechLevel(level: number | null): string {
   return level === 1 ? 'I' : level === 2 ? 'II' : level === 3 ? 'III' : '?'
@@ -92,15 +94,14 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
   // Changing faction changes the available SDE option IDs, so stale filters
   // must not carry over and make the next faction appear empty.
   const selectFaction = (nextFactionId: number) => { setFactionId(nextFactionId); resetFilters() }
-  const bands = useMemo<TreeBand[]>(() => {
+  const treeLanes = useMemo<TreeLane[]>(() => {
     const groupedShips = new Map<number | null, TreeShip[]>()
     factionShips.forEach((ship) => groupedShips.set(ship.shipTreeGroupId, [...(groupedShips.get(ship.shipTreeGroupId) ?? []), ship]))
-    const groups = [...groupedShips.entries()].map(([groupId, groupShips]) => ({ group: groupId == null ? undefined : treeGroupsById.get(groupId), groupId, ships: [...groupShips].sort((left, right) => (left.techLevel ?? 99) - (right.techLevel ?? 99) || left.name.localeCompare(right.name)) }))
-    const byBand = new Map<string, TreeBand>()
-    for (const band of bandOrder) byBand.set(band, { id: band.toLowerCase(), label: bandLabels[band], groups: [] })
-    for (const entry of groups.sort((left, right) => treeBand(left.group).localeCompare(treeBand(right.group)) || groupSortKey(left.group) - groupSortKey(right.group) || (left.group?.name ?? '').localeCompare(right.group?.name ?? ''))) byBand.get(treeBand(entry.group))?.groups.push(entry)
-    return bandOrder.map((band) => byBand.get(band)).filter((entry): entry is TreeBand => Boolean(entry?.groups.length))
+    return [...groupedShips.entries()]
+      .map(([groupId, groupShips]) => ({ group: groupId == null ? undefined : treeGroupsById.get(groupId), groupId, ships: [...groupShips].sort((left, right) => (left.techLevel ?? 99) - (right.techLevel ?? 99) || left.name.localeCompare(right.name)) }))
+      .sort((left, right) => groupSortKey(left.group) - groupSortKey(right.group) || (left.group?.name ?? 'Unassigned').localeCompare(right.group?.name ?? 'Unassigned'))
   }, [factionShips])
+  const treeMapWidth = Math.max(treeLaneWidth, treeLanes.length * treeLaneWidth + Math.max(0, treeLanes.length - 1) * treeLaneGap)
   const selectedShip = factionShips.find((ship) => ship.typeId === selectedShipId)
 
   if (!faction) return <section className="panel ship-tree" aria-label="Ship Tree"><p className="empty-state">No public Ship Tree faction data is available.</p></section>
@@ -117,14 +118,27 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
         <div className="eve-tree-filters"><label>Hull type (SDE inventory group)<select value={hullType} onChange={(event) => { setHullType(event.target.value); setSelectedShipId(null) }}><option value="all">All hull types</option>{filterOptions.groups.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label><label>Ship Tree grouping (SDE)<select value={treeGrouping} onChange={(event) => { setTreeGrouping(event.target.value); setSelectedShipId(null) }}><option value="all">All Ship Tree groupings</option>{filterOptions.treeGroups.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label><label>Hull size band (SDE-derived)<select value={hullBand} onChange={(event) => { setHullBand(event.target.value); setSelectedShipId(null) }}><option value="all">All hull size bands</option>{bandOptions.map((band) => <option value={band} key={band}>{bandLabels[band]}</option>)}</select></label><label>Technology (SDE)<select value={tech} onChange={(event) => { setTech(event.target.value); setSelectedShipId(null) }}><option value="all">All technology levels</option>{techOptions.map((level) => <option value={level} key={level}>Tech {formatTechLevel(level)}</option>)}</select></label></div>
         <div className="eve-tree-filter-actions"><span>{factionShips.length} matching hull{factionShips.length === 1 ? '' : 's'} in {faction.name}</span>{hasFilters && <button className="text-button" type="button" onClick={resetFilters}>Reset Ship Tree filters</button>}</div>
         <div className="eve-tree-characteristics"><span>Faction characteristics</span>{[...(faction.elements ?? [])].sort((left, right) => left.position - right.position).map((element) => <span className="filter-chip" key={element.elementId}>{element.name}</span>)}</div>
-        <p className="source-note">Select a hull to inspect it. Lanes and connectors are an SDE-derived visual approximation of the in-game tree; the public SDE supplies faction, class and hull membership, but not the complete in-game branch/order graph. Eligibility uses the private character snapshot when available.</p>
+        <p className="source-note">Select a hull to inspect it. Lanes and connectors are an SDE-derived visual approximation of the in-game tree; the public SDE supplies faction, class and hull membership, but not the complete in-game branch/order graph. Hull sizes remain a filter, not visual columns. Eligibility uses the private character snapshot when available.</p>
         <div className="eve-tree-canvas" aria-label={faction.name + ' Ship Tree visual layout'}>
-          {bands.map((band) => <section className="eve-tree-band" key={band.id}><header><span>{band.label}</span><strong>{band.groups.reduce((count, entry) => count + entry.ships.length, 0)}</strong></header><div className="eve-tree-band-lanes">{band.groups.map(({ group, groupId, ships: groupShips }) => <section className="eve-tree-lane" key={String(groupId)}><div className="eve-tree-lane-heading"><strong>{group?.name ?? 'Unassigned in SDE'}</strong><small>{group?.elements.map((element) => element.name).join(' · ') || 'No class join'}</small></div><div className="eve-tree-node-list">{groupShips.map((ship) => <ShipNode key={ship.typeId} ship={ship} snapshot={snapshot} selected={selectedShipId === ship.typeId} onSelect={() => {
-            // The node is the primary navigation action; the Ship Browser owns
-            // the complete read-only detail view for the selected SDE hull.
-            setSelectedShipId(ship.typeId)
-            onOpenShip(ship.typeId)
-          }} />)}</div></section>)}</div></section>)}
+          <svg className="eve-tree-progression-rail" width={treeMapWidth} height="56" viewBox={`0 0 ${treeMapWidth} 56`} role="img" aria-label="SDE-derived Ship Tree progression guide">
+            <path d={`M ${treeLaneWidth / 2} 28 H ${treeMapWidth - treeLaneWidth / 2}`} />
+            {treeLanes.map((lane, index) => <g key={String(lane.groupId)}><circle cx={treeLaneWidth / 2 + index * (treeLaneWidth + treeLaneGap)} cy="28" r="8" /><title>{lane.group?.name ?? 'Unassigned in SDE'}</title></g>)}
+          </svg>
+          <div className="eve-tree-map-columns" style={{ gridTemplateColumns: `repeat(${treeLanes.length}, ${treeLaneWidth}px)`, columnGap: `${treeLaneGap}px` }}>
+            {treeLanes.map(({ group, groupId, ships: groupShips }) => (
+              <section className="eve-tree-lane" key={String(groupId)}>
+                <div className="eve-tree-lane-heading"><strong>{group?.name ?? 'Unassigned in SDE'}</strong><small>{groupShips.length} hull{groupShips.length === 1 ? '' : 's'} · SDE Ship Tree group</small></div>
+                <div className="eve-tree-node-list">
+                  {groupShips.map((ship) => <ShipNode key={ship.typeId} ship={ship} snapshot={snapshot} selected={selectedShipId === ship.typeId} onSelect={() => {
+                    // The node is the primary navigation action; the Ship Browser owns
+                    // the complete read-only detail view for the selected SDE hull.
+                    setSelectedShipId(ship.typeId)
+                    onOpenShip(ship.typeId)
+                  }} />)}
+                </div>
+              </section>
+            ))}
+          </div>
         </div>
         <div className="eve-tree-legend"><span><i className="legend-dot can-fly" />Can fly</span><span><i className="legend-dot missing-skills" />Missing skills</span><span><i className="legend-dot unknown" />Eligibility unknown</span><span><i className="legend-tech tech-1" />Tech I</span><span><i className="legend-tech tech-2" />Tech II</span><span><i className="legend-tech tech-3" />Tech III</span></div>
         {selectedShip && <aside className="tree-selection"><div><p className="eyebrow">SELECTED HULL</p><h3>{selectedShip.name}</h3><p>{selectedShip.faction} · {selectedShip.shipTreeGroup ?? selectedShip.group} · Tech {formatTechLevel(selectedShip.techLevel)}</p></div><button type="button" onClick={() => onOpenShip(selectedShip.typeId)}>Open ship details</button></aside>}
