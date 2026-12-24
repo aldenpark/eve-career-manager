@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { evaluateShipEligibility, type CharacterSkillLevel, type ShipPrerequisite } from './ship-eligibility'
 import { parseShipTreeState, serializeShipTreeState } from '../packages/domain/ship-tree-state.mjs'
-import { allShipTraits, type ShipRecord } from '../packages/domain/ship-catalog'
+import { allShipTraits, getShipFilterOptions, shipMatchesFilters, type ShipRecord } from '../packages/domain/ship-catalog'
 import shipCatalog from '../data/generated/ship-catalog.json'
 
 type ShipTreeElement = { position: number; elementId: number; name: string }
@@ -62,6 +62,9 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
     return shipTreeFactions.some((entry) => entry.factionId === requestedFactionId) ? requestedFactionId : (shipTreeFactions[0]?.factionId ?? 0)
   })
   const [search, setSearch] = useState('')
+  const [treeGroup, setTreeGroup] = useState('all')
+  const [group, setGroup] = useState('all')
+  const [tech, setTech] = useState('all')
   const [selectedShipId, setSelectedShipId] = useState<number | null>(null)
 
   useEffect(() => {
@@ -75,11 +78,16 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
 
   const faction = shipTreeFactions.find((entry) => entry.factionId === factionId) ?? shipTreeFactions[0]
   const allFactionShips = useMemo(() => ships.filter((ship) => ship.factionId === faction?.factionId), [faction?.factionId])
+  const filterOptions = useMemo(() => getShipFilterOptions(allFactionShips), [allFactionShips])
+  const techOptions = useMemo(() => [...new Set(allFactionShips.map((ship) => ship.techLevel).filter((level): level is number => level != null))].sort((left, right) => left - right), [allFactionShips])
   const factionShips = useMemo(() => {
-    const query = search.trim().toLowerCase()
-    if (!query) return allFactionShips
-    return allFactionShips.filter((ship) => [ship.name, ship.group, ship.shipTreeGroup, ship.faction].some((value) => value?.toLowerCase().includes(query)))
-  }, [allFactionShips, search])
+    return allFactionShips.filter((ship) => shipMatchesFilters(ship, { search, treeGroup, group, tech }))
+  }, [allFactionShips, group, search, tech, treeGroup])
+  const hasFilters = Boolean(search.trim() || treeGroup !== 'all' || group !== 'all' || tech !== 'all')
+  const resetFilters = () => { setSearch(''); setTreeGroup('all'); setGroup('all'); setTech('all'); setSelectedShipId(null) }
+  // Changing faction changes the available SDE option IDs, so stale filters
+  // must not carry over and make the next faction appear empty.
+  const selectFaction = (nextFactionId: number) => { setFactionId(nextFactionId); resetFilters() }
   const bands = useMemo<TreeBand[]>(() => {
     const groupedShips = new Map<number | null, TreeShip[]>()
     factionShips.forEach((ship) => groupedShips.set(ship.shipTreeGroupId, [...(groupedShips.get(ship.shipTreeGroupId) ?? []), ship]))
@@ -94,14 +102,16 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
   if (!faction) return <section className="panel ship-tree" aria-label="Ship Tree"><p className="empty-state">No public Ship Tree faction data is available.</p></section>
 
   return <section className="panel ship-tree eve-ship-tree" aria-label="Ship Tree">
-    <div className="section-heading"><div><p className="eyebrow">SDE-BACKED VISUAL SHIP TREE</p><h2>Ship Tree</h2></div><span className="source-pill">{shipTreeFactions.length} factions · {factionShips.length}{search.trim() ? ` of ${allFactionShips.length}` : ''} hulls</span></div>
+    <div className="section-heading"><div><p className="eyebrow">SDE-BACKED VISUAL SHIP TREE</p><h2>Ship Tree</h2></div><span className="source-pill">{shipTreeFactions.length} factions · {factionShips.length}{hasFilters ? ` of ${allFactionShips.length}` : ''} hulls</span></div>
     <div className="eve-tree-shell">
       <aside className="eve-tree-faction-rail" aria-label="Ship Tree factions">
         <span className="eve-tree-rail-label">Factions</span>
-        <div className="eve-tree-faction-list">{shipTreeFactions.map((entry) => <button className={'eve-tree-faction ' + (entry.factionId === faction.factionId ? 'selected' : '')} type="button" key={entry.factionId} aria-label={entry.name + ' Ship Tree'} aria-pressed={entry.factionId === faction.factionId} title={entry.name} onClick={() => { setFactionId(entry.factionId); setSelectedShipId(null) }}><span>{factionGlyph(entry.name)}</span><small>{entry.name}</small></button>)}</div>
+        <div className="eve-tree-faction-list">{shipTreeFactions.map((entry) => <button className={'eve-tree-faction ' + (entry.factionId === faction.factionId ? 'selected' : '')} type="button" key={entry.factionId} aria-label={entry.name + ' Ship Tree'} aria-pressed={entry.factionId === faction.factionId} title={entry.name} onClick={() => selectFaction(entry.factionId)}><span>{factionGlyph(entry.name)}</span><small>{entry.name}</small></button>)}</div>
       </aside>
       <div className="eve-tree-main">
-        <header className="eve-tree-header"><div><p className="eyebrow">SELECTED FACTION</p><h3>{faction.name}</h3><p>{faction.description || 'No SDE faction description is available.'}</p></div><div className="eve-tree-controls"><label>Find a hull or class<input type="search" value={search} placeholder="Search ships…" onChange={(event) => { setSearch(event.target.value); setSelectedShipId(null) }} /></label><label>Faction (SDE)<select value={String(faction.factionId)} onChange={(event) => { setFactionId(Number(event.target.value)); setSearch(''); setSelectedShipId(null) }}>{shipTreeFactions.map((entry) => <option value={entry.factionId} key={entry.factionId}>{entry.name}</option>)}</select></label></div></header>
+        <header className="eve-tree-header"><div><p className="eyebrow">SELECTED FACTION</p><h3>{faction.name}</h3><p>{faction.description || 'No SDE faction description is available.'}</p></div><div className="eve-tree-controls"><label>Find a hull or class<input type="search" value={search} placeholder="Search ships…" onChange={(event) => { setSearch(event.target.value); setSelectedShipId(null) }} /></label><label>Faction (SDE)<select value={String(faction.factionId)} onChange={(event) => selectFaction(Number(event.target.value))}>{shipTreeFactions.map((entry) => <option value={entry.factionId} key={entry.factionId}>{entry.name}</option>)}</select></label></div></header>
+        <div className="eve-tree-filters"><label>Ship Tree class (SDE)<select value={treeGroup} onChange={(event) => { setTreeGroup(event.target.value); setSelectedShipId(null) }}><option value="all">All Ship Tree classes</option>{filterOptions.treeGroups.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label><label>Inventory group (SDE)<select value={group} onChange={(event) => { setGroup(event.target.value); setSelectedShipId(null) }}><option value="all">All inventory groups</option>{filterOptions.groups.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label><label>Technology (SDE)<select value={tech} onChange={(event) => { setTech(event.target.value); setSelectedShipId(null) }}><option value="all">All technology levels</option>{techOptions.map((level) => <option value={level} key={level}>Tech {formatTechLevel(level)}</option>)}</select></label></div>
+        <div className="eve-tree-filter-actions"><span>{factionShips.length} matching hull{factionShips.length === 1 ? '' : 's'} in {faction.name}</span>{hasFilters && <button className="text-button" type="button" onClick={resetFilters}>Reset Ship Tree filters</button>}</div>
         <div className="eve-tree-characteristics"><span>Faction characteristics</span>{[...(faction.elements ?? [])].sort((left, right) => left.position - right.position).map((element) => <span className="filter-chip" key={element.elementId}>{element.name}</span>)}</div>
         <p className="source-note">Select a hull to inspect it. Lanes and connectors are an SDE-derived visual approximation of the in-game tree; the public SDE supplies faction, class and hull membership, but not the complete in-game branch/order graph. Eligibility uses the private character snapshot when available.</p>
         <div className="eve-tree-canvas" aria-label={faction.name + ' Ship Tree visual layout'}>
