@@ -5,8 +5,13 @@ import path from 'node:path'
 const index = await readFile('dist/index.html', 'utf8')
 const assetMatch = index.match(/src="(\/assets\/[^\"]+\.js)"/)
 assert.ok(assetMatch, 'built index must reference a JavaScript asset')
+const stylesheetMatch = index.match(/href="(\/assets\/[^\"]+\.css)"/)
+assert.ok(stylesheetMatch, 'built index must reference a stylesheet asset')
 
 const bundle = await readFile(path.join('dist', assetMatch[1].slice(1)), 'utf8')
+const stylesheet = await readFile(path.join('dist', stylesheetMatch[1].slice(1)), 'utf8')
+assert.match(stylesheet, /\.eve-ship-tree\{max-width:none;width:100%\}/)
+assert.match(stylesheet, /\.eve-tree-shell\{[^}]*min-width:0/)
 assert.match(bundle, /All 430 published records in the SDE Ship category/)
 assert.match(bundle, /Ship Tree class \(SDE\)/)
 assert.match(bundle, /Career \(curated\)/)
