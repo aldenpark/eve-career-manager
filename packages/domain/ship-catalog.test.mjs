@@ -80,6 +80,11 @@ assert.equal(shipHasCharacteristic(hecate, 'shield-capacity'), true)
 assert.equal(shipHasCharacteristic(hecate, 'cpu-output'), true)
 assert.ok(hecate.effects.some((effect) => effect.effectId === 6148))
 
+const buzzard = ships.find((ship) => ship.name === 'Buzzard')
+assert.ok(buzzard)
+assert.deepEqual(buzzard.prerequisites.map((requirement) => [requirement.skillId, requirement.level]), [[3330, 5], [12093, 1]])
+assert.ok(buzzard.skillBonuses.some((skill) => skill.skillName === 'Covert Ops'))
+
 const bonusRecords = buildSdeBonusRecords(ships)
 assert.equal(bonusRecords.length, 1025)
 const probeRecord = bonusRecords.find((entry) => entry.kind === 'perLevel' && entry.value === 7.5 && entry.unitId === 105 && entry.text === 'bonus to Core and Combat Scanner Probe strength')
