@@ -569,7 +569,7 @@ td strong { color: #edf3f9; display: block; }
 .eve-tree-controls { align-items: end; display: flex; gap: .6rem; }
 .eve-tree-controls label { flex: 0 0 12rem; }
 .eve-tree-controls label:last-child { flex-basis: 15rem; }
-.eve-tree-filters { display: grid; gap: .8rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1rem; }
+.eve-tree-filters { display: grid; gap: .8rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1rem; }
 .eve-tree-filter-actions { align-items: center; border-bottom: 1px solid #243b4c; color: #8198a9; display: flex; font-size: .73rem; justify-content: space-between; padding: .65rem 0; }
 .bonus-filter-actions { align-items: center; border-top: 1px solid #273443; color: #91a0b2; display: flex; font-size: .8rem; justify-content: space-between; margin-top: 1rem; padding-top: .8rem; }
 .eve-tree-characteristics { align-items: center; border-bottom: 1px solid #243b4c; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; padding-bottom: .65rem; }

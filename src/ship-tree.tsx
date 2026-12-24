@@ -62,8 +62,9 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
     return shipTreeFactions.some((entry) => entry.factionId === requestedFactionId) ? requestedFactionId : (shipTreeFactions[0]?.factionId ?? 0)
   })
   const [search, setSearch] = useState('')
-  const [treeGroup, setTreeGroup] = useState('all')
-  const [group, setGroup] = useState('all')
+  const [treeGrouping, setTreeGrouping] = useState('all')
+  const [hullType, setHullType] = useState('all')
+  const [hullBand, setHullBand] = useState('all')
   const [tech, setTech] = useState('all')
   const [selectedShipId, setSelectedShipId] = useState<number | null>(null)
 
@@ -79,12 +80,15 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
   const faction = shipTreeFactions.find((entry) => entry.factionId === factionId) ?? shipTreeFactions[0]
   const allFactionShips = useMemo(() => ships.filter((ship) => ship.factionId === faction?.factionId), [faction?.factionId])
   const filterOptions = useMemo(() => getShipFilterOptions(allFactionShips), [allFactionShips])
+  // The size band is a visual grouping derived from SDE Ship Tree elements;
+  // it is intentionally labelled as derived rather than an official field.
+  const bandOptions = useMemo(() => bandOrder.filter((band) => allFactionShips.some((ship) => treeBand(ship.shipTreeGroupId == null ? undefined : treeGroupsById.get(ship.shipTreeGroupId)) === band)), [allFactionShips])
   const techOptions = useMemo(() => [...new Set(allFactionShips.map((ship) => ship.techLevel).filter((level): level is number => level != null))].sort((left, right) => left - right), [allFactionShips])
   const factionShips = useMemo(() => {
-    return allFactionShips.filter((ship) => shipMatchesFilters(ship, { search, treeGroup, group, tech }))
-  }, [allFactionShips, group, search, tech, treeGroup])
-  const hasFilters = Boolean(search.trim() || treeGroup !== 'all' || group !== 'all' || tech !== 'all')
-  const resetFilters = () => { setSearch(''); setTreeGroup('all'); setGroup('all'); setTech('all'); setSelectedShipId(null) }
+    return allFactionShips.filter((ship) => shipMatchesFilters(ship, { search, treeGroup: treeGrouping, group: hullType, tech }) && (hullBand === 'all' || treeBand(ship.shipTreeGroupId == null ? undefined : treeGroupsById.get(ship.shipTreeGroupId)) === hullBand))
+  }, [allFactionShips, hullBand, hullType, search, tech, treeGrouping])
+  const hasFilters = Boolean(search.trim() || treeGrouping !== 'all' || hullType !== 'all' || hullBand !== 'all' || tech !== 'all')
+  const resetFilters = () => { setSearch(''); setTreeGrouping('all'); setHullType('all'); setHullBand('all'); setTech('all'); setSelectedShipId(null) }
   // Changing faction changes the available SDE option IDs, so stale filters
   // must not carry over and make the next faction appear empty.
   const selectFaction = (nextFactionId: number) => { setFactionId(nextFactionId); resetFilters() }
@@ -110,7 +114,7 @@ export function ShipTree({ snapshot, onOpenShip }: { snapshot: TreeSnapshot | nu
       </aside>
       <div className="eve-tree-main">
         <header className="eve-tree-header"><div><p className="eyebrow">SELECTED FACTION</p><h3>{faction.name}</h3><p>{faction.description || 'No SDE faction description is available.'}</p></div><div className="eve-tree-controls"><label>Find a hull or class<input type="search" value={search} placeholder="Search ships…" onChange={(event) => { setSearch(event.target.value); setSelectedShipId(null) }} /></label><label>Faction (SDE)<select value={String(faction.factionId)} onChange={(event) => selectFaction(Number(event.target.value))}>{shipTreeFactions.map((entry) => <option value={entry.factionId} key={entry.factionId}>{entry.name}</option>)}</select></label></div></header>
-        <div className="eve-tree-filters"><label>Ship Tree class (SDE)<select value={treeGroup} onChange={(event) => { setTreeGroup(event.target.value); setSelectedShipId(null) }}><option value="all">All Ship Tree classes</option>{filterOptions.treeGroups.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label><label>Inventory group (SDE)<select value={group} onChange={(event) => { setGroup(event.target.value); setSelectedShipId(null) }}><option value="all">All inventory groups</option>{filterOptions.groups.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label><label>Technology (SDE)<select value={tech} onChange={(event) => { setTech(event.target.value); setSelectedShipId(null) }}><option value="all">All technology levels</option>{techOptions.map((level) => <option value={level} key={level}>Tech {formatTechLevel(level)}</option>)}</select></label></div>
+        <div className="eve-tree-filters"><label>Hull type (SDE inventory group)<select value={hullType} onChange={(event) => { setHullType(event.target.value); setSelectedShipId(null) }}><option value="all">All hull types</option>{filterOptions.groups.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label><label>Ship Tree grouping (SDE)<select value={treeGrouping} onChange={(event) => { setTreeGrouping(event.target.value); setSelectedShipId(null) }}><option value="all">All Ship Tree groupings</option>{filterOptions.treeGroups.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select></label><label>Hull size band (SDE-derived)<select value={hullBand} onChange={(event) => { setHullBand(event.target.value); setSelectedShipId(null) }}><option value="all">All hull size bands</option>{bandOptions.map((band) => <option value={band} key={band}>{bandLabels[band]}</option>)}</select></label><label>Technology (SDE)<select value={tech} onChange={(event) => { setTech(event.target.value); setSelectedShipId(null) }}><option value="all">All technology levels</option>{techOptions.map((level) => <option value={level} key={level}>Tech {formatTechLevel(level)}</option>)}</select></label></div>
         <div className="eve-tree-filter-actions"><span>{factionShips.length} matching hull{factionShips.length === 1 ? '' : 's'} in {faction.name}</span>{hasFilters && <button className="text-button" type="button" onClick={resetFilters}>Reset Ship Tree filters</button>}</div>
         <div className="eve-tree-characteristics"><span>Faction characteristics</span>{[...(faction.elements ?? [])].sort((left, right) => left.position - right.position).map((element) => <span className="filter-chip" key={element.elementId}>{element.name}</span>)}</div>
         <p className="source-note">Select a hull to inspect it. Lanes and connectors are an SDE-derived visual approximation of the in-game tree; the public SDE supplies faction, class and hull membership, but not the complete in-game branch/order graph. Eligibility uses the private character snapshot when available.</p>
