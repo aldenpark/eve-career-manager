@@ -552,3 +552,56 @@ td strong { color: #edf3f9; display: block; }
 @media (max-width: 650px) { .official-plan-layout { grid-template-columns: 1fr; } .official-plan-requirement { grid-template-columns: minmax(0, 1fr) 5rem 5rem; } }
 @media (max-width: 900px) { .activity-advisor-layout { grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.4fr); } .official-activity-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) { .activity-advisor-toolbar, .activity-advisor-layout, .activity-detail-grid, .activity-related-ships, .activity-fit-pattern-grid, .activity-fit-module-grid, .official-activity-links { grid-template-columns: 1fr; } .activity-guide-heading { flex-direction: column; } .activity-mode-switch button { flex: 1; } .activity-tier-heading { align-items: start; flex-direction: column; gap: .2rem; } .activity-tier-heading span { text-align: left; } .activity-ship-tradeoffs { grid-template-columns: 1fr; } .activity-income-table { min-width: 32rem; } }
+.eve-tree-shell { background: #071019; border: 1px solid #30495b; border-radius: .55rem; display: grid; grid-template-columns: 5.1rem minmax(0, 1fr); margin-top: 1rem; min-height: 42rem; overflow: hidden; }
+.eve-tree-faction-rail { background: #0a121b; border-right: 1px solid #253b4b; padding: .65rem .45rem; }
+.eve-tree-rail-label { color: #71899d; display: block; font-size: .58rem; font-weight: 800; letter-spacing: .08em; margin: .15rem 0 .65rem; text-align: center; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); }
+.eve-tree-faction-list { display: grid; gap: .45rem; }
+.eve-tree-faction { align-items: center; background: transparent; border: 1px solid transparent; border-radius: .35rem; color: #899dad; display: grid; gap: .25rem; justify-items: center; padding: .35rem .2rem; }
+.eve-tree-faction:hover, .eve-tree-faction.selected { background: #1b3444; border-color: #5c9abb; color: #f0f6fa; }
+.eve-tree-faction > span { align-items: center; background: #1c2d3b; border: 1px solid #496378; border-radius: 50%; color: #b9d6e7; display: flex; font-size: .6rem; font-weight: 800; height: 2.2rem; justify-content: center; letter-spacing: -.04em; width: 2.2rem; }
+.eve-tree-faction.selected > span { background: #d9e9ef; border-color: #fff; color: #132333; box-shadow: 0 0 .8rem rgba(132, 210, 241, .55); }
+.eve-tree-faction small { font-size: .5rem; line-height: 1.1; max-width: 4.8rem; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.eve-tree-main { min-width: 0; padding: 1rem; }
+.eve-tree-header { align-items: end; display: flex; gap: 1rem; justify-content: space-between; }
+.eve-tree-header h3 { color: #eef5f8; font-size: 1.35rem; margin: .15rem 0 .3rem; }
+.eve-tree-header p:last-child { color: #9db2c2; font-size: .75rem; line-height: 1.45; margin: 0; max-width: 62ch; }
+.eve-tree-controls { align-items: end; display: flex; gap: .6rem; }
+.eve-tree-controls label { flex: 0 0 12rem; }
+.eve-tree-controls label:last-child { flex-basis: 15rem; }
+.eve-tree-characteristics { align-items: center; border-bottom: 1px solid #243b4c; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; padding-bottom: .65rem; }
+.eve-tree-characteristics > span:first-child { color: #7993a5; font-size: .66rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.eve-tree-canvas { background-color: #09141e; background-image: linear-gradient(rgba(78, 122, 145, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(78, 122, 145, .07) 1px, transparent 1px), radial-gradient(circle at 50% 50%, rgba(43, 102, 128, .13), transparent 58%); background-size: 1.25rem 1.25rem, 1.25rem 1.25rem, auto; border: 1px solid #263f51; border-radius: .4rem; display: flex; gap: 1.15rem; margin-top: .75rem; min-height: 32rem; overflow-x: auto; padding: .8rem 1rem 1.1rem; }
+.eve-tree-band { flex: 0 0 16.7rem; min-width: 16.7rem; position: relative; }
+.eve-tree-band:not(:last-child)::after { border-top: 1px solid #4f7183; content: ''; opacity: .65; position: absolute; right: -1.15rem; top: 2.2rem; width: 1.15rem; }
+.eve-tree-band > header { align-items: center; background: #142b3a; border-bottom: 2px solid #4f98b9; display: flex; justify-content: space-between; padding: .48rem .6rem; }
+.eve-tree-band > header span { color: #dcecf3; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.eve-tree-band > header strong { color: #7ec5e2; font-size: .7rem; }
+.eve-tree-band-lanes { display: grid; gap: .65rem; padding-top: .7rem; }
+.eve-tree-lane { background: rgba(15, 28, 39, .9); border: 1px solid #294556; border-left: 2px solid #497d96; border-radius: .35rem; padding: .55rem; position: relative; }
+.eve-tree-lane::before { border-left: 1px solid #36596b; content: ''; height: .75rem; left: -.45rem; position: absolute; top: -.75rem; }
+.eve-tree-lane-heading { border-bottom: 1px solid #263f4e; display: grid; gap: .2rem; margin-bottom: .55rem; padding-bottom: .45rem; }
+.eve-tree-lane-heading strong { color: #dae8ef; font-size: .75rem; }
+.eve-tree-lane-heading small { color: #7894a6; font-size: .58rem; line-height: 1.25; }
+.eve-tree-node-list { display: grid; gap: .45rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.eve-tree-node { background: #142433; border: 1px solid #355568; border-radius: .3rem; color: #c5d5de; display: grid; gap: .2rem; min-height: 7.1rem; padding: .45rem; position: relative; text-align: left; }
+.eve-tree-node:hover, .eve-tree-node.selected { background: #204155; border-color: #7bc4e3; box-shadow: 0 0 .75rem rgba(83, 178, 216, .22), inset 0 0 0 1px rgba(141, 215, 239, .25); }
+.eve-tree-node-tech { border-radius: .15rem; color: #0b1821; font-size: .52rem; font-weight: 900; padding: .12rem .2rem; position: absolute; right: .3rem; top: .3rem; }
+.eve-tree-node-tech.tech-1, .legend-tech.tech-1 { background: #5aafc5; }
+.eve-tree-node-tech.tech-2, .legend-tech.tech-2 { background: #78a5d2; }
+.eve-tree-node-tech.tech-3, .legend-tech.tech-3 { background: #d6a747; }
+.eve-tree-node-tech.unknown { background: #687782; }
+.eve-tree-node-icon { align-items: center; background: #0c1821; border: 1px solid #4b7082; border-radius: .2rem; color: #a7d2e2; display: flex; font-size: .63rem; font-weight: 900; height: 2.35rem; justify-content: center; letter-spacing: -.05em; margin-top: .15rem; width: 2.35rem; }
+.eve-tree-node strong { color: #eef6fa; font-size: .7rem; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eve-tree-node small, .eve-tree-node-traits { color: #88a3b3; font-size: .56rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eve-tree-node em { font-size: .56rem; font-style: normal; margin-top: .05rem; }
+.eve-tree-node em.eligible, .eve-tree-legend .can-fly { color: #56d39a; }
+.eve-tree-node em.ineligible, .eve-tree-legend .missing-skills { color: #e5b875; }
+.eve-tree-node em.unknown, .eve-tree-legend .unknown { color: #9aaeba; }
+.eve-tree-legend { align-items: center; color: #9ab0bf; display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .65rem; }
+.eve-tree-legend > span { align-items: center; display: inline-flex; font-size: .62rem; gap: .3rem; }
+.legend-dot, .legend-tech { background: currentColor; border-radius: 50%; display: inline-block; height: .45rem; width: .45rem; }
+.legend-tech { border-radius: .1rem; height: .65rem; width: .65rem; }
+.eve-tree-main > .tree-selection { margin-top: .75rem; }
+@media (max-width: 900px) { .eve-tree-shell { grid-template-columns: 1fr; } .eve-tree-faction-rail { border-bottom: 1px solid #253b4b; border-right: 0; padding: .55rem .7rem; } .eve-tree-rail-label { display: none; } .eve-tree-faction-list { display: flex; overflow-x: auto; } .eve-tree-faction { flex: 0 0 4.4rem; } .eve-tree-header { align-items: start; flex-direction: column; } .eve-tree-controls { width: 100%; } .eve-tree-controls label { flex: 1 1 0; } }
+@media (max-width: 650px) { .eve-tree-main { padding: .7rem; } .eve-tree-canvas { margin-left: -.1rem; margin-right: -.1rem; min-height: 28rem; padding: .65rem; } .eve-tree-band { flex-basis: 15rem; min-width: 15rem; } .eve-tree-node-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 500px) { .eve-tree-controls { align-items: stretch; flex-direction: column; } .eve-tree-controls label { flex-basis: auto; } }
