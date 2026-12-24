@@ -613,7 +613,25 @@ td strong { color: #edf3f9; display: block; }
 .eve-tree-legend > span { align-items: center; display: inline-flex; font-size: .62rem; gap: .3rem; }
 .legend-dot, .legend-tech { background: currentColor; border-radius: 50%; display: inline-block; height: .45rem; width: .45rem; }
 .legend-tech { border-radius: .1rem; height: .65rem; width: .65rem; }
-.eve-tree-main > .tree-selection { margin-top: .75rem; }
+.eve-tree-main > .tree-selection { background: #101b27; border: 1px solid #31536a; border-radius: .45rem; display: grid; gap: .8rem; margin-top: .75rem; padding: .8rem; }
+.tree-selection > div:first-child h3 { color: #edf4fa; margin: .15rem 0 .2rem; }
+.tree-selection > div:first-child p:last-child { color: #91a7b9; font-size: .7rem; margin: 0; }
+.tree-selection-skills { border-top: 1px solid #2c475b; padding-top: .7rem; }
+.tree-selection-skills-heading { align-items: center; display: flex; gap: .7rem; justify-content: space-between; }
+.tree-selection-skills-heading strong { color: #e8f0f7; font-size: .78rem; }
+.tree-selection-skills-heading span { color: #8ec4df; font-size: .65rem; }
+.tree-selection-skill-list { display: grid; gap: .35rem; margin-top: .5rem; }
+.tree-selection-skill { align-items: center; background: #172736; border: 1px solid #2c475b; border-radius: .3rem; display: flex; gap: .7rem; justify-content: space-between; padding: .5rem .6rem; }
+.tree-selection-skill strong, .tree-selection-skill small { display: block; }
+.tree-selection-skill strong { color: #e8f0f7; font-size: .73rem; }
+.tree-selection-skill small { color: #91a7b9; font-size: .65rem; margin-top: .15rem; }
+.tree-selection-skill em { font-size: .65rem; font-style: normal; white-space: nowrap; }
+.tree-selection-skill.met { border-color: #247f5b; }
+.tree-selection-skill.met em { color: #4bd394; }
+.tree-selection-skill.missing { border-color: #8c6b45; }
+.tree-selection-skill.missing em { color: #e8c18e; }
+.tree-selection-skill.unknown em { color: #b8c3d0; }
+.tree-selection-skills > p, .tree-selection-skills-note { color: #a5b7c8; font-size: .68rem; line-height: 1.4; margin: .5rem 0 0; }
 @media (max-width: 900px) { .eve-tree-shell { grid-template-columns: 1fr; } .eve-tree-faction-rail { border-bottom: 1px solid #253b4b; border-right: 0; padding: .55rem .7rem; } .eve-tree-rail-label { display: none; } .eve-tree-faction-list { display: flex; overflow-x: auto; } .eve-tree-faction { flex: 0 0 4.4rem; } .eve-tree-header { align-items: start; flex-direction: column; } .eve-tree-controls { width: 100%; } .eve-tree-controls label { flex: 1 1 0; } }
 @media (max-width: 650px) { .eve-tree-main { padding: .7rem; } .eve-tree-canvas { margin-left: -.1rem; margin-right: -.1rem; min-height: 28rem; padding: .65rem; } .eve-tree-node-list { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 500px) { .eve-tree-controls { align-items: stretch; flex-direction: column; } .eve-tree-controls label { flex-basis: auto; } }
