@@ -666,6 +666,7 @@ td strong { color: #edf3f9; display: block; }
 .eve-isis-tech.tech-3 { fill: #d3a44f; }
 .eve-isis-tech.tech-unknown { fill: #657681; }
 .eve-isis-tech-label { fill: #08131a; font-size: 8px; font-weight: 900; }
+.eve-isis-ship-skill-level { fill: #e4f5fb; font-size: 10px; font-weight: 900; pointer-events: none; }
 .eve-isis-ship-label { fill: #b5cbd5; font-size: 9px; pointer-events: none; }
 .eve-isis-ship-status { fill: #8294a0; }
 .eve-isis-ship-status.eligible { fill: #52cf91; }
