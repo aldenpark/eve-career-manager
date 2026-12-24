@@ -124,7 +124,10 @@ function ShipMapNode({ ship, x, y, snapshot, selected, onSelect }: { ship: TreeS
     <image href={eveImageUrl('types', ship.typeId, 'render', 64)} x={x + 3} y={y + 3} width={size - 6} height={size - 6} preserveAspectRatio="xMidYMid meet" />
     <rect className={'eve-isis-tech tech-' + (ship.techLevel ?? 'unknown')} x={x + 4} y={y + 4} width="19" height="13" rx="1" />
     <text className="eve-isis-tech-label" x={x + 13.5} y={y + 13} textAnchor="middle">T{formatTechLevel(ship.techLevel)}</text>
-    {currentHullLevel && <text className="eve-isis-ship-skill-level" x={x + size - 5} y={y + 13} textAnchor="end">{currentHullLevel}</text>}
+    {currentHullLevel && <>
+      <rect className="eve-isis-ship-skill-level-bg" x={x + size - 23} y={y + 4} width="19" height="13" rx="1" />
+      <text className="eve-isis-ship-skill-level" x={x + size - 13.5} y={y + 13} textAnchor="middle">{currentHullLevel}</text>
+    </>}
     <text className="eve-isis-ship-label" x={x + size / 2} y={y + size + 17} textAnchor="middle">{ship.name}</text>
     <rect className={'eve-isis-ship-status ' + eligibility.status} x={x + 4} y={y + size + 20} width={size - 8} height="2" rx="1" />
   </g>
@@ -158,10 +161,10 @@ function GroupMapNode({ node, group, groupShips, factionId, snapshot, selectedSh
     {readiness.progress.map((skill, row) => {
       const rowY = iconY + groupBoxSize + 6 + row * 9
       const filled = filledSkillBoxes(skill.trainedLevel)
+      if (filled === 0) return null
       return <g key={skill.skillId} aria-label={`${skill.skillName} ${skillLevelLabel(skill.trainedLevel) || '0'}/5`}>
         <title>{skill.skillName}: trained {skill.trainedLevel == null ? 'unknown' : `${skill.trainedLevel}/5`} · required {skill.level}/5</title>
-        <rect className="eve-isis-group-bar-bg" x={iconX} y={rowY} width={groupBoxSize} height="6" rx="1" />
-        {Array.from({ length: 5 }, (_, index) => <rect className={'eve-isis-group-bar ' + (index < filled ? skill.state : '')} key={index} x={iconX + index * 10 + 1} y={rowY + 1} width="8" height="4" />)}
+        {Array.from({ length: filled }, (_, index) => <rect className={'eve-isis-group-bar ' + skill.state} key={index} x={iconX + index * 10 + 1} y={rowY + 1} width="8" height="4" />)}
       </g>
     })}
     {groupShips.map((ship, index) => {

@@ -650,10 +650,8 @@ td strong { color: #edf3f9; display: block; }
 .eve-isis-group.ineligible .eve-isis-group-core { stroke: #a37d58; }
 .eve-isis-group-glyph { fill: #9bc8d9; font-size: 13px; font-weight: 800; }
 .eve-isis-group-label { fill: #91adbc; font-size: 10px; font-weight: 700; }
-.eve-isis-group-bar-bg { fill: #0b151e; stroke: #315366; stroke-width: 1; }
-.eve-isis-group-bar { fill: #1b2d3a; }
-.eve-isis-group-bar.eligible { fill: #61b9d2; }
-.eve-isis-group-bar.ineligible { fill: #b47b4d; }
+.eve-isis-group-bar.met { fill: #61b9d2; }
+.eve-isis-group-bar.missing { fill: #b47b4d; }
 .eve-isis-group-bar.unknown { fill: #647583; }
 .eve-isis-ship { cursor: pointer; outline: none; }
 .eve-isis-ship-frame { fill: #101e2a; stroke: #3e6273; stroke-width: 1.5; }
@@ -666,7 +664,8 @@ td strong { color: #edf3f9; display: block; }
 .eve-isis-tech.tech-3 { fill: #d3a44f; }
 .eve-isis-tech.tech-unknown { fill: #657681; }
 .eve-isis-tech-label { fill: #08131a; font-size: 8px; font-weight: 900; }
-.eve-isis-ship-skill-level { fill: #e4f5fb; font-size: 10px; font-weight: 900; pointer-events: none; }
+.eve-isis-ship-skill-level-bg { fill: #0b1821; stroke: #61b9d2; stroke-width: .8; }
+.eve-isis-ship-skill-level { fill: #e4f5fb; font-size: 9px; font-weight: 900; pointer-events: none; }
 .eve-isis-ship-label { fill: #b5cbd5; font-size: 9px; pointer-events: none; }
 .eve-isis-ship-status { fill: #8294a0; }
 .eve-isis-ship-status.eligible { fill: #52cf91; }
