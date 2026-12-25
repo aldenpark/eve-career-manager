@@ -650,9 +650,7 @@ td strong { color: #edf3f9; display: block; }
 .eve-isis-group.ineligible .eve-isis-group-core { stroke: #a37d58; }
 .eve-isis-group-glyph { fill: #9bc8d9; font-size: 13px; font-weight: 800; }
 .eve-isis-group-label { fill: #91adbc; font-size: 10px; font-weight: 700; }
-.eve-isis-group-bar.met { fill: #61b9d2; }
-.eve-isis-group-bar.missing { fill: #b47b4d; }
-.eve-isis-group-bar.unknown { fill: #647583; }
+.eve-isis-group-bar.trained { fill: #61b9d2; }
 .eve-isis-ship { cursor: pointer; outline: none; }
 .eve-isis-ship-frame { fill: #101e2a; stroke: #3e6273; stroke-width: 1.5; }
 .eve-isis-ship:hover .eve-isis-ship-frame, .eve-isis-ship:focus .eve-isis-ship-frame, .eve-isis-ship.selected .eve-isis-ship-frame { fill: #1a3b4d; stroke: #7ec9e7; stroke-width: 2; }
