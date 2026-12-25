@@ -162,9 +162,11 @@ function GroupMapNode({ node, group, groupShips, factionId, snapshot, selectedSh
       const rowY = iconY + groupBoxSize + 6 + row * 9
       const filled = filledSkillBoxes(skill.trainedLevel)
       if (filled === 0) return null
+      // Group rows visualize trained levels only; missing requirements belong
+      // to the ship/group eligibility state, not to these progress boxes.
       return <g key={skill.skillId} aria-label={`${skill.skillName} ${skillLevelLabel(skill.trainedLevel) || '0'}/5`}>
         <title>{skill.skillName}: trained {skill.trainedLevel == null ? 'unknown' : `${skill.trainedLevel}/5`} · required {skill.level}/5</title>
-        {Array.from({ length: filled }, (_, index) => <rect className={'eve-isis-group-bar ' + skill.state} key={index} x={iconX + index * 10 + 1} y={rowY + 1} width="8" height="4" />)}
+        {Array.from({ length: filled }, (_, index) => <rect className="eve-isis-group-bar trained" key={index} x={iconX + index * 10 + 1} y={rowY + 1} width="8" height="4" />)}
       </g>
     })}
     {groupShips.map((ship, index) => {
