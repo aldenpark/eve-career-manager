@@ -49,6 +49,32 @@ export function normalizeCloneGrade(record, skillsById = new Map()) {
   }
 }
 
+export function normalizeMastery(record) {
+  return {
+    typeId: record.typeID,
+    levels: (record.levels ?? []).map((level) => ({
+      level: level.level,
+      certificateIds: [...(level.certificateIDs ?? [])],
+    })),
+  }
+}
+
+export function normalizeCertificate(record, skillsById = new Map()) {
+  return {
+    certificateId: record.certificateID,
+    name: record.name?.en ?? null,
+    skills: (record.skillTypes ?? []).map((skill) => ({
+      skillId: skill.typeID,
+      skillName: skillsById.get(skill.typeID)?.name ?? null,
+      basic: skill.basic,
+      standard: skill.standard,
+      improved: skill.improved,
+      advanced: skill.advanced,
+      elite: skill.elite,
+    })),
+  }
+}
+
 export function normalizeSkillPlan(record, normalizeRequirements = (entries) => entries ?? [], normalizeMilestones = (entries) => entries ?? []) {
   return {
     skillPlanId: record.skillPlanID,

@@ -17,6 +17,8 @@ const selectedTables = [
   'shipTreeGroups',
   'cloneGrades',
   'skillPlans',
+  'masteries',
+  'certificates',
 ]
 
 const response = await fetch(rootUrl, { headers: { accept: 'application/json' } })

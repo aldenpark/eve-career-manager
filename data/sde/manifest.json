@@ -78,6 +78,16 @@
       "version": "0f36f88b7923217507382f50a5c1448faebdd5ca517034f8664bccac663e5dc3",
       "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/skillPlans.jsonl",
       "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/skillPlans.schema.json"
+    },
+    "masteries": {
+      "version": "424c3fe53eb2367f3affb05c86d38a8e655d12256d8f112faae01cafa70165b0",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/masteries.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/masteries.schema.json"
+    },
+    "certificates": {
+      "version": "0e83e29cf5b6c918a33af32c471b3d71df084ad04d162b70d2de1165c05de04e",
+      "jsonlUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/certificates.jsonl",
+      "recordSchemaUrl": "https://sde.evetech.net/tranquility/20261217T111834Z/certificates.schema.json"
     }
   }
 }

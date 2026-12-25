@@ -45,15 +45,6 @@ export function shipTreeGroupRequirementsMet(progress: ShipTreeSkillProgress[], 
   return skillsAvailable && progress.length > 0 && progress.every((skill) => skill.state === 'met')
 }
 
-/**
- * The higher-level direct requirement is the hull-class skill for published
- * Tech II and advanced hull records; Tech I records fall back to their only
- * direct requirement.
- */
-export function primaryHullRequirement(requirements: ShipPrerequisite[]): ShipPrerequisite | undefined {
-  return requirements.reduce<ShipPrerequisite | undefined>((current, requirement) => current == null || requirement.level > current.level ? requirement : current, undefined)
-}
-
 export function skillLevelLabel(level?: number): string {
   if (level == null || level < 1) return ''
   return ['', 'I', 'II', 'III', 'IV', 'V'][Math.min(5, level)]

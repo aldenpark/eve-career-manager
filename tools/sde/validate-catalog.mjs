@@ -13,14 +13,42 @@ assert.ok(catalog.ships.length > 0)
 assert.ok(Array.isArray(catalog.skills) && catalog.skills.length > 0)
 assert.ok(Array.isArray(catalog.cloneGrades) && catalog.cloneGrades.length === 4)
 assert.ok(Array.isArray(catalog.skillPlans) && catalog.skillPlans.length > 0)
+assert.ok(Array.isArray(catalog.masteries) && catalog.masteries.length > 0)
+assert.ok(Array.isArray(catalog.certificates) && catalog.certificates.length > 0)
 assert.equal(new Set(catalog.skills.map((skill) => skill.skillId)).size, catalog.skills.length)
 assert.equal(new Set(catalog.ships.map((ship) => ship.typeId)).size, catalog.ships.length)
+assert.equal(new Set(catalog.masteries.map((mastery) => mastery.typeId)).size, catalog.masteries.length)
+assert.equal(new Set(catalog.certificates.map((certificate) => certificate.certificateId)).size, catalog.certificates.length)
 assert.ok(catalog.shipTreeFactions.length > 0)
 assert.ok(catalog.shipTreeGroups.length > 0)
 assert.equal(catalog.communityRoleSource.id, 'eve-university-ship-type-quick-reference')
 assert.match(catalog.communityRoleSource.url, /^https:\/\//)
 
 const skillIds = new Set(catalog.skills.map((skill) => skill.skillId))
+const shipIds = new Set(catalog.ships.map((ship) => ship.typeId))
+const certificateIds = new Set(catalog.certificates.map((certificate) => certificate.certificateId))
+for (const mastery of catalog.masteries) {
+  assert.ok(shipIds.has(mastery.typeId), `Mastery ${mastery.typeId} is not assigned to a generated ship`)
+  assert.ok(Array.isArray(mastery.levels), `Mastery ${mastery.typeId} levels are not an array`)
+  assert.equal(mastery.levels.length, 5, `Mastery ${mastery.typeId} must have five levels`)
+  mastery.levels.forEach((level, index) => {
+    assert.equal(level.level, index, `Mastery ${mastery.typeId} has an unexpected level index`)
+    assert.ok(Array.isArray(level.certificateIds), `Mastery ${mastery.typeId} level ${level.level} certificates are not an array`)
+    for (const certificateId of level.certificateIds) assert.ok(certificateIds.has(certificateId), `Mastery ${mastery.typeId} references unknown certificate ${certificateId}`)
+  })
+}
+for (const certificate of catalog.certificates) {
+  assert.ok(Number.isInteger(certificate.certificateId), 'Certificate has no integer ID')
+  assert.ok(certificate.name, `Certificate ${certificate.certificateId} has no name`)
+  assert.ok(Array.isArray(certificate.skills), `Certificate ${certificate.certificateId} skills are not an array`)
+  for (const skill of certificate.skills) {
+    assert.ok(skillIds.has(skill.skillId), `Certificate ${certificate.certificateId} references an unknown skill`)
+    assert.ok(skill.skillName, `Certificate ${certificate.certificateId} skill has no name`)
+    for (const grade of ['basic', 'standard', 'improved', 'advanced', 'elite']) {
+      assert.ok(Number.isInteger(skill[grade]) && skill[grade] >= 0 && skill[grade] <= 5, `Certificate ${certificate.certificateId} has an invalid ${grade} requirement`)
+    }
+  }
+}
 for (const grade of catalog.cloneGrades) {
   assert.ok(Number.isInteger(grade.cloneGradeId), 'Clone grade has no integer ID')
   assert.ok(grade.name, `Clone grade ${grade.cloneGradeId} has no name`)
@@ -85,4 +113,4 @@ for (const ship of catalog.ships) {
   }
 }
 
-console.log(`Validated ${catalog.ships.length} generated SDE ships, ${catalog.shipTreeFactions.length} Ship Tree factions, ${catalog.shipTreeGroups.length} Ship Tree groups, ${catalog.skillPlans.length} skill plans and ${catalog.cloneGrades.length} clone grades`)
+console.log(`Validated ${catalog.ships.length} generated SDE ships, ${catalog.masteries.length} masteries, ${catalog.certificates.length} certificates, ${catalog.shipTreeFactions.length} Ship Tree factions, ${catalog.shipTreeGroups.length} Ship Tree groups, ${catalog.skillPlans.length} skill plans and ${catalog.cloneGrades.length} clone grades`)

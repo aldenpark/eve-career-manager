@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { filledSkillBoxes, primaryHullRequirement, shipTreeGroupRequirementsMet, shipTreeSkillProgress, skillLevelLabel } from './ship-tree-skills.ts'
+import { filledSkillBoxes, shipTreeGroupRequirementsMet, shipTreeSkillProgress, skillLevelLabel } from './ship-tree-skills.ts'
 
 const requirements = [
   { skillId: 3328, skillName: 'Gallente Frigate', level: 5 },
@@ -19,8 +19,6 @@ assert.equal(shipTreeGroupRequirementsMet(progress, true), true)
 assert.equal(shipTreeGroupRequirementsMet(progress.map((entry, index) => index === 0 ? { ...entry, state: 'missing' } : entry), true), false)
 assert.equal(shipTreeGroupRequirementsMet(progress, false), false)
 assert.equal(shipTreeGroupRequirementsMet([], true), false)
-assert.equal(primaryHullRequirement([{ skillId: 12093, skillName: 'Covert Ops', level: 1 }, requirements[0]]).skillName, 'Gallente Frigate')
-assert.equal(primaryHullRequirement([]), undefined)
 assert.deepEqual([filledSkillBoxes(), filledSkillBoxes(0), filledSkillBoxes(2), filledSkillBoxes(5), filledSkillBoxes(8)], [0, 0, 2, 5, 5])
 assert.deepEqual([skillLevelLabel(), skillLevelLabel(0), skillLevelLabel(3), skillLevelLabel(5)], ['', '', 'III', 'V'])
 

@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { normalizeBonus, normalizeCloneGrade, normalizeDogmaAttribute, normalizeDogmaAttributeDefinition, normalizeDogmaEffect, normalizeDogmaEffectDefinition, normalizeShipTreeFaction, normalizeSkill, normalizeSkillPlan } from './normalize.mjs'
+import { normalizeBonus, normalizeCertificate, normalizeCloneGrade, normalizeDogmaAttribute, normalizeDogmaAttributeDefinition, normalizeDogmaEffect, normalizeDogmaEffectDefinition, normalizeMastery, normalizeShipTreeFaction, normalizeSkill, normalizeSkillPlan } from './normalize.mjs'
 
 const manifestPath = 'data/sde/manifest.json'
 const outputPath = 'data/generated/ship-catalog.json'
@@ -22,6 +22,8 @@ const requiredTables = [
   'shipTreeGroups',
   'cloneGrades',
   'skillPlans',
+  'masteries',
+  'certificates',
 ]
 
 function tableUrl(name) {
@@ -164,6 +166,36 @@ const skillPlans = tables.skillPlans
     (entries, label) => namedMilestones(entries, label),
   ))
   .sort((left, right) => left.skillPlanId - right.skillPlanId)
+
+const shipTypeIds = new Set(tables.types
+  .filter((type) => {
+    const group = groupsById.get(type.groupID)
+    return type.published === true && group?.published === true && group.categoryID === shipCategory.categoryID && Boolean(type.name?.en)
+  })
+  .map((type) => type.typeID))
+const masteries = tables.masteries
+  .filter((record) => shipTypeIds.has(record.typeID))
+  .map(normalizeMastery)
+  .sort((left, right) => left.typeId - right.typeId)
+const masteryCertificateIds = new Set(masteries.flatMap((mastery) => mastery.levels.flatMap((level) => level.certificateIds)))
+const certificates = tables.certificates
+  .filter((record) => masteryCertificateIds.has(record.certificateID))
+  .map((record) => normalizeCertificate(record, skillsById))
+  .sort((left, right) => left.certificateId - right.certificateId)
+for (const mastery of masteries) {
+  for (const level of mastery.levels) {
+    for (const certificateId of level.certificateIds) {
+      if (!certificates.some((certificate) => certificate.certificateId === certificateId)) {
+        throw new Error(`Mastery ${mastery.typeId} references unknown certificate ${certificateId}`)
+      }
+    }
+  }
+}
+for (const certificate of certificates) {
+  for (const skill of certificate.skills) {
+    if (!skill.skillName) throw new Error(`Certificate ${certificate.certificateId} references unknown published skill ${skill.skillId}`)
+  }
+}
 
 function bonusesFor(type) {
   const source = bonusesByShipId.get(type.typeID)
@@ -351,8 +383,12 @@ const output = {
   cloneGradeNote: 'Alpha clone skill ceilings are copied from the pinned SDE cloneGrades table. Account subscription state and non-skill restrictions remain unknown.',
   skillPlanSource: manifest.tables.skillPlans.jsonlUrl,
   skillPlanNote: 'Official SDE skill plans are source-labelled records. Career-path and faction IDs remain separate from personal or corporation plans.',
+  masterySource: `${manifest.source}${manifest.release}/masteries.jsonl`,
+  masteryNote: 'Ship mastery levels are the SDE certificate sets assigned to each hull. The web app evaluates those certificate skill requirements against active ESI levels; direct hull prerequisites remain a separate flight-readiness signal.',
   cloneGrades,
   skillPlans,
+  masteries,
+  certificates,
   skills,
   dogmaAttributes: dogmaAttributeDefinitions,
   dogmaEffects: dogmaEffectDefinitions,
