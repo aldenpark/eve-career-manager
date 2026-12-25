@@ -19,6 +19,10 @@ export const SELECTED_SDE_TABLES = Object.freeze([
   'shipTreeElements',
   'shipTreeFactions',
   'shipTreeGroups',
+  'cloneGrades',
+  'skillPlans',
+  'masteries',
+  'certificates',
 ])
 
 /** Convert the official release response into the small tracked manifest. */

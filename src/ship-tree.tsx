@@ -2,14 +2,17 @@ import { useEffect, useMemo, useState } from 'react'
 import { evaluateShipEligibility, type CharacterSkillLevel, type ShipPrerequisite } from './ship-eligibility'
 import { parseShipTreeState, serializeShipTreeState } from '../packages/domain/ship-tree-state.mjs'
 import { getShipTreeLayout, layoutGroupIds } from '../packages/domain/ship-tree-layout.mjs'
+import { calculateShipMastery } from '../packages/domain/ship-mastery.mjs'
 import { allShipTraits, getShipFilterOptions, shipMatchesFilters, type ShipRecord } from '../packages/domain/ship-catalog'
-import { filledSkillBoxes, primaryHullRequirement, shipTreeGroupRequirementsMet, shipTreeSkillProgress, skillLevelLabel } from './ship-tree-skills.ts'
+import { filledSkillBoxes, shipTreeGroupRequirementsMet, shipTreeSkillProgress, skillLevelLabel } from './ship-tree-skills.ts'
 import shipCatalog from '../data/generated/ship-catalog.json'
 
 type ShipTreeElement = { position: number; elementId: number; name: string }
 type ShipTreeFaction = { factionId: number; name: string; description: string; icon?: string; elements: ShipTreeElement[] }
 type ShipTreePrerequisite = { factionId: number; skills: { skillId: number; level: number; display: boolean }[] }
 type ShipTreeGroup = { id: number; name: string; description: string; elements: ShipTreeElement[]; prerequisites?: ShipTreePrerequisite[] }
+type ShipMastery = { typeId: number; levels: { level: number; certificateIds: number[] }[] }
+type MasteryCertificate = { certificateId: number; name: string | null; skills: { skillId: number; skillName: string | null; basic: number; standard: number; improved: number; advanced: number; elite: number }[] }
 type TreeShip = ShipRecord & { typeId: number; prerequisites: ShipPrerequisite[] }
 type TreeSnapshot = { skills?: CharacterSkillLevel[]; skillsStatus?: string }
 type LayoutNode = { x: number; y: number; groupId: number | null; factionId: number | null }
@@ -19,6 +22,8 @@ type TreeLayout = { nodes: LayoutNode[]; edges: LayoutEdge[] }
 const ships = shipCatalog.ships as TreeShip[]
 const shipTreeFactions = shipCatalog.shipTreeFactions as ShipTreeFaction[]
 const shipTreeGroups = shipCatalog.shipTreeGroups as ShipTreeGroup[]
+const shipMasteries = new Map((shipCatalog.masteries as ShipMastery[]).map((mastery) => [mastery.typeId, mastery]))
+const masteryCertificates = shipCatalog.certificates as MasteryCertificate[]
 const sdeSkillsById = new Map(shipCatalog.skills.map((skill) => [skill.skillId, skill.name]))
 const treeGroupsById = new Map(shipTreeGroups.map((group) => [group.id, group]))
 const bandOrder = ['Small', 'Medium', 'Large', 'X-Large', 'Unclassified']
@@ -114,22 +119,21 @@ function mapPath(edge: LayoutEdge): string {
 
 function ShipMapNode({ ship, x, y, snapshot, selected, onSelect }: { ship: TreeShip; x: number; y: number; snapshot: TreeSnapshot | null; selected: boolean; onSelect: () => void }) {
   const eligibility = evaluateShipEligibility(ship.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available')
-  const hullRequirement = primaryHullRequirement(ship.prerequisites)
-  const hullSkill = hullRequirement ? shipTreeSkillProgress([hullRequirement], snapshot?.skills, snapshot?.skillsStatus === 'available')[0] : undefined
-  const currentHullLevel = skillLevelLabel(hullSkill?.trainedLevel)
+  const mastery = calculateShipMastery(shipMasteries.get(ship.typeId), masteryCertificates, snapshot?.skills, snapshot?.skillsStatus === 'available')
+  const currentMasteryLevel = skillLevelLabel(mastery)
   const traits = allShipTraits(ship).slice(0, 2).map((trait) => trait.text).join(' · ')
   const size = shipSize(ship)
   const handleKeyDown = (event: React.KeyboardEvent<SVGGElement>) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect() } }
-  return <g className={'eve-isis-ship ' + (selected ? 'selected' : '') + ' ' + eligibility.status} role="button" tabIndex={0} aria-label={`${ship.name}. ${eligibilityLabel(eligibility.status)}${currentHullLevel ? `. Current hull skill ${currentHullLevel}.` : ''}`} onClick={onSelect} onKeyDown={handleKeyDown}>
-    <title>{ship.name} · {ship.shipTreeGroup ?? ship.group} · {eligibilityLabel(eligibility.status)}{hullSkill?.skillName && currentHullLevel ? ` · ${hullSkill.skillName} ${currentHullLevel}` : ''}{traits ? ` · ${traits}` : ''}</title>
+  return <g className={'eve-isis-ship ' + (selected ? 'selected' : '') + ' ' + eligibility.status} role="button" tabIndex={0} aria-label={`${ship.name}. ${eligibilityLabel(eligibility.status)}${currentMasteryLevel ? `. Mastery ${currentMasteryLevel}.` : ''}`} onClick={onSelect} onKeyDown={handleKeyDown}>
+    <title>{ship.name} · {ship.shipTreeGroup ?? ship.group} · {eligibilityLabel(eligibility.status)}{currentMasteryLevel ? ` · Mastery ${currentMasteryLevel}` : ''}{traits ? ` · ${traits}` : ''}</title>
     <rect className="eve-isis-ship-frame" x={x} y={y} width={size} height={size + 25} rx="2" />
     <text className="eve-isis-ship-fallback" x={x + size / 2} y={y + size / 2 + 4} textAnchor="middle">{ship.name.slice(0, 2).toUpperCase()}</text>
     <image href={eveImageUrl('types', ship.typeId, 'render', 64)} x={x + 3} y={y + 3} width={size - 6} height={size - 6} preserveAspectRatio="xMidYMid meet" />
     <rect className={'eve-isis-tech tech-' + (ship.techLevel ?? 'unknown')} x={x + 4} y={y + 4} width="19" height="13" rx="1" />
     <text className="eve-isis-tech-label" x={x + 13.5} y={y + 13} textAnchor="middle">T{formatTechLevel(ship.techLevel)}</text>
-    {currentHullLevel && <>
-      <rect className="eve-isis-ship-skill-level-bg" x={x + size - 23} y={y + 4} width="19" height="13" rx="1" />
-      <text className="eve-isis-ship-skill-level" x={x + size - 13.5} y={y + 13} textAnchor="middle">{currentHullLevel}</text>
+    {currentMasteryLevel && <>
+      <rect className="eve-isis-ship-mastery-level-bg" x={x + size - 23} y={y + 4} width="19" height="13" rx="1" />
+      <text className="eve-isis-ship-mastery-level" x={x + size - 13.5} y={y + 13} textAnchor="middle">{currentMasteryLevel}</text>
     </>}
     <text className="eve-isis-ship-label" x={x + size / 2} y={y + size + 17} textAnchor="middle">{ship.name}</text>
     <rect className={'eve-isis-ship-status ' + eligibility.status} x={x + 4} y={y + size + 20} width={size - 8} height="2" rx="1" />

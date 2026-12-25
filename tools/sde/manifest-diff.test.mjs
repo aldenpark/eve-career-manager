@@ -44,9 +44,9 @@ test('official release responses are reduced to the selected manifest', () => {
     tables: Object.fromEntries([
       'categories', 'groups', 'types', 'typeBonus', 'typeDogma', 'dogmaAttributes',
       'dogmaEffects', 'dogmaUnits', 'factions', 'metaGroups', 'shipTreeElements',
-      'shipTreeFactions', 'shipTreeGroups',
+      'shipTreeFactions', 'shipTreeGroups', 'cloneGrades', 'skillPlans', 'masteries', 'certificates',
     ].map((name) => [name, { version: `${name}-v1`, jsonl: { url: `${name}.jsonl`, recordSchemaUrl: `${name}.schema.json` } }])),
   }
-  assert.equal(Object.keys(manifestFromRelease(release).tables).length, 13)
+  assert.equal(Object.keys(manifestFromRelease(release).tables).length, 17)
   assert.throws(() => manifestFromRelease({ tables: {} }), /missing JSONL metadata/)
 })
