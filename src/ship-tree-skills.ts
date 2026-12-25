@@ -37,6 +37,15 @@ export function filledSkillBoxes(level?: number): number {
 }
 
 /**
+ * Ship Tree group bars are a completed-group indicator, not partial
+ * prerequisite progress. The SDE can include hidden gate skills, so callers
+ * must pass the complete prerequisite progress list here.
+ */
+export function shipTreeGroupRequirementsMet(progress: ShipTreeSkillProgress[], skillsAvailable: boolean): boolean {
+  return skillsAvailable && progress.length > 0 && progress.every((skill) => skill.state === 'met')
+}
+
+/**
  * The higher-level direct requirement is the hull-class skill for published
  * Tech II and advanced hull records; Tech I records fall back to their only
  * direct requirement.
