@@ -3,7 +3,7 @@ import { evaluateShipEligibility, type CharacterSkillLevel, type ShipPrerequisit
 import { parseShipTreeState, serializeShipTreeState } from '../packages/domain/ship-tree-state.mjs'
 import { getShipTreeLayout, layoutGroupIds } from '../packages/domain/ship-tree-layout.mjs'
 import { allShipTraits, getShipFilterOptions, shipMatchesFilters, type ShipRecord } from '../packages/domain/ship-catalog'
-import { filledSkillBoxes, primaryHullRequirement, shipTreeSkillProgress, skillLevelLabel } from './ship-tree-skills.ts'
+import { filledSkillBoxes, primaryHullRequirement, shipTreeGroupRequirementsMet, shipTreeSkillProgress, skillLevelLabel } from './ship-tree-skills.ts'
 import shipCatalog from '../data/generated/ship-catalog.json'
 
 type ShipTreeElement = { position: number; elementId: number; name: string }
@@ -90,13 +90,16 @@ function groupShipLayout(node: LayoutNode, groupShips: TreeShip[]) {
 }
 
 function groupReadiness(group: ShipTreeGroup | undefined, factionId: number, snapshot: TreeSnapshot | null) {
-  const skills = group?.prerequisites?.find((entry) => entry.factionId === factionId)?.skills
-    .filter((entry) => entry.display !== false)
+  const sdeSkills = group?.prerequisites?.find((entry) => entry.factionId === factionId)?.skills ?? []
+  const skills = sdeSkills
     .map((entry) => ({ ...entry, skillName: sdeSkillsById.get(entry.skillId) ?? `SDE skill ${entry.skillId}` })) ?? []
   const progress = shipTreeSkillProgress(skills, snapshot?.skills, snapshot?.skillsStatus === 'available')
-  if (skills.length === 0 || snapshot?.skillsStatus !== 'available') return { status: 'unknown', completed: 0, required: skills.length, label: skills.length === 0 ? 'No SDE gate listed' : 'Character skills unavailable', progress }
+  const displayedSkillIds = new Set(sdeSkills.filter((entry) => entry.display !== false).map((entry) => entry.skillId))
+  const displayedProgress = progress.filter((skill) => displayedSkillIds.has(skill.skillId))
+  if (skills.length === 0 || snapshot?.skillsStatus !== 'available') return { status: 'unknown', completed: 0, required: skills.length, label: skills.length === 0 ? 'No SDE gate listed' : 'Character skills unavailable', progress: displayedProgress, gateProgress: progress }
   const completed = progress.filter((skill) => skill.state === 'met').length
-  return { status: completed === skills.length ? 'eligible' : 'ineligible', completed, required: skills.length, label: `${completed}/${skills.length} Ship Tree gate skills met`, progress }
+  const eligible = shipTreeGroupRequirementsMet(progress, true)
+  return { status: eligible ? 'eligible' : 'ineligible', completed, required: skills.length, label: `${completed}/${skills.length} Ship Tree gate skills met`, progress: displayedProgress, gateProgress: progress }
 }
 
 function mapPath(edge: LayoutEdge): string {
@@ -153,12 +156,16 @@ function GroupMapNode({ node, group, groupShips, factionId, snapshot, selectedSh
   const groupY = layout.groupY
   const iconX = groupX - groupBoxSize / 2
   const iconY = groupY - groupBoxSize / 2
+  // A group is only visually progressed after every SDE prerequisite is met.
+  // This prevents a partially trained racial hull skill from masquerading as
+  // a usable group bonus; the ship tile still reports its own trained level.
+  const visibleProgress = readiness.status === 'eligible' ? readiness.progress : []
   return <g className={'eve-isis-group ' + readiness.status} aria-label={`${group.name} ship group`}>
-    <title>{group.name}: {readiness.label}. {readiness.progress.map((skill) => `${skill.skillName} ${skillLevelLabel(skill.trainedLevel) || '0'}/5`).join('; ')}</title>
+    <title>{group.name}: {readiness.label}. {readiness.gateProgress.map((skill) => `${skill.skillName} ${skillLevelLabel(skill.trainedLevel) || '0'}/5`).join('; ')}</title>
     <rect className="eve-isis-group-core" x={iconX} y={iconY} width={groupBoxSize} height={groupBoxSize} rx="3" />
     <text className="eve-isis-group-glyph" x={groupX} y={groupY + 6} textAnchor="middle">{group.name.slice(0, 2).toUpperCase()}</text>
     <text className="eve-isis-group-label" x={iconX} y={iconY - 8}>{group.name}</text>
-    {readiness.progress.map((skill, row) => {
+    {visibleProgress.map((skill, row) => {
       const rowY = iconY + groupBoxSize + 6 + row * 9
       const filled = filledSkillBoxes(skill.trainedLevel)
       if (filled === 0) return null
@@ -188,7 +195,7 @@ function HullSkillRequirements({ ship, snapshot }: { ship: TreeShip; snapshot: T
       const status = state === 'met' ? 'Requirement met' : state === 'missing' ? 'Missing' : 'Skill data unavailable'
       return <div className={'tree-selection-skill ' + state} key={requirement.skillId}><div><strong>{requirement.skillName}</strong><small>Required {requirement.level}/5 · Active {treeSkillLevel(levels.active)} · Trained {treeSkillLevel(levels.trained)}</small></div><em>{status}</em></div>
     })}</div>}
-    <small className="tree-selection-skills-note">The group rows show each displayed SDE Ship Tree skill at its trained level. They are separate from this hull's direct requirements.</small>
+    <small className="tree-selection-skills-note">The group rows show displayed SDE Ship Tree skills only after every SDE prerequisite for that group is met. They are separate from this hull's direct requirements.</small>
   </section>
 }
 
