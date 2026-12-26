@@ -12,6 +12,7 @@ import { dateValueMillis } from '../packages/domain/date-value.mjs'
 import { toggleShipComparisonSelection } from '../packages/domain/ship-comparison.mjs'
 import { parseShipComparisonState, serializeShipComparisonState } from '../packages/domain/ship-comparison-state.mjs'
 import { projectShipBonus } from '../packages/domain/ship-bonus-projection.mjs'
+import { calculateShipMastery, getShipMasteryProgress, type MasteryCertificate, type ShipMastery, type ShipMasteryProgress } from '../packages/domain/ship-mastery.mjs'
 import { parseShipFilterState, serializeShipFilterState } from '../packages/domain/ship-filter-state.mjs'
 import { buildSkillReadiness } from '../packages/domain/skill-readiness.mjs'
 import { allShipTraits, buildSdeBonusRecords, getShipCharacteristicOptions, getShipCharacteristicValue, getShipFilterOptions, shipCharacteristicSpecs, shipHasCharacteristic, shipMatchesFilters } from '../packages/domain/ship-catalog'
@@ -105,6 +106,8 @@ const communityRoleSource = shipCatalog.communityRoleSource
 const sdeBonusRecords = buildSdeBonusRecords(ships)
 const characteristicOptions = getShipCharacteristicOptions(ships)
 const shipsByName = new Map(ships.map((ship) => [ship.name, ship]))
+const shipMasteries = new Map((shipCatalog.masteries as ShipMastery[]).map((mastery) => [mastery.typeId, mastery]))
+const masteryCertificates = shipCatalog.certificates as MasteryCertificate[]
 const dogmaAttributeDefinitions = new Map((shipCatalog.dogmaAttributes as DogmaAttributeDefinition[]).map((attribute) => [String(attribute.attributeId), attribute]))
 const fittingFields: Array<{ key: keyof ShipFitting; label: string }> = [
   { key: 'powergridOutput', label: 'Powergrid Output' },
@@ -218,7 +221,7 @@ function scopeStatusLabel(status?: ScopeStatus): string {
   return status === 'granted' ? 'Granted' : status === 'not-granted' ? 'Not granted' : 'Unknown'
 }
 
-function formatSkillLevel(level?: number): string {
+function formatSkillLevel(level?: number | null): string {
   return level == null ? 'Unknown' : `${level}/5`
 }
 
@@ -239,9 +242,44 @@ function getFlightRequirementState(requirement: ShipPrerequisite, snapshot: Char
   return active >= requirement.level ? 'met' : 'missing'
 }
 
-function SkillProgress({ trained }: { trained?: number }) {
-  if (trained == null) return <p className="skill-progress-note">Trained progress: unknown</p>
-  return <div className="skill-progress"><div className="skill-progress-label"><span>Trained progress</span><b>{trained}/5</b></div><div className="skill-progress-track"><span style={{ width: `${trained * 20}%` }} /></div><div className="skill-level-scale"><span>I</span><span>II</span><span>III</span><span>IV</span><span>V</span></div></div>
+function SkillProgress({ mastery }: { mastery?: number }) {
+  if (mastery == null) return <p className="skill-progress-note">Ship mastery progress: unknown</p>
+  return <div className="skill-progress"><div className="skill-progress-label"><span>Ship mastery progress</span><b>{mastery}/5</b></div><div className="skill-progress-track"><span style={{ width: `${mastery * 20}%` }} /></div><div className="skill-level-scale"><span>I</span><span>II</span><span>III</span><span>IV</span><span>V</span></div></div>
+}
+
+function masteryRoman(level: number): string {
+  return ['', 'I', 'II', 'III', 'IV', 'V'][level] ?? '?'
+}
+
+function masteryStateLabel(state: ShipMasteryProgress['state']): string {
+  return state === 'met' ? 'Complete' : state === 'missing' ? 'Requirements left' : 'Unknown'
+}
+
+function masterySkillStatus(skill: ShipMasteryProgress['certificates'][number]['skills'][number]): string {
+  if (skill.injected === false) return skill.requiredLevel === 0 ? 'Skill book not injected · no level required' : 'Skill book not injected'
+  if (skill.state === 'unknown') return 'Skill data unavailable'
+  if (skill.requiredLevel === 0) return 'No level required'
+  if (skill.state === 'met') return 'Requirement met'
+  const current = skill.activeLevel ?? 0
+  const missing = Math.max(0, skill.requiredLevel - current)
+  return `Missing ${missing} level${missing === 1 ? '' : 's'}`
+}
+
+function ShipMasteryRequirements({ ship, snapshot }: { ship: Ship; snapshot: CharacterSnapshot | null }) {
+  const hasSkills = snapshot?.skillsStatus === 'available'
+  const progress = getShipMasteryProgress(shipMasteries.get(ship.typeId), masteryCertificates, snapshot?.skills, hasSkills)
+  const highestComplete = [...progress].reverse().find((level) => level.state === 'met')?.level
+  const [selectedLevel, setSelectedLevel] = useState<number | null>(null)
+  const selected = progress.find((level) => level.level === (selectedLevel ?? highestComplete ?? 1)) ?? progress[0]
+
+  if (progress.length === 0) return <section className="detail-section"><h3>Ship mastery requirements</h3><p className="detail-muted">No official mastery certificate data is present for this hull.</p></section>
+
+  return <section className="detail-section mastery-detail">
+    <div className="section-heading"><div><h3>Ship mastery requirements</h3><p className="detail-muted">Official SDE certificates, shown by mastery level.</p></div><span className="source-pill">{highestComplete ? `Highest complete: ${masteryRoman(highestComplete)}` : hasSkills ? 'No complete level' : 'Connect character'}</span></div>
+    <p className="detail-muted">Each level is checked independently. Active skill levels determine completion; trained levels show your actual training progress. A missing skill book can be visible without blocking a certificate when that grade requires level 0.</p>
+    <div className="mastery-level-tabs" aria-label="Ship mastery levels">{progress.map((level) => <button type="button" key={level.level} className={`mastery-level-tab ${level.state}`} aria-pressed={selected?.level === level.level} onClick={() => setSelectedLevel(level.level)}><strong>Mastery {masteryRoman(level.level)}</strong><span>{masteryStateLabel(level.state)}</span></button>)}</div>
+    {selected && <div className="mastery-selected-level"><div className="section-heading"><h4>Mastery {masteryRoman(selected.level)} · {selected.grade}</h4><span className={'status ' + selected.state}>{masteryStateLabel(selected.state)}</span></div><div className="mastery-certificate-list">{selected.certificates.map((certificate) => <section className="mastery-certificate" key={certificate.certificateId}><div className="mastery-certificate-heading"><strong>{certificate.certificateName ?? `Certificate ${certificate.certificateId}`}</strong><span>{masteryStateLabel(certificate.state)}</span></div><div className="mastery-skill-list">{certificate.skills.map((skill) => <div className={'mastery-skill-row ' + skill.state} key={`${certificate.certificateId}-${skill.skillId}`}><div><strong>{skill.skillName ?? `SDE skill ${skill.skillId}`}</strong><small>Trained {formatSkillLevel(skill.trainedLevel)} · Active {formatSkillLevel(skill.activeLevel)}</small></div><span>Required {skill.requiredLevel}/5 · {masterySkillStatus(skill)}</span></div>)}</div></section>)}</div></div>}
+  </section>
 }
 
 function syncResultFromSearch(search: string): SyncResult | null {
@@ -443,6 +481,7 @@ function ShipCard({ ship, eligibility, onOpen, isCompared, compareDisabled, onTo
 function ShipDetail({ ship, snapshot, onBack }: { ship: Ship; snapshot: CharacterSnapshot | null; onBack: () => void }) {
   const [hypothetical, setHypothetical] = useState<Record<number, number>>({})
   const hasSkills = Boolean(snapshot?.skills && snapshot.skillsStatus === 'available')
+  const mastery = calculateShipMastery(shipMasteries.get(ship.typeId), masteryCertificates, snapshot?.skills, snapshot?.skillsStatus === 'available')
   const fixedBonuses = [...ship.roleBonuses, ...ship.miscBonuses]
   const activities = curatedActivityLabels(ship)
   const eligibility = evaluateShipEligibility(ship.prerequisites, snapshot?.skills, snapshot?.skillsStatus === 'available')
@@ -461,7 +500,8 @@ function ShipDetail({ ship, snapshot, onBack }: { ship: Ship; snapshot: Characte
     </section>
     <section className="detail-section"><h3>Intended activities</h3>{activities.length > 0 ? <div className="activity-grid">{activities.map((activity) => <span className="activity-tag" key={activity}>✓ {activity}</span>)}</div> : <p className="detail-muted">No curated activity mapping for this hull yet.</p>}<p className="source-note">Career and activity associations are curated classifications. They are not claimed as SDE fields.</p></section>
     <section className="detail-section"><h3>Community role evidence</h3>{ship.communityRoleEvidence.length > 0 ? <div className="community-evidence-list">{ship.communityRoleEvidence.map((entry) => <div className="community-evidence" key={entry.role + '-' + entry.text}><strong>{entry.role}</strong><span>{entry.text}</span></div>)}</div> : <p className="detail-muted">No community role evidence is attached to this hull.</p>}<p className="source-note"><a href={communityRoleSource.url} target="_blank" rel="noreferrer">{communityRoleSource.title} ↗</a> · Retrieved {shipCatalog.communityRoleRetrievedAt}. {communityRoleSource.caveat}</p></section>
-    <section className="detail-section"><div className="section-heading"><h3>Skill-dependent ship bonuses</h3><span className="source-pill">Bonus-driver skills</span></div><p className="detail-muted">These skills scale the SDE bonuses below; they are separate from the direct hull requirements shown next. A shared skill such as Covert Ops comes from the hull's published bonus definition, not from assigning a skill to its Ship Tree subgroup. Current values use active level; trained level and the scenario slider stay separate.</p>{ship.skillBonuses.map((skill) => { const levels = getSkillLevels(snapshot, skill.skillId); const scenario = hypothetical[skill.skillId] ?? levels.active ?? 0; return <div className="skill-block" key={skill.skillId}><div className="skill-heading"><div><strong>{skill.skillName}</strong><small>Bonus driver · Skill ID {skill.skillId}</small></div><span>{levels.active == null ? 'Active: unknown' : 'Active: ' + levels.active + '/5'} · {levels.trained == null ? 'Trained: unknown' : 'Trained: ' + levels.trained + '/5'}</span></div><SkillProgress trained={levels.trained} /><label className="scenario-control">Hypothetical level: <b>{scenario}/5</b><input type="range" min="0" max="5" value={scenario} onChange={(event) => setHypothetical((current) => ({ ...current, [skill.skillId]: Number(event.target.value) }))} /></label>{skill.bonuses.map((bonus, index) => <div className="bonus-row" key={skill.skillId + '-' + index}><div><strong>{formatTrait(bonus)}</strong><small>Per skill level · {bonus.text}</small></div><div className="bonus-values"><span><small>Current at active</small>{formatProjectedBonus(bonus, levels.active)}</span><span><small>Scenario</small>{formatTrait(bonus, scenario)}</span><span><small>Maximum V</small>{formatProjectedBonus(bonus, 5)}</span></div></div>)}</div> })}{!hasSkills && <p className="unknown-box">Connect a character to show active and trained bonus-driver levels. The controls above remain hypothetical.</p>}</section>
+    <section className="detail-section"><div className="section-heading"><h3>Skill-dependent ship bonuses</h3><span className="source-pill">Bonus-driver skills</span></div><p className="detail-muted">These skills scale the SDE bonuses below; they are separate from the direct hull requirements shown next. A shared skill such as Covert Ops comes from the hull's published bonus definition, not from assigning a skill to its Ship Tree subgroup. Current values use active level; trained level and the scenario slider stay separate.</p><SkillProgress mastery={mastery} />{ship.skillBonuses.map((skill) => { const levels = getSkillLevels(snapshot, skill.skillId); const scenario = hypothetical[skill.skillId] ?? levels.active ?? 0; return <div className="skill-block" key={skill.skillId}><div className="skill-heading"><div><strong>{skill.skillName}</strong><small>Bonus driver · Skill ID {skill.skillId}</small></div><span>{levels.active == null ? 'Active: unknown' : 'Active: ' + levels.active + '/5'} · {levels.trained == null ? 'Trained: unknown' : 'Trained: ' + levels.trained + '/5'}</span></div><label className="scenario-control">Hypothetical level: <b>{scenario}/5</b><input type="range" min="0" max="5" value={scenario} onChange={(event) => setHypothetical((current) => ({ ...current, [skill.skillId]: Number(event.target.value) }))} /></label>{skill.bonuses.map((bonus, index) => <div className="bonus-row" key={skill.skillId + '-' + index}><div><strong>{formatTrait(bonus)}</strong><small>Per skill level · {bonus.text}</small></div><div className="bonus-values"><span><small>Current at active</small>{formatProjectedBonus(bonus, levels.active)}</span><span><small>Scenario</small>{formatTrait(bonus, scenario)}</span><span><small>Maximum V</small>{formatProjectedBonus(bonus, 5)}</span></div></div>)}</div> })}{!hasSkills && <p className="unknown-box">Connect a character to show active and trained bonus-driver levels. The controls above remain hypothetical.</p>}</section>
+    <ShipMasteryRequirements ship={ship} snapshot={snapshot} />
     <section className="detail-section"><div className="section-heading"><h3>Skills required to fly this hull</h3><span className="source-pill">Direct SDE requirements</span></div><p className="detail-muted">These rows come only from this hull's published required-skill records. They are not copied from the Ship Tree subgroup and do not include unverified transitive skills.</p>{flightReadiness.length === 0 ? <p className="detail-muted">No direct hull skill requirements are present in this SDE record.</p> : <div className="hull-skill-list">{flightReadiness.map((requirement) => { const levels = getSkillLevels(snapshot, requirement.skillId); const state = getFlightRequirementState(requirement, snapshot); const statusText = state === 'met' ? 'Requirement met' : state === 'missing' ? (requirement.finishDate ? `Missing · queued until ${formatDate(requirement.finishDate)}` : 'Missing · no queue ETA') : 'Skill data unavailable'; return <div className={'hull-skill-row ' + state} key={requirement.skillId}><div><strong>{requirement.skillName}</strong><small>Required {requirement.level}/5 · Active {formatSkillLevel(levels.active)} · Trained {formatSkillLevel(levels.trained)}</small></div><span>{statusText}</span></div> })}</div>}<p className="source-note">Active levels determine whether the hull can be flown now. Trained levels show progress. Queue ETAs are displayed only when the private ESI snapshot has a matching finish time.</p></section>
     <section className="detail-section"><h3>Fixed role bonuses and capabilities</h3>{fixedBonuses.length === 0 ? <p className="detail-muted">No fixed role bonuses are present in this SDE record.</p> : <div className="fixed-list">{fixedBonuses.map((bonus, index) => <div className="fixed-row" key={index}><span className="fixed-kind">{bonus.kind === 'capability' ? 'Capability' : 'Fixed role bonus'}</span><strong>{formatTrait(bonus)}</strong></div>)}</div>}<p className="detail-muted">Role, miscellaneous and capability records above are normalized from the imported SDE typeBonus record.</p></section>
     <footer className="record-footer"><span>Source: CCP Static Data Export {shipCatalog.sdeRelease} · build {shipCatalog.sdeBuild}</span><span>Coverage: {shipCatalog.coverage}</span></footer>
